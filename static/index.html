@@ -410,26 +410,88 @@
                 
                 <!-- Lifecycle Stage Page (generic template) -->
                 <div id="page-lifecycle" class="page hidden space-y-6">
-                    <div class="flex items-center gap-4">
-                        <button onclick="showPage('overview')" class="p-2 hover:bg-gray-100 rounded-lg transition">
-                            <i data-lucide="arrow-left" class="w-5 h-5 text-gray-500"></i>
-                        </button>
-                        <div>
-                            <h2 class="text-xl font-semibold text-gray-900" id="lifecycle-stage-title">Lifecycle Stage</h2>
-                            <p class="text-gray-500 text-sm" id="lifecycle-stage-description">Metrics in this stage</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <button onclick="showPage('overview')" class="p-2 hover:bg-gray-100 rounded-lg transition">
+                                <i data-lucide="arrow-left" class="w-5 h-5 text-gray-500"></i>
+                            </button>
+                            <div>
+                                <h2 class="text-xl font-semibold text-gray-900" id="lifecycle-stage-title">Lifecycle Stage</h2>
+                                <p class="text-gray-500 text-sm" id="lifecycle-stage-description">Metrics in this stage</p>
+                            </div>
+                        </div>
+                        <div id="lifecycle-stage-actions"></div>
+                    </div>
+                    
+                    <!-- Stage-specific info panel -->
+                    <div id="lifecycle-stage-info" class="hidden bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-4">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="info" class="w-5 h-5 text-blue-600 mt-0.5"></i>
+                            <div>
+                                <p class="font-medium text-blue-900" id="lifecycle-stage-info-title">Stage Information</p>
+                                <p class="text-sm text-blue-700" id="lifecycle-stage-info-desc">Description of this lifecycle stage.</p>
+                            </div>
                         </div>
                     </div>
                     
-                    <div class="bg-white border border-gray-200 rounded-xl">
-                        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <span class="text-sm text-gray-500">Showing</span>
-                                <span class="font-medium text-gray-900" id="lifecycle-stage-count">0</span>
-                                <span class="text-sm text-gray-500">metrics</span>
+                    <!-- Two-column layout showing Logical and Physical states -->
+                    <div class="grid grid-cols-5 gap-6">
+                        <!-- Main content: Metrics list -->
+                        <div class="col-span-3">
+                            <div class="bg-white border border-gray-200 rounded-xl">
+                                <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-sm text-gray-500">Showing</span>
+                                        <span class="font-medium text-gray-900" id="lifecycle-stage-count">0</span>
+                                        <span class="text-sm text-gray-500">metrics</span>
+                                    </div>
+                                </div>
+                                <div class="divide-y divide-gray-100" id="lifecycle-stage-list">
+                                    <p class="text-gray-400 text-center py-8 text-sm">No metrics in this stage</p>
+                                </div>
                             </div>
                         </div>
-                        <div class="divide-y divide-gray-100" id="lifecycle-stage-list">
-                            <p class="text-gray-400 text-center py-8 text-sm">No metrics in this stage</p>
+                        
+                        <!-- Right sidebar: Stage context -->
+                        <div class="col-span-2 space-y-4">
+                            <!-- Entry/Exit Criteria -->
+                            <div class="bg-white border border-gray-200 rounded-xl">
+                                <div class="px-4 py-3 border-b border-gray-100">
+                                    <h4 class="font-medium text-gray-900 text-sm">Entry & Exit Criteria</h4>
+                                </div>
+                                <div class="p-4 space-y-3 text-sm" id="lifecycle-stage-criteria">
+                                    <div>
+                                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Entry</p>
+                                        <p class="text-gray-700" id="lifecycle-entry-criteria">-</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Exit</p>
+                                        <p class="text-gray-700" id="lifecycle-exit-criteria">-</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Logical vs Physical Legend -->
+                            <div class="bg-white border border-gray-200 rounded-xl p-4">
+                                <h4 class="font-medium text-gray-900 text-sm mb-3">State Legend</h4>
+                                <div class="space-y-2 text-xs">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-purple-500"></span>
+                                        <span class="text-gray-600">Logical Metric</span>
+                                        <span class="text-gray-400">(Business definition)</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+                                        <span class="text-gray-600">Physical (UC Metric View)</span>
+                                        <span class="text-gray-400">(Implementation)</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                        <span class="text-gray-600">Bound</span>
+                                        <span class="text-gray-400">(Logical ↔ Physical linked)</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1179,6 +1241,24 @@
                             <p class="font-medium text-gray-900" id="reg-detail-harvested">-</p>
                         </div>
                     </div>
+                    
+                    <!-- Filter & Comment -->
+                    <div id="reg-filter-comment-section" class="hidden grid grid-cols-2 gap-4">
+                        <div id="reg-filter-card" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i data-lucide="filter" class="w-4 h-4 text-amber-600"></i>
+                                <p class="text-xs text-amber-700 font-medium">Global Filter</p>
+                            </div>
+                            <code class="text-sm text-amber-900 font-mono block" id="reg-detail-filter">-</code>
+                        </div>
+                        <div id="reg-comment-card" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i data-lucide="message-square" class="w-4 h-4 text-blue-600"></i>
+                                <p class="text-xs text-blue-700 font-medium">Comment</p>
+                            </div>
+                            <p class="text-sm text-blue-900" id="reg-detail-comment">-</p>
+                        </div>
+                    </div>
 
                     <!-- Measures -->
                     <div class="bg-white border border-gray-200 rounded-xl">
@@ -1520,19 +1600,89 @@
             // Show the lifecycle stage page
             showPage('lifecycle');
             
+            // SLOM Paper lifecycle stages with entry/exit criteria
             const stageInfo = {
-                ideation: { title: 'Ideation', desc: 'Metrics being conceptualized', icon: 'lightbulb' },
-                definition: { title: 'Logical Definition', desc: 'Metrics with business definitions', icon: 'file-text' },
-                review: { title: 'Proposal & Review', desc: 'Metrics under analyst review', icon: 'git-pull-request' },
-                binding: { title: 'Physical Binding', desc: 'Metrics being implemented in UC', icon: 'link' },
-                validation: { title: 'Validation', desc: 'Metrics pending validation', icon: 'check-square' },
-                certification: { title: 'Certification', desc: 'Certified production metrics', icon: 'award' },
-                drift: { title: 'Drift & Monitoring', desc: 'Metrics with detected drift', icon: 'alert-triangle' }
+                ideation: { 
+                    title: 'Ideation', 
+                    desc: 'Business need identified, metric concept proposed',
+                    infoTitle: 'Ideation Stage',
+                    infoDesc: 'Metrics are conceptualized here. A business user identifies a need for a new metric and describes it in business terms.',
+                    entry: 'Business need identified',
+                    exit: 'Metric name and purpose defined → moves to Logical Definition',
+                    action: '<button onclick="showCreateProposalWizard()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-medium"><i data-lucide="plus" class="w-4 h-4"></i>Define New Metric</button>'
+                },
+                definition: { 
+                    title: 'Logical Definition', 
+                    desc: 'Business definition complete, awaiting submission for review',
+                    infoTitle: 'Logical Definition Stage',
+                    infoDesc: 'Metrics have a complete business definition including name, purpose, unit, grain, and expected dimensions. No physical implementation yet.',
+                    entry: 'Business definition drafted',
+                    exit: 'Submit for review → moves to Proposal & Review',
+                    action: '<button onclick="showCreateProposalWizard()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-medium"><i data-lucide="plus" class="w-4 h-4"></i>Define New Metric</button>'
+                },
+                review: { 
+                    title: 'Proposal & Review', 
+                    desc: 'Under analyst review for feasibility and implementation strategy',
+                    infoTitle: 'Proposal & Review Stage',
+                    infoDesc: 'Proposals are reviewed by analysts for feasibility. Implementation strategy is determined: use existing UC Metric View, extend, or create new.',
+                    entry: 'Proposal submitted for review',
+                    exit: 'Feasibility approved + strategy selected → moves to Physical Binding'
+                },
+                binding: { 
+                    title: 'Physical Binding', 
+                    desc: 'Logical metric being bound to UC Metric View implementation',
+                    infoTitle: 'Physical Binding Stage',
+                    infoDesc: 'Logical metric is linked to a physical UC Metric View. This is where the binding between business definition and technical implementation happens.',
+                    entry: 'Implementation strategy approved',
+                    exit: 'UC Metric View linked (LINKED_UNVERIFIED) → moves to Validation'
+                },
+                validation: { 
+                    title: 'Validation', 
+                    desc: 'Verifying logical definition matches physical implementation',
+                    infoTitle: 'Validation Stage',
+                    infoDesc: 'System validates that the physical implementation matches the logical definition: dimensions, grain, measure expressions.',
+                    entry: 'Physical binding complete (LINKED_UNVERIFIED)',
+                    exit: 'Validation passed (VERIFIED) → moves to Certification'
+                },
+                certification: { 
+                    title: 'Certification', 
+                    desc: 'Certified for production use across the organization',
+                    infoTitle: 'Certification Stage',
+                    infoDesc: 'Metrics that have passed validation and been approved for production use. These are the organization\'s official metrics.',
+                    entry: 'Validation passed + owner sign-off',
+                    exit: 'CERTIFIED status - available for consumption'
+                },
+                drift: { 
+                    title: 'Drift & Monitoring', 
+                    desc: 'Metrics where definition has changed, requiring re-validation',
+                    infoTitle: 'Drift Detected',
+                    infoDesc: 'The physical implementation has changed since certification. These metrics require re-validation to ensure they still match the logical definition.',
+                    entry: 'Change detected in UC Metric View definition',
+                    exit: 'Re-validate → returns to Validation stage'
+                }
             };
             
             const info = stageInfo[stage] || stageInfo.ideation;
             document.getElementById('lifecycle-stage-title').textContent = info.title;
             document.getElementById('lifecycle-stage-description').textContent = info.desc;
+            
+            // Show stage info panel
+            const infoPanel = document.getElementById('lifecycle-stage-info');
+            if (info.infoTitle) {
+                infoPanel.classList.remove('hidden');
+                document.getElementById('lifecycle-stage-info-title').textContent = info.infoTitle;
+                document.getElementById('lifecycle-stage-info-desc').textContent = info.infoDesc;
+            } else {
+                infoPanel.classList.add('hidden');
+            }
+            
+            // Set entry/exit criteria
+            document.getElementById('lifecycle-entry-criteria').textContent = info.entry || '-';
+            document.getElementById('lifecycle-exit-criteria').textContent = info.exit || '-';
+            
+            // Stage-specific actions
+            const actionsContainer = document.getElementById('lifecycle-stage-actions');
+            actionsContainer.innerHTML = info.action || '';
             
             // Update nav
             document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('nav-active'));
@@ -1541,6 +1691,7 @@
             
             // Load metrics for this stage
             loadMetricsForStage(stage);
+            lucide.createIcons();
         }
         
         async function loadMetricsForStage(stage) {
@@ -1551,47 +1702,77 @@
                 const proposals = await api('/proposals').catch(() => []);
                 let metricsInStage = [];
                 
-                // Filter based on stage
+                // Filter based on SLOM lifecycle stage
+                // Each metric can have BOTH a logical state and a physical binding state
                 if (stage === 'ideation') {
+                    // Physical measures without logical definition
                     metricsInStage = allMeasures.filter(m => !m.lifecycle_status || m.lifecycle_status === 'draft');
                 } else if (stage === 'definition') {
+                    // Logical metrics in DRAFT status (not yet submitted)
                     metricsInStage = proposals.filter(p => p.proposal_status === 'DRAFT');
                 } else if (stage === 'review') {
-                    metricsInStage = proposals.filter(p => ['PROPOSED', 'LOGIC_APPROVED'].includes(p.proposal_status));
+                    // Logical metrics submitted for review
+                    metricsInStage = proposals.filter(p => ['PROPOSED', 'SUBMITTED', 'NEEDS_INFO', 'LOGIC_APPROVED'].includes(p.proposal_status));
                 } else if (stage === 'binding') {
-                    metricsInStage = proposals.filter(p => p.proposal_status === 'IMPLEMENTED');
+                    // Logical metrics with binding in progress
+                    metricsInStage = proposals.filter(p => ['ACCEPTED', 'IMPLEMENTED'].includes(p.proposal_status));
                 } else if (stage === 'validation') {
+                    // Pending validation/certification
                     metricsInStage = allMeasures.filter(m => m.lifecycle_status === 'pending_certification');
                 } else if (stage === 'certification') {
+                    // Certified metrics
                     metricsInStage = allMeasures.filter(m => m.lifecycle_status === 'certified');
                 } else if (stage === 'drift') {
+                    // Drift detected
                     metricsInStage = allMeasures.filter(m => m.lifecycle_status === 'drift_detected');
                 }
                 
                 document.getElementById('lifecycle-stage-count').textContent = metricsInStage.length;
                 
                 if (metricsInStage.length === 0) {
-                    container.innerHTML = '<div class="p-8 text-center"><p class="text-gray-400">No metrics in this stage</p></div>';
+                    container.innerHTML = `<div class="p-8 text-center">
+                        <i data-lucide="inbox" class="w-12 h-12 text-gray-300 mx-auto mb-3"></i>
+                        <p class="text-gray-500 font-medium">No metrics in this stage</p>
+                        <p class="text-gray-400 text-sm">Metrics will appear here as they progress through the lifecycle</p>
+                    </div>`;
+                    lucide.createIcons();
                     return;
                 }
                 
                 container.innerHTML = metricsInStage.map(m => {
-                    const name = m.metric_name || m.name || 'Unknown';
+                    const name = m.metric_name || m.name || m.metric_name_logical || 'Unknown';
                     const isProposal = m.proposal_id !== undefined;
+                    const bindingState = m.binding_status || m.attachment_state || 'NOT_LINKED';
+                    const logicalState = m.proposal_status || m.lifecycle_status || 'DRAFT';
+                    
+                    // Binding state badge
+                    const bindingBadge = getBindingStateBadge(bindingState);
+                    
                     return `
                         <div class="px-5 py-4 flex items-center justify-between hover:bg-gray-50 cursor-pointer transition" onclick="${isProposal ? `showProposalDetail('${m.proposal_id}')` : `showMeasureDetail('${m.metric_id}')`}">
                             <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 ${isProposal ? 'bg-purple-100' : 'bg-blue-100'} rounded-lg flex items-center justify-center">
-                                    <i data-lucide="${isProposal ? 'file-text' : 'activity'}" class="w-4 h-4 ${isProposal ? 'text-purple-600' : 'text-blue-600'}"></i>
+                                <div class="w-10 h-10 rounded-lg flex items-center justify-center ${isProposal ? 'bg-purple-100' : 'bg-blue-100'}">
+                                    <i data-lucide="${isProposal ? 'file-text' : 'activity'}" class="w-5 h-5 ${isProposal ? 'text-purple-600' : 'text-blue-600'}"></i>
                                 </div>
                                 <div>
                                     <p class="font-medium text-gray-900">${name}</p>
-                                    <p class="text-sm text-gray-500">${isProposal ? 'Logical Metric' : m.metric_view_id || 'UC Metric View'}</p>
+                                    <div class="flex items-center gap-2 mt-0.5">
+                                        <span class="text-xs text-gray-500">${isProposal ? m.domain || 'Logical Metric' : m.metric_view_id || 'UC Metric View'}</span>
+                                    </div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-2">
-                                <span class="text-xs px-2 py-1 rounded ${isProposal ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'}">${isProposal ? 'Logical' : 'Physical'}</span>
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+                                <!-- Logical State -->
+                                <div class="text-right">
+                                    <p class="text-[10px] text-gray-400 uppercase">Logical</p>
+                                    <span class="text-xs px-2 py-0.5 rounded bg-purple-100 text-purple-700">${logicalState}</span>
+                                </div>
+                                <!-- Physical Binding State -->
+                                <div class="text-right">
+                                    <p class="text-[10px] text-gray-400 uppercase">Physical</p>
+                                    ${bindingBadge}
+                                </div>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-300 ml-2"></i>
                             </div>
                         </div>
                     `;
@@ -1599,8 +1780,23 @@
                 
                 lucide.createIcons();
             } catch (e) {
+                console.error('Failed to load metrics for stage:', e);
                 container.innerHTML = '<div class="p-8 text-center"><p class="text-red-500">Failed to load metrics</p></div>';
             }
+        }
+        
+        function getBindingStateBadge(state) {
+            const states = {
+                'NOT_LINKED': '<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-500">Not Linked</span>',
+                'CANDIDATE_DETECTED': '<span class="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-600">Candidate</span>',
+                'LINKED_UNVERIFIED': '<span class="text-xs px-2 py-0.5 rounded bg-amber-100 text-amber-700">Linked</span>',
+                'VERIFIED': '<span class="text-xs px-2 py-0.5 rounded bg-emerald-100 text-emerald-700">Verified</span>',
+                'DRIFT_DETECTED': '<span class="text-xs px-2 py-0.5 rounded bg-red-100 text-red-700">Drift</span>',
+                'draft': '<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-500">Unharvested</span>',
+                'certified': '<span class="text-xs px-2 py-0.5 rounded bg-emerald-100 text-emerald-700">Certified</span>',
+                'pending_certification': '<span class="text-xs px-2 py-0.5 rounded bg-amber-100 text-amber-700">Pending</span>'
+            };
+            return states[state] || '<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-500">-</span>';
         }
         
         // Update lifecycle rail on proposal detail page
@@ -2274,6 +2470,27 @@
             document.getElementById('reg-detail-created').textContent = metricView.created_at ? formatRelativeTime(metricView.created_at) : '-';
             document.getElementById('reg-detail-updated').textContent = metricView.updated_at ? formatRelativeTime(metricView.updated_at) : '-';
             document.getElementById('reg-detail-harvested').textContent = metricView.last_harvested_at ? formatRelativeTime(metricView.last_harvested_at) : '-';
+            
+            // Display filter and comment if available
+            const filterSpec = metricView.filter_spec;
+            const viewComment = metricView.view_comment;
+            const showFilterComment = filterSpec || viewComment;
+            
+            document.getElementById('reg-filter-comment-section').classList.toggle('hidden', !showFilterComment);
+            
+            if (filterSpec) {
+                document.getElementById('reg-filter-card').classList.remove('hidden');
+                document.getElementById('reg-detail-filter').textContent = filterSpec;
+            } else {
+                document.getElementById('reg-filter-card').classList.add('hidden');
+            }
+            
+            if (viewComment) {
+                document.getElementById('reg-comment-card').classList.remove('hidden');
+                document.getElementById('reg-detail-comment').textContent = viewComment;
+            } else {
+                document.getElementById('reg-comment-card').classList.add('hidden');
+            }
             document.getElementById('reg-detail-yaml').textContent = metricView.definition_text || metricView.yaml_definition || '# No YAML definition';
             document.getElementById('reg-detail-hash').textContent = (metricView.definition_hash || '-').slice(0, 16) + '...';
             

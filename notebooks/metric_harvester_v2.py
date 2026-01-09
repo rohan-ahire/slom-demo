@@ -201,6 +201,13 @@ def create_slom_tables_v2(config: HarvesterConfig):
         except:
             pass
     
+    # Add new columns to metric_view_registry table (filter_spec, view_comment)
+    for col_name, col_type in [("filter_spec", "STRING"), ("view_comment", "STRING")]:
+        try:
+            spark.sql(f"ALTER TABLE {config.metric_view_registry} ADD COLUMNS ({col_name} {col_type})")
+        except:
+            pass
+    
     # 5. Metric Dependencies (lineage)
     spark.sql(f"""
     CREATE TABLE IF NOT EXISTS {config.metric_dependencies} (
@@ -333,12 +340,21 @@ class MinimalYAMLParser:
     def _parse_key_value(self, line: str) -> Tuple[str, str]:
         """Parse 'key: value' or 'key:' from a line."""
         if ':' not in line:
-            return line.strip(), ''
+            return self._clean_key(line.strip()), ''
         
         colon_idx = line.index(':')
-        key = line[:colon_idx].strip()
+        key = self._clean_key(line[:colon_idx].strip())
         value = line[colon_idx + 1:].strip()
         return key, value
+    
+    def _clean_key(self, key: str) -> str:
+        """Remove quotes from a key."""
+        if not key:
+            return key
+        if (key.startswith('"') and key.endswith('"')) or \
+           (key.startswith("'") and key.endswith("'")):
+            return key[1:-1]
+        return key
     
     def _clean_value(self, value: str) -> str:
         """Remove quotes from a value."""
@@ -812,6 +828,8 @@ class ExtractedMetricView:
     definition_hash: str
     yaml_spec_version: Optional[str]
     source_table: Optional[str]
+    filter_spec: Optional[str]  # Global filter
+    view_comment: Optional[str]  # View-level comment
     owner: Optional[str]
     harvested_at: datetime
 
@@ -964,6 +982,20 @@ def extract_components(
     # Parse YAML
     parsed = parse_metric_view_yaml(yaml_str)
     
+    # Extract filter (can be string or list)
+    raw_filter = parsed.get("filter", "")
+    if isinstance(raw_filter, list):
+        filter_spec = " AND ".join(str(f) for f in raw_filter)
+    else:
+        filter_spec = str(raw_filter) if raw_filter else None
+    
+    # Extract view-level comment
+    view_comment = parsed.get("comment", None)
+    if isinstance(view_comment, str):
+        view_comment = view_comment.strip()
+    else:
+        view_comment = None
+    
     # Create metric view
     view = ExtractedMetricView(
         metric_view_id=metric_view_id,
@@ -975,37 +1007,55 @@ def extract_components(
         definition_hash=sha256_hash(yaml_str),
         yaml_spec_version=str(parsed.get("version", "")),
         source_table=parsed.get("source"),
+        filter_spec=filter_spec,
+        view_comment=view_comment,
         owner=owner,
         harvested_at=now
     )
     
-    # Extract joins
+    # Extract joins recursively (handles nested joins)
     joins_list = []
+    
+    def extract_joins_recursive(joins_array: List[Any], parent_join: str = None):
+        """Recursively extract joins including nested joins."""
+        if not isinstance(joins_array, list):
+            return
+        
+        for j in joins_array:
+            if not isinstance(j, dict):
+                continue
+            
+            # Handle both "on:" (condition) and "using:" (column list) join syntax
+            join_condition = j.get("on", "")
+            
+            # If no "on:", check for "using:" (column-based join)
+            if not join_condition:
+                using_cols = j.get("using", [])
+                if isinstance(using_cols, list) and using_cols:
+                    join_condition = f"USING ({', '.join(using_cols)})"
+                elif isinstance(using_cols, str):
+                    join_condition = f"USING ({using_cols})"
+            
+            join_name = j.get("name", "")
+            full_join_name = f"{parent_join}.{join_name}" if parent_join else join_name
+            
+            joins_list.append(ExtractedJoin(
+                metric_view_id=metric_view_id,
+                join_name=full_join_name,
+                join_source=j.get("source", ""),
+                join_condition=join_condition,
+                join_type=j.get("type", "inner"),
+                join_alias=j.get("alias"),
+                extracted_at=now
+            ))
+            
+            # Process nested joins
+            nested_joins = j.get("joins", [])
+            if nested_joins:
+                extract_joins_recursive(nested_joins, join_name)
+    
     raw_joins = parsed.get("joins", [])
-    if isinstance(raw_joins, list):
-        for j in raw_joins:
-            if isinstance(j, dict):
-                # Handle both "on:" (condition) and "using:" (column list) join syntax
-                join_condition = j.get("on", "")
-                
-                # If no "on:", check for "using:" (column-based join)
-                if not join_condition:
-                    using_cols = j.get("using", [])
-                    if isinstance(using_cols, list) and using_cols:
-                        # Convert using columns to a readable format
-                        join_condition = f"USING ({', '.join(using_cols)})"
-                    elif isinstance(using_cols, str):
-                        join_condition = f"USING ({using_cols})"
-                
-                joins_list.append(ExtractedJoin(
-                    metric_view_id=metric_view_id,
-                    join_name=j.get("name", ""),
-                    join_source=j.get("source", ""),
-                    join_condition=join_condition,
-                    join_type=j.get("type", "inner"),
-                    join_alias=j.get("alias"),
-                    extracted_at=now
-                ))
+    extract_joins_recursive(raw_joins)
     
     # Extract dimensions
     dimensions_list = []
@@ -1152,6 +1202,8 @@ VIEW_SCHEMA = StructType([
     StructField("definition_hash", StringType(), True),
     StructField("yaml_spec_version", StringType(), True),
     StructField("source_table", StringType(), True),
+    StructField("filter_spec", StringType(), True),
+    StructField("view_comment", StringType(), True),
     StructField("owner", StringType(), True),
     StructField("last_harvested_at", TimestampType(), True),
     StructField("created_at", TimestampType(), True),
@@ -1396,6 +1448,8 @@ def run_harvest_v2(config: HarvesterConfig) -> HarvestStats:
             "definition_hash": v.definition_hash,
             "yaml_spec_version": v.yaml_spec_version,
             "source_table": v.source_table,
+            "filter_spec": v.filter_spec,
+            "view_comment": v.view_comment,
             "owner": v.owner,
             "last_harvested_at": v.harvested_at,
             "created_at": v.harvested_at,
@@ -1414,17 +1468,19 @@ def run_harvest_v2(config: HarvesterConfig) -> HarvestStats:
             target.definition_hash = source.definition_hash,
             target.yaml_spec_version = source.yaml_spec_version,
             target.source_table = source.source_table,
+            target.filter_spec = source.filter_spec,
+            target.view_comment = source.view_comment,
             target.owner = source.owner,
             target.last_harvested_at = source.last_harvested_at,
             target.updated_at = source.updated_at
         WHEN NOT MATCHED THEN INSERT (
             metric_view_id, catalog_name, schema_name, view_name, full_name,
             yaml_definition, definition_hash, yaml_spec_version, source_table,
-            owner, lifecycle_status, last_harvested_at, created_at, updated_at
+            filter_spec, view_comment, owner, lifecycle_status, last_harvested_at, created_at, updated_at
         ) VALUES (
             source.metric_view_id, source.catalog_name, source.schema_name, source.view_name, source.full_name,
             source.yaml_definition, source.definition_hash, source.yaml_spec_version, source.source_table,
-            source.owner, 'draft', source.last_harvested_at, source.created_at, source.updated_at
+            source.filter_spec, source.view_comment, source.owner, 'draft', source.last_harvested_at, source.created_at, source.updated_at
         )
         """)
         print(f"✓ Upserted {len(all_views)} metric views")
