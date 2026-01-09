@@ -163,11 +163,6 @@
                     <span>Metric Proposals</span>
                     <span class="ml-auto bg-purple-100 text-purple-700 text-[10px] px-1.5 py-0.5 rounded font-medium">NEW</span>
                 </a>
-                <a href="#" onclick="showPage('metrics')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="metrics">
-                    <i data-lucide="box" class="w-[18px] h-[18px]"></i>
-                    <span>Demo Metrics</span>
-                </a>
-                
                 <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-3 pt-4 pb-1">Governance</p>
                 <a href="#" onclick="showPage('approvals')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="approvals">
                     <i data-lucide="clipboard-check" class="w-[18px] h-[18px]"></i>
@@ -258,13 +253,13 @@
                             <p class="text-2xl font-bold text-amber-600" id="stat-draft">0</p>
                             <p class="text-xs text-gray-400 mt-1">Awaiting review</p>
                         </div>
-                        <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition">
+                        <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition" onclick="showPage('proposals')">
                             <div class="flex justify-between items-start mb-3">
-                                <p class="text-sm text-gray-500">Demo Metrics</p>
-                                <i data-lucide="box" class="w-4 h-4 text-purple-500"></i>
+                                <p class="text-sm text-gray-500">Proposals</p>
+                                <i data-lucide="file-plus" class="w-4 h-4 text-purple-500"></i>
                             </div>
-                            <p class="text-2xl font-bold text-purple-600" id="stat-total">0</p>
-                            <p class="text-xs text-gray-400 mt-1">In-memory demo</p>
+                            <p class="text-2xl font-bold text-purple-600" id="stat-proposals">0</p>
+                            <p class="text-xs text-gray-400 mt-1">Metric proposals</p>
                         </div>
                         <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition">
                             <div class="flex justify-between items-start mb-3">
@@ -353,24 +348,6 @@
 
                     <div class="grid grid-cols-1 gap-4" id="registry-grid">
                         <p class="text-gray-400 text-center py-8 text-sm">Loading measures...</p>
-                    </div>
-                </div>
-
-                <!-- Metrics Page (demo data) -->
-                <div id="page-metrics" class="page hidden space-y-6">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <h2 class="text-xl font-semibold text-gray-900">Demo Metrics</h2>
-                            <p class="text-gray-500 text-sm">In-memory demo data (not from Delta tables)</p>
-                        </div>
-                        <button id="create-metric-btn" onclick="showCreateMetricModal()" class="hidden bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition text-sm font-medium">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            New Metric
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-4" id="metrics-grid">
-                        <p class="text-gray-400 text-center py-8 col-span-3 text-sm">Loading metrics...</p>
                     </div>
                 </div>
 
@@ -968,7 +945,6 @@
 
     <script>
         let currentUser = null;
-        let metrics = [];
         let registryMetrics = [];
         let approvals = [];
         let users = [];
@@ -1119,15 +1095,14 @@
 
         async function loadData() {
             try {
-                metrics = await api('/metrics');
-                approvals = await api('/approvals');
-                const activity = await api('/activity?limit=8');
+                approvals = await api('/approvals').catch(() => []);
+                const activity = await api('/activity?limit=8').catch(() => []);
+                const proposals = await api('/proposals').catch(() => []);
                 
-                const domains = [...new Set(metrics.map(m => m.domain))];
-                
-                document.getElementById('stat-total').textContent = metrics.length;
-                document.getElementById('stat-certified').textContent = metrics.filter(m => m.status === 'certified').length;
-                document.getElementById('stat-draft').textContent = metrics.filter(m => m.status === 'draft').length;
+                // Update stats
+                document.getElementById('stat-proposals').textContent = proposals.length;
+                document.getElementById('stat-certified').textContent = allMeasures.filter(m => m.lifecycle_status === 'certified').length;
+                document.getElementById('stat-draft').textContent = allMeasures.filter(m => m.lifecycle_status === 'draft' || !m.lifecycle_status).length;
                 
                 document.getElementById('approval-pending').textContent = approvals.filter(a => a.status === 'pending').length;
                 document.getElementById('approval-approved').textContent = approvals.filter(a => a.status === 'approved').length;
@@ -1135,7 +1110,6 @@
                 document.getElementById('approval-rejected').textContent = approvals.filter(a => a.status === 'rejected').length;
                 
                 renderActivity(activity);
-                renderMetrics(metrics);
                 renderApprovals(approvals);
                 
                 if (currentUser?.role === 'admin') {
@@ -2035,13 +2009,6 @@
             document.getElementById('activity-list').innerHTML = activity.length === 0 
                 ? '<p class="text-gray-400 text-center py-8 text-sm">No recent activity</p>'
                 : activity.map(a => '<div class="flex items-start gap-3 py-3 border-b border-gray-50 last:border-0"><span class="text-lg">' + (icons[a.action] || '📌') + '</span><div class="flex-1 min-w-0"><p class="text-sm text-gray-700">' + a.summary + '</p><p class="text-xs text-gray-400 mt-0.5">' + a.actor_name + ' • ' + formatTime(a.ts) + '</p></div></div>').join('');
-        }
-
-        function renderMetrics(list) {
-            document.getElementById('metrics-grid').innerHTML = list.length === 0
-                ? '<p class="text-gray-400 text-center py-8 col-span-3 text-sm">No metrics found</p>'
-                : list.map(m => '<div class="bg-white border border-gray-200 rounded-xl p-5 cursor-pointer card-hover transition animate-fade-in"><div class="flex justify-between items-start mb-3"><h3 class="font-medium text-gray-900">' + m.name + '</h3><span class="status-' + m.status + ' px-2 py-0.5 rounded text-xs font-medium">' + m.status + '</span></div><p class="text-sm text-gray-500 mb-4 line-clamp-2">' + (m.description || 'No description') + '</p><div class="flex justify-between items-center text-xs text-gray-400"><span>' + m.domain + '</span><span>v' + m.version + '</span></div></div>').join('');
-            lucide.createIcons();
         }
 
         function renderRegistryMetrics(list) {
