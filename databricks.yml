@@ -1,0 +1,158 @@
+# Databricks Asset Bundle for SLOM Registry App
+bundle:
+  name: slom-registry
+
+workspace:
+  host: https://e2-demo-field-eng.cloud.databricks.com
+  profile: dev
+
+# Variables
+variables:
+  catalog:
+    description: "Target catalog for SLOM tables"
+    default: "main"
+  schema:
+    description: "Target schema for SLOM tables"
+    default: "slom"
+  harvest_catalogs:
+    description: "Catalogs to harvest metric views from"
+    default: "main,analytics"
+
+# Sync configuration - what files to include
+sync:
+  include:
+    - "backend/**"
+    - "static/**"
+    - "notebooks/**"
+    - "app.yaml"
+    - "requirements.txt"
+  exclude:
+    - "backend/venv/**"
+    - "**/__pycache__/**"
+    - "*.pyc"
+    - ".env*"
+
+# Resource definitions
+resources:
+  # SLOM Registry App - runs on serverless compute
+  apps:
+    slom_registry:
+      name: "slom-registry"
+      description: "SLOM Registry - Semantic Layer Operating Model"
+      source_code_path: .
+
+  # Metric Harvester Job - scheduled workflow
+  jobs:
+    slom_metric_harvester:
+      name: "SLOM Metric Harvester"
+      description: "Harvests Unity Catalog Metric Views and stores in Delta tables"
+      
+      # Schedule: Run hourly
+      schedule:
+        quartz_cron_expression: "0 0 * * * ?"
+        timezone_id: "UTC"
+        pause_status: "PAUSED"  # Start paused, enable when ready
+      
+      # Email on failure
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+      
+      # Prevent concurrent runs
+      max_concurrent_runs: 1
+      
+      # Tasks
+      tasks:
+        - task_key: "harvest_metrics"
+          notebook_task:
+            notebook_path: "./notebooks/metric_harvester.py"
+            base_parameters:
+              catalog_allowlist: "users"
+              schema_allowlist: "rohan_ahire"
+              schema_denylist: ""
+              exclude_system_schemas: "true"
+              target_catalog: "users"
+              target_schema: "slom"
+              dry_run: "false"
+            source: "WORKSPACE"
+          
+          # Timeout after 1 hour
+          timeout_seconds: 3600
+      
+      # Tags for organization
+      tags:
+        project: "slom"
+        component: "harvester"
+
+    # Metric Harvester v2 Job
+    slom_metric_harvester_v2:
+      name: "SLOM Metric Harvester v2"
+      description: "Harvests UC Metric Views with detailed component extraction"
+      
+      schedule:
+        quartz_cron_expression: "0 0 * * * ?"
+        timezone_id: "UTC"
+        pause_status: "PAUSED"
+      
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+      
+      max_concurrent_runs: 1
+      
+      tasks:
+        - task_key: "harvest_metrics_v2"
+          notebook_task:
+            notebook_path: "./notebooks/metric_harvester_v2.py"
+            base_parameters:
+              catalog_allowlist: "users"
+              schema_allowlist: "*"
+              exclude_system_schemas: "true"
+              target_catalog: "users"
+              target_schema: "slom"
+              dry_run: "false"
+            source: "WORKSPACE"
+          
+          timeout_seconds: 3600
+      
+      tags:
+        project: "slom"
+        component: "harvester-v2"
+
+    # Proposals DDL setup job
+    slom_proposals_setup:
+      name: "SLOM Proposals DDL Setup"
+      
+      tasks:
+        - task_key: "setup_proposals_tables"
+          notebook_task:
+            notebook_path: "./notebooks/proposals_ddl.py"
+            source: "WORKSPACE"
+          
+          timeout_seconds: 600
+      
+      tags:
+        project: "slom"
+        component: "proposals-setup"
+
+# Target environments
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: "main"
+      schema: "slom"
+      harvest_catalogs: "main"
+  
+  prod:
+    mode: production
+    variables:
+      catalog: "main"
+      schema: "slom"
+      harvest_catalogs: "main,analytics,metrics"
+    resources:
+      jobs:
+        slom_metric_harvester:
+          schedule:
+            pause_status: "UNPAUSED"  # Enable in production

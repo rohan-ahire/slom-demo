@@ -1,0 +1,250 @@
+# SLOM Metric Harvester - Databricks Workflow Configuration
+# 
+# This file defines the recommended workflow configuration for scheduling
+# the Metric Harvester notebook. Import this into your Databricks workspace
+# or use it as a reference for manual workflow creation.
+#
+# Deployment Options:
+# 1. Use Databricks Asset Bundles (databricks.yml) - recommended
+# 2. Create workflow manually in Databricks UI
+# 3. Use Databricks CLI: databricks jobs create --json <config>
+
+# ============================================================================
+# OPTION 1: Databricks Asset Bundle Configuration (add to databricks.yml)
+# ============================================================================
+
+# Add this section to your existing databricks.yml under resources:
+#
+# resources:
+#   jobs:
+#     slom_metric_harvester:
+#       name: "SLOM Metric Harvester"
+#       description: "Harvests Unity Catalog Metric Views and stores in Delta tables"
+#       
+#       # Schedule: Run hourly
+#       schedule:
+#         quartz_cron_expression: "0 0 * * * ?"  # Every hour at minute 0
+#         timezone_id: "UTC"
+#         pause_status: "UNPAUSED"
+#       
+#       # Alerts on failure
+#       email_notifications:
+#         on_failure:
+#           - your-team@company.com
+#       
+#       # Compute configuration
+#       job_clusters:
+#         - job_cluster_key: "harvest_cluster"
+#           new_cluster:
+#             spark_version: "14.3.x-scala2.12"
+#             node_type_id: "i3.xlarge"
+#             num_workers: 0  # Single node for harvesting
+#             spark_conf:
+#               "spark.databricks.cluster.profile": "singleNode"
+#               "spark.master": "local[*]"
+#             custom_tags:
+#               "ResourceClass": "SingleNode"
+#             data_security_mode: "SINGLE_USER"
+#       
+#       tasks:
+#         - task_key: "harvest_metrics"
+#           job_cluster_key: "harvest_cluster"
+#           notebook_task:
+#             notebook_path: "/Workspace/Users/${var.user_email}/slom-demo/notebooks/metric_harvester"
+#             base_parameters:
+#               catalog_allowlist: "main,analytics"
+#               schema_allowlist: "*"
+#               exclude_system_schemas: "true"
+#               target_catalog: "main"
+#               target_schema: "slom"
+#               dry_run: "false"
+#           timeout_seconds: 3600  # 1 hour timeout
+
+# ============================================================================
+# OPTION 2: Databricks REST API / CLI JSON Configuration
+# ============================================================================
+
+# Save this as workflow_job.json and run:
+# databricks jobs create --json @workflow_job.json
+
+workflow_job:
+  name: "SLOM Metric Harvester"
+  description: "Harvests Unity Catalog Metric Views and stores in Delta tables"
+  
+  # Schedule options (choose one):
+  # Hourly:
+  schedule:
+    quartz_cron_expression: "0 0 * * * ?"
+    timezone_id: "UTC"
+    pause_status: "UNPAUSED"
+  
+  # Alternative schedules:
+  # Every 15 minutes: "0 0/15 * * * ?"
+  # Daily at 6 AM UTC: "0 0 6 * * ?"
+  # Every 4 hours: "0 0 0/4 * * ?"
+  
+  # Use serverless compute (recommended)
+  tasks:
+    - task_key: "harvest_metrics"
+      notebook_task:
+        notebook_path: "/Workspace/Users/YOUR_EMAIL/slom-demo/notebooks/metric_harvester"
+        base_parameters:
+          catalog_allowlist: "main,analytics,metrics"
+          schema_allowlist: "*"
+          schema_denylist: ""
+          exclude_system_schemas: "true"
+          target_catalog: "main"
+          target_schema: "slom"
+          dry_run: "false"
+        source: "WORKSPACE"
+      
+      # Option A: Serverless compute
+      environment_key: "default"
+      
+      # Option B: Job cluster (uncomment and configure)
+      # new_cluster:
+      #   spark_version: "14.3.x-scala2.12"
+      #   node_type_id: "i3.xlarge"
+      #   num_workers: 0
+      #   spark_conf:
+      #     "spark.databricks.cluster.profile": "singleNode"
+      #     "spark.master": "local[*]"
+      
+      timeout_seconds: 3600
+  
+  # Notifications
+  email_notifications:
+    on_failure:
+      - data-team@company.com
+    on_success: []
+  
+  # Retry policy
+  max_concurrent_runs: 1
+  
+  # Tags for organization
+  tags:
+    project: "slom"
+    component: "harvester"
+    environment: "production"
+
+# ============================================================================
+# OPTION 3: Manual UI Configuration Steps
+# ============================================================================
+
+manual_setup_steps:
+  - step: 1
+    action: "Navigate to Workflows in Databricks workspace"
+  
+  - step: 2
+    action: "Click 'Create Job'"
+  
+  - step: 3
+    action: "Configure job"
+    details:
+      name: "SLOM Metric Harvester"
+      task_name: "harvest_metrics"
+      type: "Notebook"
+      path: "/Workspace/Users/YOUR_EMAIL/slom-demo/notebooks/metric_harvester"
+  
+  - step: 4
+    action: "Add parameters"
+    parameters:
+      - name: "catalog_allowlist"
+        value: "main,analytics"
+      - name: "schema_allowlist"
+        value: "*"
+      - name: "exclude_system_schemas"
+        value: "true"
+      - name: "target_catalog"
+        value: "main"
+      - name: "target_schema"
+        value: "slom"
+      - name: "dry_run"
+        value: "false"
+  
+  - step: 5
+    action: "Configure compute"
+    options:
+      - "Use Serverless (recommended)"
+      - "Create new job cluster with single node"
+      - "Use existing all-purpose cluster (dev only)"
+  
+  - step: 6
+    action: "Set schedule"
+    recommended: "Every hour (0 0 * * * ?)"
+  
+  - step: 7
+    action: "Configure notifications"
+    recommended: "Email on failure"
+  
+  - step: 8
+    action: "Save and run once to verify"
+
+# ============================================================================
+# Configuration Reference
+# ============================================================================
+
+parameters_reference:
+  catalog_allowlist:
+    description: "Comma-separated list of catalogs to scan"
+    example: "main,analytics,metrics"
+    required: true
+  
+  schema_allowlist:
+    description: "Comma-separated list of schemas to scan, or * for all"
+    example: "*"
+    default: "*"
+  
+  schema_denylist:
+    description: "Comma-separated list of schemas to exclude"
+    example: "sandbox,temp,staging"
+    default: ""
+  
+  exclude_system_schemas:
+    description: "Whether to exclude system schemas (information_schema, etc.)"
+    values: ["true", "false"]
+    default: "true"
+  
+  target_catalog:
+    description: "Catalog where SLOM tables will be created"
+    example: "main"
+    required: true
+  
+  target_schema:
+    description: "Schema where SLOM tables will be created"
+    example: "slom"
+    default: "slom"
+  
+  dry_run:
+    description: "If true, harvest runs but doesn't write to tables"
+    values: ["true", "false"]
+    default: "false"
+
+# ============================================================================
+# Recommended Schedules by Use Case
+# ============================================================================
+
+recommended_schedules:
+  development:
+    description: "Manual runs only for testing"
+    cron: null
+    
+  staging:
+    description: "Run every 4 hours during business hours"
+    cron: "0 0 8-20/4 * * ?"
+    timezone: "America/New_York"
+    
+  production_standard:
+    description: "Run hourly, 24/7"
+    cron: "0 0 * * * ?"
+    timezone: "UTC"
+    
+  production_frequent:
+    description: "Run every 15 minutes for near-real-time sync"
+    cron: "0 0/15 * * * ?"
+    timezone: "UTC"
+    
+  production_daily:
+    description: "Run once daily at 2 AM UTC (for stable environments)"
+    cron: "0 0 2 * * ?"
+    timezone: "UTC"

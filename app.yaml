@@ -1,0 +1,30 @@
+# Databricks App Configuration for SLOM Registry
+command:
+  - "uvicorn"
+  - "backend.app.main:app"
+  - "--host"
+  - "0.0.0.0"
+  - "--port"
+  - "8000"
+
+env:
+  - name: APP_ENV
+    value: production
+  - name: DEMO_MODE
+    value: "true"
+  - name: JWT_SECRET_KEY
+    value: slom-registry-databricks-serverless-key
+  - name: PYTHONPATH
+    value: "."
+  - name: SLOM_SQL_WAREHOUSE_ID
+    value: "4b9b953939869799"
+  - name: SLOM_CATALOG
+    value: "users"
+  - name: SLOM_SCHEMA
+    value: "slom"
+
+resources:
+  - name: slom-sql-warehouse
+    sql_warehouse:
+      id: "4b9b953939869799"
+      permission: CAN_USE

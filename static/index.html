@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLOM Registry - Semantic Layer Operating Model</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', system-ui, sans-serif; }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .animate-pulse-once { animation: pulseHighlight 2s ease-out forwards; }
+        @keyframes pulseHighlight { 
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); } 
+            50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        
+        .status-certified { background: #ecfdf5; color: #059669; }
+        .status-draft { background: #fef3c7; color: #d97706; }
+        .status-deprecated { background: #f3f4f6; color: #6b7280; }
+        .status-pending { background: #dbeafe; color: #2563eb; }
+        .status-approved { background: #ecfdf5; color: #059669; }
+        .status-rejected { background: #fee2e2; color: #dc2626; }
+        
+        .role-admin { background: #f3e8ff; color: #7c3aed; }
+        .role-steward { background: #dbeafe; color: #2563eb; }
+        .role-analyst { background: #ecfdf5; color: #059669; }
+        .role-viewer { background: #f3f4f6; color: #6b7280; }
+        
+        .nav-active { background: #f3f4f6; color: #111827; font-weight: 500; }
+        .card-hover:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-color: #e5e7eb; }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f9fafb; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        
+        pre.yaml { white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen">
+    <!-- Login Screen -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-white">
+        <div class="w-full max-w-md animate-fade-in">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-500/20">
+                    <i data-lucide="database" class="w-8 h-8 text-white"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-900">SLOM Registry</h1>
+                <p class="text-gray-500 mt-1">Semantic Layer Operating Model</p>
+            </div>
+            
+            <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                <p class="text-sm text-gray-500 text-center mb-5">Select a role to continue</p>
+                
+                <div class="space-y-2">
+                    <button onclick="quickLogin('admin')" class="w-full bg-white hover:bg-gray-50 border border-gray-200 rounded-xl p-4 flex justify-between items-center transition group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                                <i data-lucide="shield" class="w-5 h-5 text-purple-600"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-medium text-gray-900">Admin</p>
+                                <p class="text-sm text-gray-500">Full system access</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400 group-hover:text-gray-600"></i>
+                    </button>
+                    
+                    <button onclick="quickLogin('steward')" class="w-full bg-white hover:bg-gray-50 border border-gray-200 rounded-xl p-4 flex justify-between items-center transition group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                                <i data-lucide="badge-check" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-medium text-gray-900">Steward</p>
+                                <p class="text-sm text-gray-500">Approve & certify metrics</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400 group-hover:text-gray-600"></i>
+                    </button>
+                    
+                    <button onclick="quickLogin('analyst')" class="w-full bg-white hover:bg-gray-50 border border-gray-200 rounded-xl p-4 flex justify-between items-center transition group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-600"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-medium text-gray-900">Analyst</p>
+                                <p class="text-sm text-gray-500">Create & propose changes</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400 group-hover:text-gray-600"></i>
+                    </button>
+                    
+                    <button onclick="quickLogin('viewer')" class="w-full bg-white hover:bg-gray-50 border border-gray-200 rounded-xl p-4 flex justify-between items-center transition group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center">
+                                <i data-lucide="eye" class="w-5 h-5 text-gray-600"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-medium text-gray-900">Viewer</p>
+                                <p class="text-sm text-gray-500">Read-only access</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400 group-hover:text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <p class="text-center text-sm text-gray-400 mt-6">Powered by Databricks</p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 w-60 bg-white border-r border-gray-200 z-50 flex flex-col">
+            <div class="h-14 flex items-center gap-2.5 px-4 border-b border-gray-100">
+                <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                    <i data-lucide="database" class="w-4 h-4 text-white"></i>
+                </div>
+                <span class="font-semibold text-gray-900">SLOM Registry</span>
+            </div>
+            
+            <nav class="flex-1 p-3 space-y-1">
+                <a href="#" onclick="showPage('overview')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="overview">
+                    <i data-lucide="home" class="w-[18px] h-[18px]"></i>
+                    <span>Home</span>
+                </a>
+                
+                <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-3 pt-4 pb-1">Data Products</p>
+                <a href="#" onclick="showPage('registry')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="registry">
+                    <i data-lucide="layers" class="w-[18px] h-[18px]"></i>
+                    <span>Metric Registry</span>
+                    <span class="ml-auto bg-blue-100 text-blue-700 text-[10px] px-1.5 py-0.5 rounded font-medium">UC</span>
+                </a>
+                <a href="#" onclick="showPage('proposals')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="proposals">
+                    <i data-lucide="file-plus" class="w-[18px] h-[18px]"></i>
+                    <span>Metric Proposals</span>
+                    <span class="ml-auto bg-purple-100 text-purple-700 text-[10px] px-1.5 py-0.5 rounded font-medium">NEW</span>
+                </a>
+                <a href="#" onclick="showPage('metrics')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="metrics">
+                    <i data-lucide="box" class="w-[18px] h-[18px]"></i>
+                    <span>Demo Metrics</span>
+                </a>
+                
+                <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-3 pt-4 pb-1">Governance</p>
+                <a href="#" onclick="showPage('approvals')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="approvals">
+                    <i data-lucide="clipboard-check" class="w-[18px] h-[18px]"></i>
+                    <span>Asset Review</span>
+                </a>
+                
+                <div id="admin-nav" class="hidden">
+                    <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-3 pt-4 pb-1">System</p>
+                    <a href="#" onclick="showPage('admin')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="admin">
+                        <i data-lucide="settings" class="w-[18px] h-[18px]"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" onclick="showPage('harvests')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="harvests">
+                        <i data-lucide="refresh-cw" class="w-[18px] h-[18px]"></i>
+                        <span>Harvest Runs</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="p-3 border-t border-gray-100">
+                <div class="flex items-center gap-3 px-2 py-2">
+                    <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-sm font-medium text-gray-600" id="user-avatar">U</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-gray-900 truncate" id="user-name">User</p>
+                        <p class="text-xs text-gray-500 truncate" id="user-email">user@example.com</p>
+                    </div>
+                    <button onclick="logout()" class="p-1.5 hover:bg-gray-100 rounded-lg transition" title="Logout">
+                        <i data-lucide="log-out" class="w-4 h-4 text-gray-400"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="pl-60">
+            <header class="h-14 border-b border-gray-200 flex items-center justify-between px-6 bg-white sticky top-0 z-40">
+                <div class="flex items-center gap-4">
+                    <nav class="flex items-center gap-1 text-sm">
+                        <i data-lucide="home" class="w-4 h-4 text-gray-400"></i>
+                    </nav>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <input type="text" placeholder="Search metrics..." 
+                               class="w-80 bg-gray-50 border border-gray-200 rounded-lg px-4 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                            <i data-lucide="search" class="w-4 h-4 text-gray-400"></i>
+                        </div>
+                    </div>
+                    <span id="user-role-badge" class="px-2.5 py-1 rounded-md text-xs font-medium"></span>
+                </div>
+            </header>
+
+            <main class="p-6 max-w-7xl mx-auto">
+                <!-- Overview Page -->
+                <div id="page-overview" class="page space-y-6">
+                    <div class="text-center py-8">
+                        <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-500/20">
+                            <i data-lucide="database" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <h1 class="text-2xl font-bold text-gray-900">SLOM Registry</h1>
+                        <p class="text-gray-500 mt-1 max-w-md mx-auto">Manage semantic layer metrics, certifications, and governance</p>
+                    </div>
+                    
+                    <h2 class="text-lg font-semibold text-gray-900">Overview</h2>
+                    
+                    <div class="grid grid-cols-5 gap-4" id="stats-grid">
+                        <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition">
+                            <div class="flex justify-between items-start mb-3">
+                                <p class="text-sm text-gray-500">Registry Metrics</p>
+                                <i data-lucide="layers" class="w-4 h-4 text-blue-500"></i>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-900" id="stat-registry">0</p>
+                            <p class="text-xs text-gray-400 mt-1">From Unity Catalog</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition">
+                            <div class="flex justify-between items-start mb-3">
+                                <p class="text-sm text-gray-500">Certified</p>
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+                            </div>
+                            <p class="text-2xl font-bold text-emerald-600" id="stat-certified">0</p>
+                            <p class="text-xs text-gray-400 mt-1">Production ready</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition">
+                            <div class="flex justify-between items-start mb-3">
+                                <p class="text-sm text-gray-500">In Draft</p>
+                                <i data-lucide="pencil" class="w-4 h-4 text-amber-500"></i>
+                            </div>
+                            <p class="text-2xl font-bold text-amber-600" id="stat-draft">0</p>
+                            <p class="text-xs text-gray-400 mt-1">Awaiting review</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition">
+                            <div class="flex justify-between items-start mb-3">
+                                <p class="text-sm text-gray-500">Demo Metrics</p>
+                                <i data-lucide="box" class="w-4 h-4 text-purple-500"></i>
+                            </div>
+                            <p class="text-2xl font-bold text-purple-600" id="stat-total">0</p>
+                            <p class="text-xs text-gray-400 mt-1">In-memory demo</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition">
+                            <div class="flex justify-between items-start mb-3">
+                                <p class="text-sm text-gray-500">Domains</p>
+                                <i data-lucide="folder" class="w-4 h-4 text-purple-500"></i>
+                            </div>
+                            <p class="text-2xl font-bold text-purple-600" id="stat-domains">0</p>
+                            <p class="text-xs text-gray-400 mt-1">Catalog.Schema</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="col-span-2 bg-white border border-gray-200 rounded-xl">
+                            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="activity" class="w-4 h-4 text-gray-400"></i>
+                                    <h3 class="font-medium text-gray-900">Recent Activity</h3>
+                                </div>
+                            </div>
+                            <div class="p-5" id="activity-list">
+                                <p class="text-gray-400 text-center py-8 text-sm">Loading activity...</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white border border-gray-200 rounded-xl">
+                            <div class="px-5 py-4 border-b border-gray-100">
+                                <h3 class="font-medium text-gray-900">Quick Actions</h3>
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <button onclick="showPage('registry')" class="w-full flex items-center gap-3 px-4 py-3 bg-blue-50 hover:bg-blue-100 rounded-lg transition text-left">
+                                    <i data-lucide="layers" class="w-4 h-4 text-blue-600"></i>
+                                    <span class="text-sm text-blue-700 font-medium">View UC Metrics</span>
+                                </button>
+                                <button onclick="showPage('metrics')" class="w-full flex items-center gap-3 px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition text-left">
+                                    <i data-lucide="plus" class="w-4 h-4 text-gray-500"></i>
+                                    <span class="text-sm text-gray-700">Create demo metric</span>
+                                </button>
+                                <button onclick="showPage('approvals')" class="w-full flex items-center gap-3 px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition text-left">
+                                    <i data-lucide="clipboard-check" class="w-4 h-4 text-gray-500"></i>
+                                    <span class="text-sm text-gray-700">Review approvals</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registry Page (from Delta tables) -->
+                <div id="page-registry" class="page hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-xl font-semibold text-gray-900">Metric Registry</h2>
+                            <p class="text-gray-500 text-sm">Harvested from Unity Catalog METRIC_VIEWs</p>
+                        </div>
+                        <button onclick="loadRegistryData()" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 px-4 py-2 rounded-lg flex items-center gap-2 transition text-sm">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl p-4 flex gap-4 items-center">
+                        <div class="flex-1 relative">
+                            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="registry-search" placeholder="Search measures by name..." 
+                                   class="w-full bg-gray-50 border border-gray-200 rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                   onkeyup="filterRegistryItems()">
+                        </div>
+                        
+                        <!-- View Toggle -->
+                        <div class="flex bg-gray-100 rounded-lg p-1">
+                            <button id="view-measures-btn" onclick="setRegistryView('measures')" class="px-3 py-1.5 rounded-md text-sm font-medium transition bg-white text-gray-900 shadow-sm">
+                                Measures
+                            </button>
+                            <button id="view-views-btn" onclick="setRegistryView('views')" class="px-3 py-1.5 rounded-md text-sm font-medium transition text-gray-500 hover:text-gray-700">
+                                Metric Views
+                            </button>
+                        </div>
+                        
+                        <select id="registry-status-filter" onchange="filterRegistryItems()" class="bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All Status</option>
+                            <option value="certified">Certified</option>
+                            <option value="pending_certification">Pending Approval</option>
+                            <option value="draft">Draft</option>
+                            <option value="deprecated">Deprecated</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4" id="registry-grid">
+                        <p class="text-gray-400 text-center py-8 text-sm">Loading measures...</p>
+                    </div>
+                </div>
+
+                <!-- Metrics Page (demo data) -->
+                <div id="page-metrics" class="page hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-xl font-semibold text-gray-900">Demo Metrics</h2>
+                            <p class="text-gray-500 text-sm">In-memory demo data (not from Delta tables)</p>
+                        </div>
+                        <button id="create-metric-btn" onclick="showCreateMetricModal()" class="hidden bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition text-sm font-medium">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            New Metric
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4" id="metrics-grid">
+                        <p class="text-gray-400 text-center py-8 col-span-3 text-sm">Loading metrics...</p>
+                    </div>
+                </div>
+
+                <!-- Proposals Page -->
+                <div id="page-proposals" class="page hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-xl font-semibold text-gray-900">Metric Proposals</h2>
+                            <p class="text-gray-500 text-sm">Define metrics with business context, then implement in UC</p>
+                        </div>
+                        <button onclick="showCreateProposalWizard()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition text-sm font-medium">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Create Metric
+                        </button>
+                    </div>
+
+                    <!-- Status filters -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-4 flex gap-4 items-center">
+                        <div class="flex-1 relative">
+                            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="proposal-search" placeholder="Search proposals..." 
+                                   class="w-full bg-gray-50 border border-gray-200 rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                   onkeyup="filterProposals()">
+                        </div>
+                        <select id="proposal-status-filter" onchange="filterProposals()" class="bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 text-sm">
+                            <option value="">All Status</option>
+                            <option value="DRAFT">Draft</option>
+                            <option value="SUBMITTED">Submitted</option>
+                            <option value="NEEDS_INFO">Needs Info</option>
+                            <option value="ACCEPTED">Accepted</option>
+                            <option value="IMPLEMENTED">Implemented</option>
+                            <option value="REJECTED">Rejected</option>
+                        </select>
+                        <label class="flex items-center gap-2 text-sm text-gray-600">
+                            <input type="checkbox" id="proposal-mine-filter" onchange="filterProposals()" class="rounded border-gray-300">
+                            My Proposals
+                        </label>
+                    </div>
+
+                    <!-- Stats cards -->
+                    <div class="grid grid-cols-5 gap-4">
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center">
+                                <i data-lucide="file-text" class="w-5 h-5 text-gray-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold text-gray-900" id="proposal-stat-draft">0</p>
+                                <p class="text-xs text-gray-500">Draft</p>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                                <i data-lucide="send" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold text-blue-600" id="proposal-stat-submitted">0</p>
+                                <p class="text-xs text-gray-500">Submitted</p>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
+                                <i data-lucide="help-circle" class="w-5 h-5 text-amber-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold text-amber-600" id="proposal-stat-needsinfo">0</p>
+                                <p class="text-xs text-gray-500">Needs Info</p>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold text-emerald-600" id="proposal-stat-accepted">0</p>
+                                <p class="text-xs text-gray-500">Accepted</p>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                                <i data-lucide="zap" class="w-5 h-5 text-purple-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold text-purple-600" id="proposal-stat-implemented">0</p>
+                                <p class="text-xs text-gray-500">Implemented</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proposals list -->
+                    <div id="proposals-grid" class="space-y-4">
+                        <p class="text-gray-400 text-center py-8 text-sm">Loading proposals...</p>
+                    </div>
+                </div>
+
+                <!-- Proposal Detail Page -->
+                <div id="page-proposal-detail" class="page hidden space-y-6">
+                    <div class="flex items-center gap-4">
+                        <button onclick="showPage('proposals')" class="p-2 hover:bg-gray-100 rounded-lg transition">
+                            <i data-lucide="arrow-left" class="w-5 h-5 text-gray-500"></i>
+                        </button>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3">
+                                <h2 class="text-xl font-semibold text-gray-900" id="prop-detail-name">Metric Name</h2>
+                                <span id="prop-detail-status" class="px-2.5 py-1 rounded-md text-xs font-medium"></span>
+                                <span id="prop-detail-lifecycle" class="px-2.5 py-1 rounded-md text-xs font-medium"></span>
+                            </div>
+                            <p class="text-gray-500 text-sm" id="prop-detail-domain">Domain</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6">
+                        <!-- Left column: Logical Definition -->
+                        <div class="col-span-2 space-y-6">
+                            <div class="bg-white border border-gray-200 rounded-xl">
+                                <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="file-text" class="w-4 h-4 text-gray-500"></i>
+                                        <h3 class="font-medium text-gray-900">Business Definition</h3>
+                                    </div>
+                                    <button id="prop-edit-btn" onclick="editProposal()" class="hidden text-blue-600 hover:text-blue-700 text-sm font-medium">Edit</button>
+                                </div>
+                                <div class="p-5 space-y-4">
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-1">Definition</p>
+                                        <p class="text-gray-900" id="prop-detail-definition">-</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-1">Purpose / Use Case</p>
+                                        <p class="text-gray-900" id="prop-detail-purpose">-</p>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-4">
+                                        <div>
+                                            <p class="text-xs text-gray-500 mb-1">Unit</p>
+                                            <p class="text-gray-900 font-medium" id="prop-detail-unit">-</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500 mb-1">Grain</p>
+                                            <p class="text-gray-900 font-medium" id="prop-detail-grain">-</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500 mb-1">Owner</p>
+                                            <p class="text-gray-900 font-medium" id="prop-detail-owner">-</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-1">Expected Dimensions</p>
+                                        <div id="prop-detail-dims" class="flex flex-wrap gap-2"></div>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-1">Validation Notes</p>
+                                        <p class="text-gray-700 text-sm" id="prop-detail-validation">-</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Physical Implementation (when bound) -->
+                            <div id="prop-physical-section" class="hidden bg-white border border-gray-200 rounded-xl">
+                                <div class="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+                                    <i data-lucide="code" class="w-4 h-4 text-purple-600"></i>
+                                    <h3 class="font-medium text-gray-900">Physical Implementation</h3>
+                                    <span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded text-xs font-medium">UC Metric View</span>
+                                </div>
+                                <div class="p-5 space-y-4">
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <p class="text-xs text-gray-500 mb-1">Metric View</p>
+                                            <p class="text-gray-900 font-mono text-sm" id="prop-physical-view">-</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500 mb-1">Measure Name</p>
+                                            <p class="text-gray-900 font-mono text-sm" id="prop-physical-measure">-</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-1">Expression</p>
+                                        <code class="text-sm text-gray-700 block bg-gray-50 p-3 rounded-lg" id="prop-physical-expr">-</code>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-1">Dependencies</p>
+                                        <div id="prop-physical-deps" class="flex flex-wrap gap-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right column: Actions & Timeline -->
+                        <div class="space-y-6">
+                            <!-- Actions Panel (for analysts) -->
+                            <div id="prop-analyst-panel" class="hidden bg-white border border-gray-200 rounded-xl">
+                                <div class="px-5 py-4 border-b border-gray-100">
+                                    <h3 class="font-medium text-gray-900">Analyst Actions</h3>
+                                </div>
+                                <div class="p-5 space-y-4">
+                                    <div id="prop-review-section">
+                                        <p class="text-sm text-gray-600 mb-3">Review this proposal:</p>
+                                        <textarea id="prop-analyst-notes" placeholder="Notes (optional)" class="w-full border border-gray-200 rounded-lg p-3 text-sm mb-3" rows="2"></textarea>
+                                        <div class="flex gap-2">
+                                            <button onclick="reviewProposal('ACCEPTED')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-lg text-sm font-medium">Accept</button>
+                                            <button onclick="reviewProposal('NEEDS_INFO')" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white py-2 rounded-lg text-sm font-medium">Need Info</button>
+                                            <button onclick="reviewProposal('REJECTED')" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg text-sm font-medium">Reject</button>
+                                        </div>
+                                    </div>
+                                    <div id="prop-bind-section" class="hidden border-t border-gray-100 pt-4">
+                                        <p class="text-sm text-gray-600 mb-3">Attach to UC Metric View:</p>
+                                        <div class="relative mb-3">
+                                            <input type="text" id="prop-bind-view-search" 
+                                                   placeholder="Search metric views..." 
+                                                   class="w-full border border-gray-200 rounded-lg p-2 text-sm"
+                                                   oninput="searchMetricViewsForBinding(this.value)"
+                                                   onfocus="showBindingDropdown()">
+                                            <input type="hidden" id="prop-bind-view" value="">
+                                            <div id="prop-bind-dropdown" class="hidden absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-48 overflow-y-auto">
+                                            </div>
+                                        </div>
+                                        <p id="prop-bind-selected" class="text-xs text-gray-500 mb-3 hidden">Selected: <span class="font-medium text-purple-600"></span></p>
+                                        <textarea id="prop-bind-notes" placeholder="Attachment notes (optional)" class="w-full border border-gray-200 rounded-lg p-2 text-sm mb-3" rows="2"></textarea>
+                                        <button onclick="attachProposal()" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-lg text-sm font-medium">Attach to Metric View</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit for review (for drafts) -->
+                            <div id="prop-submit-panel" class="hidden bg-white border border-gray-200 rounded-xl p-5">
+                                <button onclick="submitProposal()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium flex items-center justify-center gap-2">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    Submit for Review
+                                </button>
+                                <p class="text-xs text-gray-500 text-center mt-2">Submit to an analyst for feasibility review</p>
+                            </div>
+
+                            <!-- Timeline -->
+                            <div class="bg-white border border-gray-200 rounded-xl">
+                                <div class="px-5 py-4 border-b border-gray-100">
+                                    <h3 class="font-medium text-gray-900">Timeline</h3>
+                                </div>
+                                <div class="p-5" id="prop-timeline">
+                                    <p class="text-gray-400 text-sm">Loading timeline...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Proposal Wizard Modal -->
+                <div id="create-proposal-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+                    <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+                            <div>
+                                <h2 class="text-lg font-semibold text-gray-900">Create Metric Proposal</h2>
+                                <p class="text-sm text-gray-500">Step <span id="wizard-step-num">1</span> of 3</p>
+                            </div>
+                            <button onclick="closeCreateProposalWizard()" class="p-2 hover:bg-gray-100 rounded-lg transition">
+                                <i data-lucide="x" class="w-5 h-5 text-gray-500"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="p-6 overflow-y-auto max-h-[60vh]">
+                            <!-- Step 1: Logical Definition -->
+                            <div id="wizard-step-1" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Metric Name *</label>
+                                    <input type="text" id="wiz-metric-name" placeholder="e.g., Monthly Active Users" class="w-full border border-gray-200 rounded-lg p-3 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Business Definition *</label>
+                                    <textarea id="wiz-definition" placeholder="Plain English definition of what this metric measures..." class="w-full border border-gray-200 rounded-lg p-3 text-sm" rows="3"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Purpose / Use Case</label>
+                                    <textarea id="wiz-purpose" placeholder="How will this metric be used? What decisions will it support?" class="w-full border border-gray-200 rounded-lg p-3 text-sm" rows="2"></textarea>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Unit of Measure</label>
+                                        <input type="text" id="wiz-unit" placeholder="e.g., USD, Count, Percentage" class="w-full border border-gray-200 rounded-lg p-3 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Grain / Time Period</label>
+                                        <input type="text" id="wiz-grain" placeholder="e.g., Daily, Monthly, Per Order" class="w-full border border-gray-200 rounded-lg p-3 text-sm">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Domain / Team</label>
+                                    <input type="text" id="wiz-domain" placeholder="e.g., Sales, Marketing, Finance" class="w-full border border-gray-200 rounded-lg p-3 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Expected Dimensions (comma-separated)</label>
+                                    <input type="text" id="wiz-dimensions" placeholder="e.g., region, product_category, customer_segment" class="w-full border border-gray-200 rounded-lg p-3 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Validation Notes</label>
+                                    <textarea id="wiz-validation" placeholder="How can we validate this metric? Reference reports/dashboards?" class="w-full border border-gray-200 rounded-lg p-3 text-sm" rows="2"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Implementation Choice -->
+                            <div id="wizard-step-2" class="hidden space-y-4">
+                                <p class="text-sm text-gray-600 mb-4">Choose how to implement this metric:</p>
+                                
+                                <div class="border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-blue-500 transition" onclick="selectImplementationPath('existing')">
+                                    <label class="flex items-start gap-3 cursor-pointer">
+                                        <input type="radio" name="impl-path" value="existing" class="mt-1">
+                                        <div>
+                                            <p class="font-medium text-gray-900">Attach to Existing Metric View</p>
+                                            <p class="text-sm text-gray-500">Link this proposal to an already harvested UC Metric View</p>
+                                        </div>
+                                    </label>
+                                    <div id="existing-view-form" class="hidden mt-4 pl-6 space-y-3">
+                                        <div class="relative">
+                                            <input type="text" id="wiz-existing-view-search" 
+                                                   placeholder="Search metric views by name..." 
+                                                   class="w-full border border-gray-200 rounded-lg p-3 text-sm"
+                                                   oninput="searchMetricViews(this.value)"
+                                                   onfocus="showMetricViewDropdown()">
+                                            <input type="hidden" id="wiz-existing-view" value="">
+                                            <div id="wiz-view-dropdown" class="hidden absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                                            </div>
+                                        </div>
+                                        <p id="wiz-selected-view" class="text-xs text-gray-500 hidden">Selected: <span class="font-medium text-purple-600"></span></p>
+                                    </div>
+                                </div>
+                                
+                                <div class="border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-blue-500 transition" onclick="selectImplementationPath('propose')">
+                                    <label class="flex items-start gap-3 cursor-pointer">
+                                        <input type="radio" name="impl-path" value="propose" class="mt-1">
+                                        <div>
+                                            <p class="font-medium text-gray-900">Propose New Metric View</p>
+                                            <p class="text-sm text-gray-500">Suggest source tables, joins, and dimensions for analyst to implement</p>
+                                        </div>
+                                    </label>
+                                    <div id="propose-view-form" class="hidden mt-4 pl-6 space-y-3">
+                                        <div>
+                                            <label class="block text-xs text-gray-500 mb-1">Source Table</label>
+                                            <input type="text" id="wiz-source-table" placeholder="e.g., catalog.schema.fact_sales" class="w-full border border-gray-200 rounded-lg p-2 text-sm">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs text-gray-500 mb-1">Proposed Joins (one per line: name,source,condition)</label>
+                                            <textarea id="wiz-proposed-joins" placeholder="dim_customer,catalog.schema.dim_customer,fact.customer_id=dim_customer.id" class="w-full border border-gray-200 rounded-lg p-2 text-sm" rows="2"></textarea>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs text-gray-500 mb-1">Proposed Measure Expression</label>
+                                            <input type="text" id="wiz-proposed-expr" placeholder="e.g., SUM(amount)" class="w-full border border-gray-200 rounded-lg p-2 text-sm">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-blue-500 transition" onclick="selectImplementationPath('later')">
+                                    <label class="flex items-start gap-3 cursor-pointer">
+                                        <input type="radio" name="impl-path" value="later" class="mt-1" checked>
+                                        <div>
+                                            <p class="font-medium text-gray-900">Decide Later</p>
+                                            <p class="text-sm text-gray-500">Submit proposal without implementation details - analyst will determine</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Review -->
+                            <div id="wizard-step-3" class="hidden space-y-4">
+                                <div class="bg-gray-50 rounded-xl p-4 space-y-3">
+                                    <h3 class="font-medium text-gray-900">Review Your Proposal</h3>
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div>
+                                            <p class="text-gray-500">Metric Name</p>
+                                            <p class="font-medium" id="review-name">-</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-gray-500">Domain</p>
+                                            <p class="font-medium" id="review-domain">-</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm">
+                                        <p class="text-gray-500">Definition</p>
+                                        <p id="review-definition">-</p>
+                                    </div>
+                                    <div class="text-sm">
+                                        <p class="text-gray-500">Implementation</p>
+                                        <p id="review-implementation" class="font-mono text-purple-600">-</p>
+                                    </div>
+                                </div>
+                                <div class="bg-blue-50 border border-blue-100 rounded-lg p-4">
+                                    <p class="text-sm text-blue-800"><strong>Next steps:</strong> After creating, submit the proposal for analyst review. They will verify feasibility and bind it to a UC Metric View.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="px-6 py-4 border-t border-gray-100 flex justify-between">
+                            <button id="wizard-back-btn" onclick="wizardBack()" class="hidden px-4 py-2 text-gray-600 hover:text-gray-900">Back</button>
+                            <div class="flex-1"></div>
+                            <button id="wizard-next-btn" onclick="wizardNext()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium">Next</button>
+                            <button id="wizard-create-btn" onclick="createProposal()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-lg font-medium">Create Proposal</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Approvals Page -->
+                <div id="page-approvals" class="page hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-semibold text-gray-900">Asset Review</h2>
+                        <p class="text-gray-500 text-sm">Review and manage certification requests</p>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                                <i data-lucide="clock" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold text-gray-900" id="approval-pending">0</p>
+                                <p class="text-xs text-gray-500">Pending</p>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
+                                <i data-lucide="check" class="w-5 h-5 text-emerald-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold text-gray-900" id="approval-approved">0</p>
+                                <p class="text-xs text-gray-500">Approved</p>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
+                                <i data-lucide="message-square" class="w-5 h-5 text-orange-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold text-gray-900" id="approval-changes">0</p>
+                                <p class="text-xs text-gray-500">Changes Requested</p>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center">
+                                <i data-lucide="x" class="w-5 h-5 text-red-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold text-gray-900" id="approval-rejected">0</p>
+                                <p class="text-xs text-gray-500">Rejected</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="approvals-list" class="space-y-4">
+                        <p class="text-gray-400 text-center py-8 text-sm">Loading approvals...</p>
+                    </div>
+                </div>
+
+                <!-- Harvests Page -->
+                <div id="page-harvests" class="page hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-semibold text-gray-900">Harvest Runs</h2>
+                        <p class="text-gray-500 text-sm">History of metric harvesting from Unity Catalog</p>
+                    </div>
+                    <div id="harvests-list" class="space-y-4">
+                        <p class="text-gray-400 text-center py-8 text-sm">Loading harvest runs...</p>
+                    </div>
+                </div>
+
+                <!-- Admin Page -->
+                <div id="page-admin" class="page hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-semibold text-gray-900">Settings</h2>
+                        <p class="text-gray-500 text-sm">System configuration and user management</p>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="bg-white border border-gray-200 rounded-xl p-5">
+                            <p class="text-2xl font-bold text-gray-900" id="admin-users">0</p>
+                            <p class="text-sm text-gray-500">Total Users</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-5">
+                            <p class="text-2xl font-bold text-gray-900" id="admin-metrics">0</p>
+                            <p class="text-sm text-gray-500">Total Metrics</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-5">
+                            <p class="text-2xl font-bold text-amber-600" id="admin-pending">0</p>
+                            <p class="text-sm text-gray-500">Pending Approvals</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-5">
+                            <p class="text-2xl font-bold text-emerald-600" id="admin-certified">0</p>
+                            <p class="text-sm text-gray-500">Certified Metrics</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl">
+                        <div class="px-5 py-4 border-b border-gray-100">
+                            <h3 class="font-medium text-gray-900">Users</h3>
+                        </div>
+                        <div class="p-5" id="users-list">
+                            <p class="text-gray-400 text-center py-8 text-sm">Loading users...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registry Detail Page -->
+                <div id="page-registry-detail" class="page hidden space-y-6">
+                    <div class="flex items-center gap-4">
+                        <button onclick="showPage('registry')" class="p-2 hover:bg-gray-100 rounded-lg transition">
+                            <i data-lucide="arrow-left" class="w-5 h-5 text-gray-500"></i>
+                        </button>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3">
+                                <h2 class="text-xl font-semibold text-gray-900" id="reg-detail-name">Metric Name</h2>
+                                <span id="reg-detail-status" class="px-2.5 py-1 rounded-md text-xs font-medium"></span>
+                            </div>
+                            <p class="text-gray-500 text-sm" id="reg-detail-domain">Domain</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="bg-white border border-gray-200 rounded-xl p-4">
+                            <p class="text-xs text-gray-500 mb-1">Owner</p>
+                            <p class="font-medium text-gray-900 truncate" id="reg-detail-owner">-</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-4">
+                            <p class="text-xs text-gray-500 mb-1">Source Table</p>
+                            <p class="font-medium text-gray-900 truncate" id="reg-detail-source">-</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-4">
+                            <p class="text-xs text-gray-500 mb-1">Version</p>
+                            <p class="font-medium text-gray-900" id="reg-detail-version">-</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-4">
+                            <p class="text-xs text-gray-500 mb-1">Last Harvested</p>
+                            <p class="font-medium text-gray-900" id="reg-detail-harvested">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Measures -->
+                    <div class="bg-white border border-gray-200 rounded-xl">
+                        <div class="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+                            <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-500"></i>
+                            <h3 class="font-medium text-gray-900">Measures</h3>
+                            <span id="reg-measures-count" class="bg-blue-100 text-blue-600 px-2 py-0.5 rounded text-xs font-medium">0</span>
+                        </div>
+                        <div class="p-5" id="reg-measures-list">
+                            <p class="text-gray-400 text-sm">Loading measures...</p>
+                        </div>
+                    </div>
+
+                    <!-- Dimensions -->
+                    <div class="bg-white border border-gray-200 rounded-xl">
+                        <div class="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+                            <i data-lucide="grid-3x3" class="w-4 h-4 text-emerald-500"></i>
+                            <h3 class="font-medium text-gray-900">Dimensions</h3>
+                            <span id="reg-dimensions-count" class="bg-emerald-100 text-emerald-600 px-2 py-0.5 rounded text-xs font-medium">0</span>
+                        </div>
+                        <div class="p-5" id="reg-dimensions-list">
+                            <p class="text-gray-400 text-sm">Loading dimensions...</p>
+                        </div>
+                    </div>
+
+                    <!-- Joins -->
+                    <div class="bg-white border border-gray-200 rounded-xl">
+                        <div class="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+                            <i data-lucide="git-merge" class="w-4 h-4 text-purple-500"></i>
+                            <h3 class="font-medium text-gray-900">Joins</h3>
+                            <span id="reg-joins-count" class="bg-purple-100 text-purple-600 px-2 py-0.5 rounded text-xs font-medium">0</span>
+                        </div>
+                        <div class="p-5" id="reg-joins-list">
+                            <p class="text-gray-400 text-sm">Loading joins...</p>
+                        </div>
+                    </div>
+
+                    <!-- Dependencies (Lineage) -->
+                    <div class="bg-white border border-gray-200 rounded-xl">
+                        <div class="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+                            <i data-lucide="network" class="w-4 h-4 text-amber-500"></i>
+                            <h3 class="font-medium text-gray-900">Dependencies (Lineage)</h3>
+                            <span id="reg-deps-count" class="bg-amber-100 text-amber-600 px-2 py-0.5 rounded text-xs font-medium">0</span>
+                        </div>
+                        <div class="p-5" id="reg-deps-list">
+                            <p class="text-gray-400 text-sm">Loading dependencies...</p>
+                        </div>
+                    </div>
+
+                    <!-- YAML Definition -->
+                    <div class="bg-white border border-gray-200 rounded-xl">
+                        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="code" class="w-4 h-4 text-gray-500"></i>
+                                <h3 class="font-medium text-gray-900">YAML Definition</h3>
+                            </div>
+                            <code class="bg-gray-100 px-3 py-1 rounded text-xs font-mono text-gray-500" id="reg-detail-hash">-</code>
+                        </div>
+                        <div class="p-5">
+                            <pre class="yaml bg-gray-50 border border-gray-200 p-4 rounded-lg overflow-x-auto text-sm text-gray-700 font-mono max-h-96 overflow-y-auto" id="reg-detail-yaml">-- Loading...</pre>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-4 right-4 space-y-2 z-50"></div>
+
+    <script>
+        let currentUser = null;
+        let metrics = [];
+        let registryMetrics = [];
+        let approvals = [];
+        let users = [];
+
+        async function api(endpoint, options = {}) {
+            const res = await fetch('/api' + endpoint, {
+                ...options,
+                headers: { 'Content-Type': 'application/json', ...options.headers },
+                credentials: 'include'
+            });
+            if (!res.ok) throw new Error(await res.text());
+            return res.json();
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-red-600 text-white',
+                info: 'bg-gray-800 text-white'
+            };
+            toast.className = 'px-4 py-3 rounded-xl shadow-lg animate-fade-in text-sm ' + (colors[type] || colors.info);
+            toast.textContent = message;
+            document.getElementById('toast-container').appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        async function quickLogin(role) {
+            const emails = {
+                admin: 'admin@example.com',
+                steward: 'sarah.steward@example.com',
+                analyst: 'ana.analyst@example.com',
+                viewer: 'viewer@example.com'
+            };
+            try {
+                await api('/demo-login', {
+                    method: 'POST',
+                    body: JSON.stringify({ email: emails[role], role })
+                });
+                await loadUser();
+                showMainApp();
+                showToast('Logged in as ' + role, 'success');
+            } catch (e) {
+                showToast('Login failed', 'error');
+            }
+        }
+
+        async function logout() {
+            await api('/logout', { method: 'POST' });
+            currentUser = null;
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+        }
+
+        async function loadUser() {
+            currentUser = await api('/me');
+            document.getElementById('user-name').textContent = currentUser.name;
+            document.getElementById('user-email').textContent = currentUser.email;
+            document.getElementById('user-avatar').textContent = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            
+            const badge = document.getElementById('user-role-badge');
+            badge.textContent = currentUser.role;
+            badge.className = 'px-2.5 py-1 rounded-md text-xs font-medium role-' + currentUser.role;
+            
+            if (currentUser.role === 'admin') {
+                document.getElementById('admin-nav').classList.remove('hidden');
+            }
+            
+            if (['analyst', 'steward', 'admin'].includes(currentUser.role)) {
+                document.getElementById('create-metric-btn').classList.remove('hidden');
+            }
+        }
+
+        function showMainApp() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            showPage('overview');
+            loadData();
+            loadRegistryData();
+        }
+
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById('page-' + page).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('nav-active'));
+            const activeLink = document.querySelector('.nav-link[data-page="' + page + '"]');
+            if (activeLink) activeLink.classList.add('nav-active');
+            
+            if (page === 'harvests') loadHarvestRuns();
+            if (page === 'approvals') loadPendingCertifications();
+            if (page === 'proposals') loadProposals();
+            
+            lucide.createIcons();
+        }
+        
+        async function loadPendingCertifications() {
+            try {
+                const pending = await api('/registry/pending-certifications').catch(() => []);
+                const certified = allMeasures.filter(m => m.lifecycle_status === 'certified');
+                
+                document.getElementById('approval-pending').textContent = pending.length;
+                document.getElementById('approval-approved').textContent = certified.length;
+                
+                renderPendingCertifications(pending);
+            } catch (e) {
+                console.error('Failed to load pending certifications:', e);
+            }
+        }
+        
+        function renderPendingCertifications(pending) {
+            const canApprove = ['steward', 'admin'].includes(currentUser?.role);
+            const container = document.getElementById('approvals-list');
+            
+            if (pending.length === 0) {
+                container.innerHTML = '<div class="bg-white border border-gray-200 rounded-xl p-8 text-center"><i data-lucide="check-circle-2" class="w-12 h-12 text-emerald-400 mx-auto mb-3"></i><p class="text-gray-600 font-medium">All caught up!</p><p class="text-gray-400 text-sm">No pending certification requests</p></div>';
+                lucide.createIcons();
+                return;
+            }
+            
+            container.innerHTML = pending.map(p => {
+                const viewId = p.metric_view_id || '';
+                const viewName = p.view_name || viewId.split('.').pop();
+                const schema = p.schema_name || '';
+                const owner = p.owner || 'Unknown';
+                
+                return '<div class="bg-white border border-gray-200 rounded-xl overflow-hidden">' +
+                    '<div class="px-5 py-4 flex justify-between items-center">' +
+                        '<div>' +
+                            '<div class="flex items-center gap-2">' +
+                                '<h3 class="font-medium text-gray-900">' + viewName + '</h3>' +
+                                '<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded text-xs font-medium">pending</span>' +
+                            '</div>' +
+                            '<p class="text-sm text-gray-500 mt-0.5">' + schema + ' • Owner: ' + owner + '</p>' +
+                        '</div>' +
+                        (canApprove ? 
+                            '<div class="flex items-center gap-2">' +
+                                '<button onclick="approveCertification(\'' + encodeURIComponent(viewId) + '\')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition">Approve</button>' +
+                                '<button onclick="rejectCertification(\'' + encodeURIComponent(viewId) + '\')" class="bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 px-3 py-1.5 rounded-lg text-sm font-medium transition">Reject</button>' +
+                            '</div>' 
+                        : '') +
+                    '</div>' +
+                '</div>';
+            }).join('');
+            
+            lucide.createIcons();
+        }
+
+        async function loadData() {
+            try {
+                metrics = await api('/metrics');
+                approvals = await api('/approvals');
+                const activity = await api('/activity?limit=8');
+                
+                const domains = [...new Set(metrics.map(m => m.domain))];
+                
+                document.getElementById('stat-total').textContent = metrics.length;
+                document.getElementById('stat-certified').textContent = metrics.filter(m => m.status === 'certified').length;
+                document.getElementById('stat-draft').textContent = metrics.filter(m => m.status === 'draft').length;
+                
+                document.getElementById('approval-pending').textContent = approvals.filter(a => a.status === 'pending').length;
+                document.getElementById('approval-approved').textContent = approvals.filter(a => a.status === 'approved').length;
+                document.getElementById('approval-changes').textContent = approvals.filter(a => a.status === 'changes_requested').length;
+                document.getElementById('approval-rejected').textContent = approvals.filter(a => a.status === 'rejected').length;
+                
+                renderActivity(activity);
+                renderMetrics(metrics);
+                renderApprovals(approvals);
+                
+                if (currentUser?.role === 'admin') {
+                    loadAdminData();
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        let registryView = 'measures'; // Default to measures view
+        let allMeasures = [];
+        
+        async function loadRegistryData() {
+            try {
+                // Load both measures and metric views
+                [allMeasures, registryMetrics] = await Promise.all([
+                    api('/registry/measures').catch(() => []),
+                    api('/registry/metrics').catch(() => [])
+                ]);
+                const stats = await api('/registry/stats').catch(() => ({}));
+                
+                document.getElementById('stat-registry').textContent = allMeasures.length || registryMetrics.length;
+                document.getElementById('stat-domains').textContent = stats.domains || 0;
+                
+                if (stats.certified) document.getElementById('stat-certified').textContent = stats.certified;
+                if (stats.draft) document.getElementById('stat-draft').textContent = stats.draft;
+                
+                // Render based on current view (default: measures)
+                renderRegistryView();
+            } catch (e) {
+                console.log('Registry not available:', e);
+                document.getElementById('registry-grid').innerHTML = '<div class="bg-amber-50 border border-amber-200 rounded-xl p-6 text-center"><p class="text-amber-700">Registry not available. Run the harvester first.</p></div>';
+            }
+        }
+        
+        function setRegistryView(view) {
+            registryView = view;
+            
+            // Update toggle buttons
+            const measuresBtn = document.getElementById('view-measures-btn');
+            const viewsBtn = document.getElementById('view-views-btn');
+            
+            if (view === 'measures') {
+                measuresBtn.className = 'px-3 py-1.5 rounded-md text-sm font-medium transition bg-white text-gray-900 shadow-sm';
+                viewsBtn.className = 'px-3 py-1.5 rounded-md text-sm font-medium transition text-gray-500 hover:text-gray-700';
+                document.getElementById('registry-search').placeholder = 'Search measures by name...';
+            } else {
+                viewsBtn.className = 'px-3 py-1.5 rounded-md text-sm font-medium transition bg-white text-gray-900 shadow-sm';
+                measuresBtn.className = 'px-3 py-1.5 rounded-md text-sm font-medium transition text-gray-500 hover:text-gray-700';
+                document.getElementById('registry-search').placeholder = 'Search metric views...';
+            }
+            
+            renderRegistryView();
+        }
+        
+        function renderRegistryView() {
+            if (registryView === 'measures') {
+                renderMeasuresList(allMeasures);
+            } else {
+                renderRegistryMetrics(registryMetrics);
+            }
+        }
+        
+        function filterRegistryItems() {
+            const search = document.getElementById('registry-search').value.toLowerCase();
+            const status = document.getElementById('registry-status-filter').value;
+            
+            if (registryView === 'measures') {
+                const filtered = allMeasures.filter(m => {
+                    const nameMatch = !search || 
+                        (m.metric_name && m.metric_name.toLowerCase().includes(search)) ||
+                        (m.metric_view_id && m.metric_view_id.toLowerCase().includes(search));
+                    const statusMatch = !status || m.lifecycle_status === status;
+                    return nameMatch && statusMatch;
+                });
+                renderMeasuresList(filtered);
+            } else {
+                const filtered = registryMetrics.filter(m => {
+                    const nameMatch = !search || 
+                        (m.name && m.name.toLowerCase().includes(search)) ||
+                        (m.domain && m.domain.toLowerCase().includes(search));
+                    const statusMatch = !status || m.status === status;
+                    return nameMatch && statusMatch;
+                });
+                renderRegistryMetrics(filtered);
+            }
+        }
+        
+        function renderMeasuresList(measures) {
+            // Filter out empty measures (no name or expression)
+            const validMeasures = (measures || []).filter(m => 
+                m.metric_name && m.metric_name.trim() && m.metric_expr && m.metric_expr.trim()
+            );
+            
+            if (validMeasures.length === 0) {
+                document.getElementById('registry-grid').innerHTML = '<div class="bg-gray-50 border border-gray-200 rounded-xl p-8 text-center"><p class="text-gray-500">No measures found. Run the harvester job to scan metric views.</p></div>';
+                return;
+            }
+            
+            const aggColors = {
+                'SUM': 'bg-blue-100 text-blue-700',
+                'COUNT': 'bg-emerald-100 text-emerald-700',
+                'AVG': 'bg-purple-100 text-purple-700',
+                'MIN': 'bg-amber-100 text-amber-700',
+                'MAX': 'bg-red-100 text-red-700'
+            };
+            
+            document.getElementById('registry-grid').innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">' +
+                validMeasures.map(m => {
+                    const viewParts = (m.metric_view_id || '').split('.');
+                    const viewName = viewParts[viewParts.length - 1] || m.metric_view_id;
+                    const domain = viewParts.slice(0, 2).join('.') || '';
+                    const aggType = m.aggregation_type || inferAggType(m.metric_expr);
+                    const aggClass = aggColors[aggType] || 'bg-gray-100 text-gray-600';
+                    const status = m.lifecycle_status || 'draft';
+                    
+                    const safeId = encodeURIComponent(m.metric_id || '');
+                    return '<div onclick="showMeasureDetail(decodeURIComponent(\'' + safeId + '\'))" class="bg-white border border-gray-200 rounded-xl p-5 cursor-pointer card-hover transition animate-fade-in">' +
+                        '<div class="flex justify-between items-start mb-2">' +
+                            '<h3 class="font-semibold text-gray-900">' + (m.metric_name || 'Unknown') + '</h3>' +
+                            '<span class="status-' + status + ' px-2 py-0.5 rounded text-xs font-medium">' + status + '</span>' +
+                        '</div>' +
+                        '<code class="text-sm text-gray-600 font-mono block mb-3 truncate" title="' + (m.metric_expr || '').replace(/"/g, '&quot;') + '">' + (m.metric_expr || '-') + '</code>' +
+                        '<div class="flex items-center justify-between">' +
+                            '<div class="flex items-center gap-2">' +
+                                (aggType ? '<span class="' + aggClass + ' px-2 py-0.5 rounded text-xs font-medium">' + aggType + '</span>' : '') +
+                                '<span class="text-xs text-gray-400">' + viewName + '</span>' +
+                            '</div>' +
+                            '<span class="text-xs text-gray-400">' + domain + '</span>' +
+                        '</div>' +
+                    '</div>';
+                }).join('') +
+            '</div>';
+            lucide.createIcons();
+        }
+        
+        function inferAggType(expr) {
+            if (!expr) return null;
+            const upper = expr.toUpperCase();
+            if (upper.includes('SUM(')) return 'SUM';
+            if (upper.includes('COUNT(')) return 'COUNT';
+            if (upper.includes('AVG(')) return 'AVG';
+            if (upper.includes('MIN(')) return 'MIN';
+            if (upper.includes('MAX(')) return 'MAX';
+            return null;
+        }
+        
+        async function requestCertification(encodedMetricId) {
+            const metricId = decodeURIComponent(encodedMetricId);
+            
+            if (!confirm('Request certification for this measure?\n\nA steward or admin will need to approve this request.\n\n' + metricId)) {
+                return;
+            }
+            
+            try {
+                await api('/registry/measures/' + encodeURIComponent(metricId) + '/request-certification', {
+                    method: 'POST',
+                    body: JSON.stringify({ requester: currentUser?.name || 'unknown' })
+                });
+                showToast('Certification requested! Awaiting approval.', 'success');
+                
+                // Reload the current view
+                loadRegistryData();
+            } catch (e) {
+                console.error('Certification request failed:', e);
+                showToast('Certification request failed: ' + e.message, 'error');
+            }
+        }
+        
+        async function approveCertification(metricViewId) {
+            if (!confirm('Approve certification for this metric view?\n\n' + metricViewId)) {
+                return;
+            }
+            
+            try {
+                await api('/registry/views/' + encodeURIComponent(metricViewId) + '/approve-certification', {
+                    method: 'POST',
+                    body: JSON.stringify({ approver: currentUser?.name || 'unknown' })
+                });
+                showToast('Certification approved!', 'success');
+                loadRegistryData();
+            } catch (e) {
+                console.error('Approval failed:', e);
+                showToast('Approval failed: ' + e.message, 'error');
+            }
+        }
+        
+        async function rejectCertification(metricViewId) {
+            const reason = prompt('Reason for rejection (optional):');
+            if (reason === null) return; // User cancelled
+            
+            try {
+                await api('/registry/views/' + encodeURIComponent(metricViewId) + '/reject-certification', {
+                    method: 'POST',
+                    body: JSON.stringify({ reason: reason })
+                });
+                showToast('Certification rejected', 'success');
+                loadRegistryData();
+            } catch (e) {
+                console.error('Rejection failed:', e);
+                showToast('Rejection failed: ' + e.message, 'error');
+            }
+        }
+        
+        // Keep old function name for backward compatibility
+        async function certifyMeasure(encodedMetricId) {
+            return requestCertification(encodedMetricId);
+        }
+        
+        async function showMeasureDetail(metricId) {
+            console.log('showMeasureDetail called with:', metricId);
+            
+            // Find the measure and its metric view
+            const measure = allMeasures.find(m => m.metric_id === metricId);
+            if (!measure) {
+                console.log('Measure not found for id:', metricId);
+                showToast('Could not find measure details', 'error');
+                return;
+            }
+            
+            console.log('Found measure:', measure);
+            
+            // Show the metric view detail page with this measure highlighted
+            const viewId = measure.metric_view_id;
+            console.log('Loading view:', viewId);
+            
+            // Try to find in registry first, otherwise load directly
+            let metricView = registryMetrics.find(m => m.id === viewId);
+            
+            if (!metricView) {
+                // Load the metric view directly via API
+                try {
+                    metricView = await api('/registry/metrics/' + encodeURIComponent(viewId));
+                } catch (e) {
+                    console.log('Could not load metric view:', e);
+                }
+            }
+            
+            if (metricView) {
+                await showRegistryDetailDirect(metricView, measure);
+            } else {
+                showToast('Could not load metric view details', 'error');
+            }
+        }
+        
+        async function showRegistryDetailDirect(metricView, highlightMeasure = null) {
+            // Populate the detail page
+            document.getElementById('reg-detail-name').textContent = metricView.name || metricView.view_name || 'Unknown';
+            document.getElementById('reg-detail-domain').textContent = metricView.domain || `${metricView.catalog_name}.${metricView.schema_name}`;
+            
+            const status = metricView.status || metricView.lifecycle_status || 'draft';
+            document.getElementById('reg-detail-status').textContent = status;
+            document.getElementById('reg-detail-status').className = 'status-' + status + ' px-2.5 py-1 rounded-md text-xs font-medium';
+            
+            document.getElementById('reg-detail-owner').textContent = metricView.owner_name || metricView.owner || 'Unknown';
+            document.getElementById('reg-detail-source').textContent = metricView.source_table || 'Not specified';
+            document.getElementById('reg-detail-version').textContent = metricView.version || metricView.yaml_spec_version || '0.1';
+            document.getElementById('reg-detail-harvested').textContent = metricView.last_harvested_at ? formatTime(metricView.last_harvested_at) : 'Unknown';
+            document.getElementById('reg-detail-yaml').textContent = metricView.definition_text || metricView.yaml_definition || '# No YAML definition';
+            document.getElementById('reg-detail-hash').textContent = (metricView.definition_hash || '-').slice(0, 16) + '...';
+            
+            showPage('registry-detail');
+            
+            // Load detailed components
+            const viewId = metricView.id || metricView.metric_view_id;
+            try {
+                const [measures, dimensions, joins, deps] = await Promise.all([
+                    api('/registry/views/' + encodeURIComponent(viewId) + '/measures').catch(() => []),
+                    api('/registry/views/' + encodeURIComponent(viewId) + '/dimensions').catch(() => []),
+                    api('/registry/views/' + encodeURIComponent(viewId) + '/joins').catch(() => []),
+                    api('/registry/views/' + encodeURIComponent(viewId) + '/dependencies').catch(() => [])
+                ]);
+                
+                renderMeasures(measures, highlightMeasure);
+                renderDimensions(dimensions);
+                renderJoins(joins);
+                renderDependencies(deps);
+            } catch (e) {
+                console.log('Could not load v2 details:', e);
+            }
+            
+            lucide.createIcons();
+        }
+
+        async function loadHarvestRuns() {
+            try {
+                const runs = await api('/registry/harvest-runs');
+                renderHarvestRuns(runs);
+            } catch (e) {
+                document.getElementById('harvests-list').innerHTML = '<p class="text-gray-400 text-center py-8">No harvest runs found</p>';
+            }
+        }
+
+        // ====================================================================
+        // PROPOSALS FUNCTIONALITY
+        // ====================================================================
+        
+        let allProposals = [];
+        let currentProposal = null;
+        let wizardStep = 1;
+        let implementationPath = 'later';
+        
+        async function loadProposals() {
+            try {
+                allProposals = await api('/proposals').catch(() => []);
+                updateProposalStats();
+                renderProposals(allProposals);
+            } catch (e) {
+                console.error('Failed to load proposals:', e);
+                document.getElementById('proposals-grid').innerHTML = '<p class="text-gray-400 text-center py-8">Failed to load proposals</p>';
+            }
+        }
+        
+        function updateProposalStats() {
+            const stats = {
+                DRAFT: 0,
+                SUBMITTED: 0,
+                NEEDS_INFO: 0,
+                ACCEPTED: 0,
+                IMPLEMENTED: 0
+            };
+            allProposals.forEach(p => {
+                if (stats[p.proposal_status] !== undefined) stats[p.proposal_status]++;
+            });
+            
+            document.getElementById('proposal-stat-draft').textContent = stats.DRAFT;
+            document.getElementById('proposal-stat-submitted').textContent = stats.SUBMITTED;
+            document.getElementById('proposal-stat-needsinfo').textContent = stats.NEEDS_INFO;
+            document.getElementById('proposal-stat-accepted').textContent = stats.ACCEPTED;
+            document.getElementById('proposal-stat-implemented').textContent = stats.IMPLEMENTED;
+        }
+        
+        function filterProposals() {
+            const search = document.getElementById('proposal-search').value.toLowerCase();
+            const status = document.getElementById('proposal-status-filter').value;
+            const mine = document.getElementById('proposal-mine-filter').checked;
+            
+            let filtered = allProposals.filter(p => {
+                const nameMatch = !search || (p.metric_name_logical && p.metric_name_logical.toLowerCase().includes(search));
+                const statusMatch = !status || p.proposal_status === status;
+                const mineMatch = !mine || p.owner_email === currentUser?.email || p.created_by_email === currentUser?.email;
+                return nameMatch && statusMatch && mineMatch;
+            });
+            
+            renderProposals(filtered);
+        }
+        
+        function renderProposals(proposals) {
+            if (!proposals || proposals.length === 0) {
+                document.getElementById('proposals-grid').innerHTML = '<div class="bg-gray-50 border border-gray-200 rounded-xl p-8 text-center"><i data-lucide="file-plus" class="w-12 h-12 text-gray-300 mx-auto mb-3"></i><p class="text-gray-500">No proposals found</p><button onclick="showCreateProposalWizard()" class="mt-3 text-blue-600 hover:text-blue-700 font-medium text-sm">Create your first metric proposal</button></div>';
+                lucide.createIcons();
+                return;
+            }
+            
+            const statusColors = {
+                'DRAFT': 'bg-gray-100 text-gray-700',
+                'SUBMITTED': 'bg-blue-100 text-blue-700',
+                'NEEDS_INFO': 'bg-amber-100 text-amber-700',
+                'ACCEPTED': 'bg-emerald-100 text-emerald-700',
+                'REJECTED': 'bg-red-100 text-red-700',
+                'IMPLEMENTED': 'bg-purple-100 text-purple-700'
+            };
+            
+            document.getElementById('proposals-grid').innerHTML = proposals.map(p => {
+                const statusClass = statusColors[p.proposal_status] || 'bg-gray-100 text-gray-700';
+                const hasBinding = p.binding && p.binding.metric_view_id;
+                
+                return '<div onclick="showProposalDetail(\'' + p.proposal_id + '\')" class="bg-white border border-gray-200 rounded-xl p-5 cursor-pointer card-hover transition">' +
+                    '<div class="flex justify-between items-start mb-2">' +
+                        '<h3 class="font-semibold text-gray-900">' + (p.metric_name_logical || 'Untitled') + '</h3>' +
+                        '<span class="' + statusClass + ' px-2 py-0.5 rounded text-xs font-medium">' + p.proposal_status + '</span>' +
+                    '</div>' +
+                    '<p class="text-sm text-gray-600 mb-3 line-clamp-2">' + (p.business_definition || 'No definition') + '</p>' +
+                    '<div class="flex items-center justify-between text-xs text-gray-400">' +
+                        '<span>' + (p.domain || 'No domain') + '</span>' +
+                        (hasBinding ? '<span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded">Bound</span>' : '') +
+                    '</div>' +
+                '</div>';
+            }).join('');
+            
+            lucide.createIcons();
+        }
+        
+        async function showProposalDetail(proposalId) {
+            try {
+                const resolved = await api('/proposals/' + proposalId + '/resolved');
+                currentProposal = resolved;
+                
+                const p = resolved.proposal;
+                
+                // Update header
+                document.getElementById('prop-detail-name').textContent = p.metric_name_logical || 'Untitled';
+                document.getElementById('prop-detail-domain').textContent = p.domain || 'No domain';
+                
+                const statusEl = document.getElementById('prop-detail-status');
+                statusEl.textContent = p.proposal_status;
+                statusEl.className = 'px-2.5 py-1 rounded-md text-xs font-medium ' + getProposalStatusClass(p.proposal_status);
+                
+                const lifecycleEl = document.getElementById('prop-detail-lifecycle');
+                lifecycleEl.textContent = p.lifecycle_state || 'Draft';
+                lifecycleEl.className = 'px-2.5 py-1 rounded-md text-xs font-medium status-' + (p.lifecycle_state || 'draft').toLowerCase();
+                
+                // Update definition
+                document.getElementById('prop-detail-definition').textContent = p.business_definition || '-';
+                document.getElementById('prop-detail-purpose').textContent = p.purpose || '-';
+                document.getElementById('prop-detail-unit').textContent = p.unit_of_measure || '-';
+                document.getElementById('prop-detail-grain').textContent = p.grain || '-';
+                document.getElementById('prop-detail-owner').textContent = p.owner_email || '-';
+                document.getElementById('prop-detail-validation').textContent = p.validation_notes || '-';
+                
+                // Expected dimensions
+                const dims = p.expected_dimensions || [];
+                document.getElementById('prop-detail-dims').innerHTML = dims.length > 0 
+                    ? dims.map(d => '<span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">' + d + '</span>').join('')
+                    : '<span class="text-gray-400 text-sm">None specified</span>';
+                
+                // Show/hide panels based on status and role
+                const canEdit = (p.proposal_status === 'DRAFT' || p.proposal_status === 'NEEDS_INFO') && 
+                               (p.owner_email === currentUser?.email || p.created_by_email === currentUser?.email);
+                document.getElementById('prop-edit-btn').classList.toggle('hidden', !canEdit);
+                
+                const canSubmit = p.proposal_status === 'DRAFT' || p.proposal_status === 'NEEDS_INFO';
+                document.getElementById('prop-submit-panel').classList.toggle('hidden', !canSubmit);
+                
+                const isAnalyst = ['analyst', 'steward', 'admin'].includes(currentUser?.role);
+                const canReview = isAnalyst && p.proposal_status === 'SUBMITTED';
+                const canBind = isAnalyst && (p.proposal_status === 'ACCEPTED' || p.proposal_status === 'IMPLEMENTED');
+                
+                document.getElementById('prop-analyst-panel').classList.toggle('hidden', !isAnalyst);
+                document.getElementById('prop-review-section').classList.toggle('hidden', !canReview);
+                document.getElementById('prop-bind-section').classList.toggle('hidden', !canBind);
+                
+                // Physical implementation section - check attachment first, then binding (legacy)
+                const attachment = resolved.proposal.attachment;
+                const binding = resolved.binding;
+                const hasPhysical = (attachment && attachment.uc_metric_view_id) || (binding && binding.metric_view_id);
+                document.getElementById('prop-physical-section').classList.toggle('hidden', !hasPhysical);
+                
+                if (hasPhysical) {
+                    const viewId = attachment?.uc_metric_view_id || binding?.metric_view_id;
+                    const state = attachment?.attachment_state || binding?.binding_status || 'LINKED';
+                    
+                    document.getElementById('prop-physical-view').textContent = viewId || '-';
+                    document.getElementById('prop-physical-measure').innerHTML = state 
+                        ? '<span class="' + getAttachmentStateClass(state) + ' px-2 py-0.5 rounded text-xs font-medium">' + state + '</span>'
+                        : '-';
+                    
+                    if (resolved.physical_measure) {
+                        document.getElementById('prop-physical-expr').textContent = resolved.physical_measure.metric_expr || '-';
+                    } else if (resolved.physical) {
+                        document.getElementById('prop-physical-expr').textContent = 'View linked - run validation to see details';
+                    }
+                    
+                    const deps = resolved.dependencies || [];
+                    document.getElementById('prop-physical-deps').innerHTML = deps.length > 0 
+                        ? deps.slice(0, 10).map(d => 
+                            '<span class="bg-' + (d.dependency_type === 'TABLE' ? 'blue' : 'amber') + '-100 text-' + (d.dependency_type === 'TABLE' ? 'blue' : 'amber') + '-700 px-2 py-0.5 rounded text-xs">' + d.dependency_value + '</span>'
+                        ).join('')
+                        : '<span class="text-gray-400 text-sm">Run validation to see dependencies</span>';
+                }
+                
+                // Load metric views for binding dropdown
+                if (canBind) {
+                    loadMetricViewsForBinding();
+                }
+                
+                // Render timeline
+                renderProposalTimeline(p);
+                
+                showPage('proposal-detail');
+                lucide.createIcons();
+            } catch (e) {
+                console.error('Failed to load proposal:', e);
+                showToast('Failed to load proposal details', 'error');
+            }
+        }
+        
+        function getProposalStatusClass(status) {
+            const classes = {
+                'DRAFT': 'bg-gray-100 text-gray-700',
+                'SUBMITTED': 'bg-blue-100 text-blue-700',
+                'NEEDS_INFO': 'bg-amber-100 text-amber-700',
+                'ACCEPTED': 'bg-emerald-100 text-emerald-700',
+                'REJECTED': 'bg-red-100 text-red-700',
+                'IMPLEMENTED': 'bg-purple-100 text-purple-700'
+            };
+            return classes[status] || 'bg-gray-100 text-gray-700';
+        }
+        
+        function getAttachmentStateClass(state) {
+            const classes = {
+                'NOT_LINKED': 'bg-gray-100 text-gray-600',
+                'CANDIDATE_DETECTED': 'bg-blue-100 text-blue-600',
+                'LINKED_UNVERIFIED': 'bg-amber-100 text-amber-700',
+                'VERIFIED': 'bg-emerald-100 text-emerald-700',
+                'DRIFT_DETECTED': 'bg-red-100 text-red-700',
+                'BOUND_PENDING_HARVEST': 'bg-amber-100 text-amber-700',
+                'BOUND_CONFIRMED': 'bg-emerald-100 text-emerald-700'
+            };
+            return classes[state] || 'bg-gray-100 text-gray-600';
+        }
+        
+        function renderProposalTimeline(p) {
+            const events = [];
+            if (p.created_at) events.push({ date: p.created_at, text: 'Created', icon: 'file-plus' });
+            if (p.submitted_at) events.push({ date: p.submitted_at, text: 'Submitted for review', icon: 'send' });
+            if (p.analyst_decision_at) {
+                const decision = p.proposal_status === 'ACCEPTED' ? 'Accepted' : 
+                                p.proposal_status === 'NEEDS_INFO' ? 'Needs more info' : 
+                                p.proposal_status === 'REJECTED' ? 'Rejected' : 'Reviewed';
+                events.push({ date: p.analyst_decision_at, text: decision + ' by ' + (p.analyst_reviewer_email || 'analyst'), icon: 'user-check' });
+            }
+            
+            if (events.length === 0) {
+                document.getElementById('prop-timeline').innerHTML = '<p class="text-gray-400 text-sm">No events yet</p>';
+                return;
+            }
+            
+            events.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            document.getElementById('prop-timeline').innerHTML = '<div class="space-y-3">' +
+                events.map(e => '<div class="flex items-start gap-3"><div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0"><i data-lucide="' + e.icon + '" class="w-4 h-4 text-gray-500"></i></div><div><p class="text-sm text-gray-900">' + e.text + '</p><p class="text-xs text-gray-400">' + formatTime(e.date) + '</p></div></div>').join('') +
+            '</div>';
+        }
+        
+        // Wizard functions
+        function showCreateProposalWizard() {
+            wizardStep = 1;
+            implementationPath = 'later';
+            updateWizardUI();
+            document.getElementById('create-proposal-modal').classList.remove('hidden');
+            loadMetricViewsForWizard();
+            lucide.createIcons();
+        }
+        
+        function closeCreateProposalWizard() {
+            document.getElementById('create-proposal-modal').classList.add('hidden');
+            // Reset form
+            ['wiz-metric-name', 'wiz-definition', 'wiz-purpose', 'wiz-unit', 'wiz-grain', 'wiz-domain', 'wiz-dimensions', 'wiz-validation'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+        }
+        
+        function updateWizardUI() {
+            document.getElementById('wizard-step-num').textContent = wizardStep;
+            
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById('wizard-step-' + i).classList.toggle('hidden', i !== wizardStep);
+            }
+            
+            document.getElementById('wizard-back-btn').classList.toggle('hidden', wizardStep === 1);
+            document.getElementById('wizard-next-btn').classList.toggle('hidden', wizardStep === 3);
+            document.getElementById('wizard-create-btn').classList.toggle('hidden', wizardStep !== 3);
+            
+            if (wizardStep === 3) {
+                // Populate review
+                document.getElementById('review-name').textContent = document.getElementById('wiz-metric-name').value || '-';
+                document.getElementById('review-domain').textContent = document.getElementById('wiz-domain').value || '-';
+                document.getElementById('review-definition').textContent = document.getElementById('wiz-definition').value || '-';
+                
+                let implText = 'Decide later';
+                if (implementationPath === 'existing') {
+                    const view = document.getElementById('wiz-existing-view').value;
+                    implText = view || 'No view selected';
+                } else if (implementationPath === 'propose') {
+                    implText = 'Propose new: ' + (document.getElementById('wiz-source-table').value || 'source TBD');
+                }
+                document.getElementById('review-implementation').textContent = implText;
+            }
+        }
+        
+        function wizardNext() {
+            if (wizardStep === 1) {
+                // Validate step 1
+                if (!document.getElementById('wiz-metric-name').value.trim()) {
+                    showToast('Metric name is required', 'error');
+                    return;
+                }
+            }
+            
+            wizardStep++;
+            updateWizardUI();
+        }
+        
+        function wizardBack() {
+            wizardStep--;
+            updateWizardUI();
+        }
+        
+        function selectImplementationPath(path) {
+            implementationPath = path;
+            document.querySelectorAll('input[name="impl-path"]').forEach(r => r.checked = r.value === path);
+            document.getElementById('existing-view-form').classList.toggle('hidden', path !== 'existing');
+            document.getElementById('propose-view-form').classList.toggle('hidden', path !== 'propose');
+        }
+        
+        let allMetricViewsCache = [];
+        
+        async function loadMetricViewsForWizard() {
+            try {
+                allMetricViewsCache = await api('/registry/metrics').catch(() => []);
+            } catch (e) {
+                console.error('Failed to load views for wizard:', e);
+                allMetricViewsCache = [];
+            }
+        }
+        
+        function searchMetricViews(query) {
+            const dropdown = document.getElementById('wiz-view-dropdown');
+            const q = query.toLowerCase().trim();
+            
+            if (!q) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+            
+            const filtered = allMetricViewsCache.filter(v => {
+                const name = (v.name || v.view_name || '').toLowerCase();
+                const viewId = (v.id || v.metric_view_id || '').toLowerCase();
+                return name.includes(q) || viewId.includes(q);
+            }).slice(0, 20);
+            
+            if (filtered.length === 0) {
+                dropdown.innerHTML = '<div class="p-3 text-gray-500 text-sm">No matching metric views found</div>';
+            } else {
+                dropdown.innerHTML = filtered.map(v => {
+                    const viewId = v.id || v.metric_view_id;
+                    const viewName = v.name || v.view_name;
+                    const domain = v.domain || v.schema_name || '';
+                    return '<div class="px-3 py-2 hover:bg-blue-50 cursor-pointer text-sm border-b border-gray-100 last:border-0" onclick="selectMetricViewForWizard(\'' + viewId + '\', \'' + viewName.replace(/'/g, "\\'") + '\')">' +
+                        '<div class="font-medium text-gray-900">' + viewName + '</div>' +
+                        '<div class="text-xs text-gray-500">' + viewId + '</div>' +
+                    '</div>';
+                }).join('');
+            }
+            
+            dropdown.classList.remove('hidden');
+        }
+        
+        function showMetricViewDropdown() {
+            const query = document.getElementById('wiz-existing-view-search').value;
+            if (query.trim()) {
+                searchMetricViews(query);
+            }
+        }
+        
+        function selectMetricViewForWizard(viewId, viewName) {
+            document.getElementById('wiz-existing-view').value = viewId;
+            document.getElementById('wiz-existing-view-search').value = viewName;
+            document.getElementById('wiz-view-dropdown').classList.add('hidden');
+            
+            const selectedEl = document.getElementById('wiz-selected-view');
+            selectedEl.classList.remove('hidden');
+            selectedEl.querySelector('span').textContent = viewId;
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('wiz-view-dropdown');
+            const search = document.getElementById('wiz-existing-view-search');
+            if (dropdown && search && !dropdown.contains(e.target) && e.target !== search) {
+                dropdown.classList.add('hidden');
+            }
+        });
+        
+        async function loadMetricViewsForBinding() {
+            // Views are already cached from wizard load
+            if (allMetricViewsCache.length === 0) {
+                try {
+                    allMetricViewsCache = await api('/registry/metrics').catch(() => []);
+                } catch (e) {
+                    console.error('Failed to load views:', e);
+                }
+            }
+        }
+        
+        function searchMetricViewsForBinding(query) {
+            const dropdown = document.getElementById('prop-bind-dropdown');
+            const q = query.toLowerCase().trim();
+            
+            if (!q) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+            
+            const filtered = allMetricViewsCache.filter(v => {
+                const name = (v.name || v.view_name || '').toLowerCase();
+                const viewId = (v.id || v.metric_view_id || '').toLowerCase();
+                return name.includes(q) || viewId.includes(q);
+            }).slice(0, 15);
+            
+            if (filtered.length === 0) {
+                dropdown.innerHTML = '<div class="p-3 text-gray-500 text-sm">No matching metric views</div>';
+            } else {
+                dropdown.innerHTML = filtered.map(v => {
+                    const viewId = v.id || v.metric_view_id;
+                    const viewName = v.name || v.view_name;
+                    return '<div class="px-3 py-2 hover:bg-blue-50 cursor-pointer text-sm border-b border-gray-100 last:border-0" onclick="selectMetricViewForBinding(\'' + viewId + '\', \'' + viewName.replace(/'/g, "\\'") + '\')">' +
+                        '<div class="font-medium text-gray-900">' + viewName + '</div>' +
+                        '<div class="text-xs text-gray-500">' + viewId + '</div>' +
+                    '</div>';
+                }).join('');
+            }
+            
+            dropdown.classList.remove('hidden');
+        }
+        
+        function showBindingDropdown() {
+            const query = document.getElementById('prop-bind-view-search').value;
+            if (query.trim()) {
+                searchMetricViewsForBinding(query);
+            }
+        }
+        
+        function selectMetricViewForBinding(viewId, viewName) {
+            document.getElementById('prop-bind-view').value = viewId;
+            document.getElementById('prop-bind-view-search').value = viewName;
+            document.getElementById('prop-bind-dropdown').classList.add('hidden');
+            
+            const selectedEl = document.getElementById('prop-bind-selected');
+            selectedEl.classList.remove('hidden');
+            selectedEl.querySelector('span').textContent = viewId;
+        }
+        
+        // Close binding dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('prop-bind-dropdown');
+            const search = document.getElementById('prop-bind-view-search');
+            if (dropdown && search && !dropdown.contains(e.target) && e.target !== search) {
+                dropdown.classList.add('hidden');
+            }
+        });
+        
+        async function createProposal() {
+            const name = document.getElementById('wiz-metric-name').value.trim();
+            if (!name) {
+                showToast('Metric name is required', 'error');
+                return;
+            }
+            
+            const dims = document.getElementById('wiz-dimensions').value.split(',').map(d => d.trim()).filter(d => d);
+            
+            const payload = {
+                metric_name_logical: name,
+                business_definition: document.getElementById('wiz-definition').value.trim() || null,
+                purpose: document.getElementById('wiz-purpose').value.trim() || null,
+                unit_of_measure: document.getElementById('wiz-unit').value.trim() || null,
+                grain: document.getElementById('wiz-grain').value.trim() || null,
+                domain: document.getElementById('wiz-domain').value.trim() || null,
+                expected_dimensions: dims.length > 0 ? dims : null,
+                validation_notes: document.getElementById('wiz-validation').value.trim() || null,
+                owner_email: currentUser?.email
+            };
+            
+            try {
+                const result = await api('/proposals', {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+                
+                showToast('Proposal created successfully!', 'success');
+                closeCreateProposalWizard();
+                loadProposals();
+                
+                // If existing view selected, create attachment
+                if (implementationPath === 'existing') {
+                    const viewId = document.getElementById('wiz-existing-view').value;
+                    if (viewId) {
+                        await api('/proposals/' + result.proposal_id + '/attach', {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                uc_metric_view_id: viewId
+                            })
+                        });
+                    }
+                }
+                
+                // If proposing new view, add view proposal
+                if (implementationPath === 'propose') {
+                    const source = document.getElementById('wiz-source-table').value.trim();
+                    const joinsText = document.getElementById('wiz-proposed-joins').value.trim();
+                    const expr = document.getElementById('wiz-proposed-expr').value.trim();
+                    
+                    if (source || joinsText || expr) {
+                        const joins = joinsText.split('\n').filter(l => l.trim()).map(l => {
+                            const parts = l.split(',');
+                            return { name: parts[0], source: parts[1], on: parts[2] };
+                        });
+                        
+                        await api('/proposals/' + result.proposal_id + '/view-proposal', {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                proposed_source_table: source || null,
+                                proposed_joins: joins.length > 0 ? joins : null,
+                                proposed_measures: expr ? [{ name: name, expr: expr }] : null
+                            })
+                        });
+                    }
+                }
+                
+            } catch (e) {
+                console.error('Failed to create proposal:', e);
+                showToast('Failed to create proposal: ' + e.message, 'error');
+            }
+        }
+        
+        async function submitProposal() {
+            if (!currentProposal) return;
+            
+            try {
+                await api('/proposals/' + currentProposal.proposal.proposal_id + '/submit', {
+                    method: 'POST'
+                });
+                showToast('Proposal submitted for review!', 'success');
+                showProposalDetail(currentProposal.proposal.proposal_id);
+            } catch (e) {
+                showToast('Failed to submit proposal', 'error');
+            }
+        }
+        
+        async function reviewProposal(decision) {
+            if (!currentProposal) return;
+            
+            const notes = document.getElementById('prop-analyst-notes').value.trim();
+            
+            try {
+                await api('/proposals/' + currentProposal.proposal.proposal_id + '/review', {
+                    method: 'POST',
+                    body: JSON.stringify({ decision, notes })
+                });
+                showToast('Review submitted: ' + decision, 'success');
+                showProposalDetail(currentProposal.proposal.proposal_id);
+            } catch (e) {
+                showToast('Failed to submit review', 'error');
+            }
+        }
+        
+        async function attachProposal() {
+            if (!currentProposal) return;
+            
+            const viewId = document.getElementById('prop-bind-view').value;
+            const notes = document.getElementById('prop-bind-notes').value.trim();
+            
+            if (!viewId) {
+                showToast('Please select a metric view to attach', 'error');
+                return;
+            }
+            
+            try {
+                const result = await api('/proposals/' + currentProposal.proposal.proposal_id + '/attach', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        uc_metric_view_id: viewId,
+                        notes
+                    })
+                });
+                showToast(result.message || 'Metric view attached!', 'success');
+                showProposalDetail(currentProposal.proposal.proposal_id);
+            } catch (e) {
+                showToast('Failed to attach metric view', 'error');
+            }
+        }
+        
+        // Keep old function for backward compatibility
+        async function bindProposal() {
+            return attachProposal();
+        }
+        
+        function showCreateMetricModal() {
+            showCreateProposalWizard();
+        }
+
+        async function loadAdminData() {
+            try {
+                const stats = await api('/admin/stats');
+                users = await api('/admin/users');
+                
+                document.getElementById('admin-users').textContent = stats.total_users;
+                document.getElementById('admin-metrics').textContent = stats.total_metrics;
+                document.getElementById('admin-pending').textContent = stats.pending_approvals;
+                document.getElementById('admin-certified').textContent = stats.metric_status_counts?.certified || 0;
+                
+                renderUsers(users);
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function renderActivity(activity) {
+            const icons = {
+                metric_created: '✨', metric_updated: '📝', metric_certified: '✅',
+                metric_deprecated: '📦', version_created: '🔄', approval_requested: '📋',
+                approval_approved: '👍', approval_rejected: '👎'
+            };
+            document.getElementById('activity-list').innerHTML = activity.length === 0 
+                ? '<p class="text-gray-400 text-center py-8 text-sm">No recent activity</p>'
+                : activity.map(a => '<div class="flex items-start gap-3 py-3 border-b border-gray-50 last:border-0"><span class="text-lg">' + (icons[a.action] || '📌') + '</span><div class="flex-1 min-w-0"><p class="text-sm text-gray-700">' + a.summary + '</p><p class="text-xs text-gray-400 mt-0.5">' + a.actor_name + ' • ' + formatTime(a.ts) + '</p></div></div>').join('');
+        }
+
+        function renderMetrics(list) {
+            document.getElementById('metrics-grid').innerHTML = list.length === 0
+                ? '<p class="text-gray-400 text-center py-8 col-span-3 text-sm">No metrics found</p>'
+                : list.map(m => '<div class="bg-white border border-gray-200 rounded-xl p-5 cursor-pointer card-hover transition animate-fade-in"><div class="flex justify-between items-start mb-3"><h3 class="font-medium text-gray-900">' + m.name + '</h3><span class="status-' + m.status + ' px-2 py-0.5 rounded text-xs font-medium">' + m.status + '</span></div><p class="text-sm text-gray-500 mb-4 line-clamp-2">' + (m.description || 'No description') + '</p><div class="flex justify-between items-center text-xs text-gray-400"><span>' + m.domain + '</span><span>v' + m.version + '</span></div></div>').join('');
+            lucide.createIcons();
+        }
+
+        function renderRegistryMetrics(list) {
+            document.getElementById('registry-grid').innerHTML = list.length === 0
+                ? '<div class="bg-gray-50 border border-gray-200 rounded-xl p-8 text-center"><p class="text-gray-500">No metrics in registry. Run the harvester job.</p></div>'
+                : list.map(m => '<div onclick="showRegistryDetail(\'' + m.id + '\')" class="bg-white border border-gray-200 rounded-xl p-5 cursor-pointer card-hover transition animate-fade-in"><div class="flex justify-between items-start mb-3"><div class="flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 text-blue-500"></i><h3 class="font-medium text-gray-900">' + m.name + '</h3></div><span class="status-' + m.status + ' px-2 py-0.5 rounded text-xs font-medium">' + m.status + '</span></div><p class="text-sm text-gray-500 mb-3">' + (m.description || 'METRIC_VIEW from Unity Catalog') + '</p><div class="flex flex-wrap gap-2 mb-3"><span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded text-xs">' + m.domain + '</span>' + (m.source_table ? '<span class="bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs">Source: ' + m.source_table + '</span>' : '') + '</div><div class="flex justify-between items-center text-xs text-gray-400"><span>Owner: ' + (m.owner_name || 'Unknown') + '</span><span>v' + (m.version || '0.1') + '</span></div></div>').join('');
+            lucide.createIcons();
+        }
+
+        // filterRegistryMetrics replaced by filterRegistryItems above
+
+        async function showRegistryDetail(id) {
+            const m = registryMetrics.find(x => x.id === id);
+            if (!m) return;
+            
+            // Show page first with basic info
+            document.getElementById('reg-detail-name').textContent = m.name;
+            document.getElementById('reg-detail-domain').textContent = m.domain;
+            document.getElementById('reg-detail-status').textContent = m.status;
+            document.getElementById('reg-detail-status').className = 'status-' + m.status + ' px-2.5 py-1 rounded-md text-xs font-medium';
+            document.getElementById('reg-detail-owner').textContent = m.owner_name || m.owner || 'Unknown';
+            document.getElementById('reg-detail-source').textContent = m.source_table || 'Not specified';
+            document.getElementById('reg-detail-version').textContent = m.version || '0.1';
+            document.getElementById('reg-detail-harvested').textContent = m.last_harvested_at ? formatTime(m.last_harvested_at) : 'Unknown';
+            document.getElementById('reg-detail-yaml').textContent = m.definition_text || '# No YAML definition';
+            document.getElementById('reg-detail-hash').textContent = m.definition_hash ? m.definition_hash.slice(0, 16) + '...' : '-';
+            
+            showPage('registry-detail');
+            
+            // Load detailed data from v2 endpoints
+            try {
+                const [measures, dimensions, joins, deps] = await Promise.all([
+                    api('/registry/views/' + encodeURIComponent(id) + '/measures').catch(() => []),
+                    api('/registry/views/' + encodeURIComponent(id) + '/dimensions').catch(() => []),
+                    api('/registry/views/' + encodeURIComponent(id) + '/joins').catch(() => []),
+                    api('/registry/views/' + encodeURIComponent(id) + '/dependencies').catch(() => [])
+                ]);
+                
+                renderMeasures(measures);
+                renderDimensions(dimensions);
+                renderJoins(joins);
+                renderDependencies(deps);
+            } catch (e) {
+                console.log('Could not load v2 details:', e);
+            }
+            
+            lucide.createIcons();
+        }
+
+        function renderMeasures(measures, highlightMeasure = null) {
+            // Filter out empty measures
+            const validMeasures = (measures || []).filter(m => 
+                m.metric_name && m.metric_name.trim() && m.metric_expr && m.metric_expr.trim()
+            );
+            
+            document.getElementById('reg-measures-count').textContent = validMeasures.length;
+            if (validMeasures.length === 0) {
+                document.getElementById('reg-measures-list').innerHTML = '<p class="text-gray-400 text-sm">No measures found</p>';
+                return;
+            }
+            
+            const highlightId = highlightMeasure ? highlightMeasure.metric_id : null;
+            
+            document.getElementById('reg-measures-list').innerHTML = '<div class="space-y-3">' + 
+                validMeasures.map(m => {
+                    const isHighlighted = highlightId && m.metric_id === highlightId;
+                    const highlightClass = isHighlighted ? 'ring-2 ring-blue-500 bg-blue-50 animate-pulse-once' : 'bg-gray-50';
+                    const measureId = 'measure-' + encodeURIComponent(m.metric_id || '').replace(/%/g, '_');
+                    
+                    let windowHtml = '';
+                    if (m.window_spec) {
+                        try {
+                            const win = typeof m.window_spec === 'string' ? JSON.parse(m.window_spec) : m.window_spec;
+                            if (Array.isArray(win)) {
+                                windowHtml = '<div class="mt-2 text-xs"><span class="text-purple-600 font-medium">Window:</span> ' + 
+                                    win.map(w => '<span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded mr-1">' + 
+                                        (w.order ? 'order: ' + w.order : '') + 
+                                        (w.range ? ' range: ' + w.range : '') + 
+                                        (w.semiadditive ? ' ' + w.semiadditive : '') + 
+                                    '</span>').join('') + 
+                                '</div>';
+                            }
+                        } catch (e) {
+                            windowHtml = '<div class="mt-2 text-xs"><span class="text-purple-600 font-medium">Window:</span> <code class="text-purple-700">' + m.window_spec + '</code></div>';
+                        }
+                    }
+                    
+                    let filterHtml = '';
+                    if (m.filter_spec) {
+                        filterHtml = '<div class="mt-2 text-xs"><span class="text-amber-600 font-medium">Filter:</span> <code class="text-amber-700">' + m.filter_spec + '</code></div>';
+                    }
+                    
+                    const status = m.lifecycle_status || 'draft';
+                    const isAdmin = currentUser?.role && ['steward', 'admin'].includes(currentUser.role);
+                    
+                    let certifyBtn = '';
+                    if (status === 'certified') {
+                        certifyBtn = '<span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded text-xs font-medium">✓ Certified</span>';
+                    } else if (status === 'pending_certification') {
+                        if (isAdmin) {
+                            certifyBtn = '<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded text-xs font-medium mr-1">⏳ Pending</span>' +
+                                '<button onclick="event.stopPropagation(); approveCertification(\'' + encodeURIComponent(m.metric_view_id || '') + '\')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 rounded text-xs font-medium transition mr-1">Approve</button>' +
+                                '<button onclick="event.stopPropagation(); rejectCertification(\'' + encodeURIComponent(m.metric_view_id || '') + '\')" class="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs font-medium transition">Reject</button>';
+                        } else {
+                            certifyBtn = '<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded text-xs font-medium">⏳ Pending Approval</span>';
+                        }
+                    } else if (isAdmin) {
+                        certifyBtn = '<button onclick="event.stopPropagation(); requestCertification(\'' + encodeURIComponent(m.metric_id || '') + '\')" class="bg-blue-600 hover:bg-blue-700 text-white px-2 py-1 rounded text-xs font-medium transition">Request Certification</button>';
+                    }
+                    
+                    return '<div id="' + measureId + '" class="' + highlightClass + ' border border-gray-100 rounded-lg p-4 transition-all duration-300">' +
+                        '<div class="flex justify-between items-start mb-2">' +
+                            '<span class="font-medium text-gray-900">' + m.metric_name + '</span>' + 
+                            '<div class="flex items-center gap-2">' +
+                                (m.aggregation_type ? '<span class="bg-blue-100 text-blue-600 px-2 py-0.5 rounded text-xs">' + m.aggregation_type + '</span>' : '') + 
+                                certifyBtn +
+                            '</div>' +
+                        '</div>' +
+                        '<code class="text-sm text-gray-600 font-mono block">' + (m.metric_expr || '-') + '</code>' +
+                        windowHtml +
+                        filterHtml +
+                    '</div>';
+                }).join('') + 
+            '</div>';
+            
+            // Scroll to highlighted measure immediately
+            if (highlightId) {
+                requestAnimationFrame(() => {
+                    const elementId = 'measure-' + encodeURIComponent(highlightId).replace(/%/g, '_');
+                    const element = document.getElementById(elementId);
+                    if (element) {
+                        element.scrollIntoView({ behavior: 'auto', block: 'center' });
+                    }
+                });
+            }
+        }
+
+        function renderDimensions(dimensions) {
+            document.getElementById('reg-dimensions-count').textContent = dimensions.length;
+            if (dimensions.length === 0) {
+                document.getElementById('reg-dimensions-list').innerHTML = '<p class="text-gray-400 text-sm">No dimensions found</p>';
+                return;
+            }
+            document.getElementById('reg-dimensions-list').innerHTML = '<div class="grid grid-cols-2 gap-3">' + 
+                dimensions.map(d => '<div class="bg-gray-50 border border-gray-100 rounded-lg p-3"><p class="font-medium text-gray-900 text-sm">' + d.dimension_name + '</p><code class="text-xs text-gray-500 font-mono">' + (d.dimension_expr || '-') + '</code></div>').join('') + 
+                '</div>';
+        }
+
+        function renderJoins(joins) {
+            document.getElementById('reg-joins-count').textContent = joins.length;
+            if (joins.length === 0) {
+                document.getElementById('reg-joins-list').innerHTML = '<p class="text-gray-400 text-sm">No joins found</p>';
+                return;
+            }
+            document.getElementById('reg-joins-list').innerHTML = '<div class="space-y-3">' + 
+                joins.map(j => '<div class="bg-gray-50 border border-gray-100 rounded-lg p-4"><div class="flex justify-between items-start mb-2"><span class="font-medium text-gray-900">' + j.join_name + '</span><span class="bg-purple-100 text-purple-600 px-2 py-0.5 rounded text-xs">' + (j.join_type || 'inner') + '</span></div><p class="text-sm text-gray-600 mb-1"><span class="text-gray-400">Source:</span> ' + (j.join_source || '-') + '</p><code class="text-xs text-gray-500 font-mono block">' + (j.join_condition || '-') + '</code></div>').join('') + 
+                '</div>';
+        }
+
+        function renderDependencies(deps) {
+            if (deps.length === 0) {
+                document.getElementById('reg-deps-count').textContent = '0';
+                document.getElementById('reg-deps-list').innerHTML = '<p class="text-gray-400 text-sm">No dependencies found</p>';
+                return;
+            }
+            
+            // Deduplicate dependencies by type + value
+            const seen = new Set();
+            const uniqueDeps = deps.filter(d => {
+                const key = d.dependency_type + '::' + d.dependency_value;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+            
+            document.getElementById('reg-deps-count').textContent = uniqueDeps.length;
+            
+            const byType = {};
+            uniqueDeps.forEach(d => {
+                byType[d.dependency_type] = byType[d.dependency_type] || [];
+                byType[d.dependency_type].push(d);
+            });
+            
+            const typeColors = { TABLE: 'bg-blue-100 text-blue-600', COLUMN: 'bg-emerald-100 text-emerald-600', JOIN: 'bg-purple-100 text-purple-600' };
+            
+            document.getElementById('reg-deps-list').innerHTML = '<div class="space-y-4">' + 
+                Object.keys(byType).map(type => '<div><p class="text-xs text-gray-500 uppercase tracking-wider mb-2">' + type + 'S (' + byType[type].length + ')</p><div class="flex flex-wrap gap-2">' + byType[type].map(d => '<span class="' + (typeColors[type] || 'bg-gray-100 text-gray-600') + ' px-3 py-1 rounded-full text-sm">' + d.dependency_value + '</span>').join('') + '</div></div>').join('') + 
+                '</div>';
+        }
+
+        function renderHarvestRuns(runs) {
+            document.getElementById('harvests-list').innerHTML = runs.length === 0
+                ? '<p class="text-gray-400 text-center py-8">No harvest runs found</p>'
+                : runs.map(r => '<div class="bg-white border border-gray-200 rounded-xl p-5"><div class="flex justify-between items-start mb-3"><div><p class="font-medium text-gray-900">Run ' + (r.run_id || '').slice(0, 8) + '...</p><p class="text-sm text-gray-500">' + r.started_at + '</p></div><span class="px-2 py-0.5 rounded text-xs font-medium ' + (r.status === 'SUCCESS' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700') + '">' + r.status + '</span></div><div class="grid grid-cols-4 gap-4 text-sm"><div><p class="text-gray-500">Found</p><p class="font-medium">' + (r.metric_views_found || 0) + '</p></div><div><p class="text-gray-500">New</p><p class="font-medium text-emerald-600">' + (r.new_metrics || 0) + '</p></div><div><p class="text-gray-500">Changed</p><p class="font-medium text-amber-600">' + (r.changed_metrics || 0) + '</p></div><div><p class="text-gray-500">Duration</p><p class="font-medium">' + (r.duration_seconds || 0).toFixed(1) + 's</p></div></div></div>').join('');
+        }
+
+        function renderApprovals(list) {
+            const canApprove = ['steward', 'admin'].includes(currentUser?.role);
+            document.getElementById('approvals-list').innerHTML = list.length === 0
+                ? '<div class="bg-white border border-gray-200 rounded-xl p-8 text-center"><p class="text-gray-400 text-sm">No approval requests</p></div>'
+                : list.map(a => '<div class="bg-white border border-gray-200 rounded-xl overflow-hidden"><div class="px-5 py-4 border-b border-gray-100 flex justify-between items-center"><div><div class="flex items-center gap-2"><h3 class="font-medium text-gray-900">' + a.metric_name + '</h3><span class="status-' + a.status + ' px-2 py-0.5 rounded text-xs font-medium">' + a.status.replace('_', ' ') + '</span></div><p class="text-sm text-gray-500 mt-0.5">v' + a.from_version + ' → v' + a.to_version + '</p></div>' + (canApprove && a.status === 'pending' ? '<div class="flex items-center gap-2"><button onclick="approveRequest(\'' + a.id + '\')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition">Approve</button><button onclick="rejectRequest(\'' + a.id + '\')" class="bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 px-3 py-1.5 rounded-lg text-sm font-medium transition">Reject</button></div>' : '') + '</div></div>').join('');
+        }
+
+        function renderUsers(list) {
+            document.getElementById('users-list').innerHTML = '<table class="w-full"><thead><tr class="text-left text-xs text-gray-500 uppercase tracking-wider"><th class="pb-3 font-medium">Name</th><th class="pb-3 font-medium">Email</th><th class="pb-3 font-medium">Role</th></tr></thead><tbody class="text-sm">' + list.map(u => '<tr class="border-t border-gray-100"><td class="py-3 font-medium text-gray-900">' + u.name + '</td><td class="py-3 text-gray-500">' + u.email + '</td><td class="py-3"><span class="role-' + u.role + ' px-2 py-0.5 rounded text-xs font-medium">' + u.role + '</span></td></tr>').join('') + '</tbody></table>';
+        }
+
+        async function approveRequest(id) {
+            try {
+                await api('/approvals/' + id + '/approve', { method: 'POST', body: JSON.stringify({}) });
+                showToast('Request approved', 'success');
+                loadData();
+            } catch (e) {
+                showToast('Failed to approve', 'error');
+            }
+        }
+
+        async function rejectRequest(id) {
+            try {
+                await api('/approvals/' + id + '/reject', { method: 'POST', body: JSON.stringify({}) });
+                showToast('Request rejected', 'success');
+                loadData();
+            } catch (e) {
+                showToast('Failed to reject', 'error');
+            }
+        }
+
+        function formatDate(str) {
+            return new Date(str).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+
+        function formatTime(str) {
+            const diff = Date.now() - new Date(str).getTime();
+            const mins = Math.floor(diff / 60000);
+            if (mins < 60) return mins + 'm ago';
+            const hours = Math.floor(mins / 60);
+            if (hours < 24) return hours + 'h ago';
+            return formatDate(str);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
