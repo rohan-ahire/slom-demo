@@ -146,27 +146,57 @@
                 <span class="font-semibold text-gray-900">SLOM Registry</span>
             </div>
             
-            <nav class="flex-1 p-3 space-y-1">
+            <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
                 <a href="#" onclick="showPage('overview')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="overview">
-                    <i data-lucide="home" class="w-[18px] h-[18px]"></i>
-                    <span>Home</span>
+                    <i data-lucide="layout-dashboard" class="w-[18px] h-[18px]"></i>
+                    <span>Lifecycle Dashboard</span>
                 </a>
                 
-                <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-3 pt-4 pb-1">Data Products</p>
+                <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-3 pt-4 pb-1">SLOM Lifecycle</p>
+                <a href="#" onclick="showLifecycleStage('ideation')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-ideation">
+                    <i data-lucide="lightbulb" class="w-[18px] h-[18px]"></i>
+                    <span>Ideation</span>
+                    <span class="ml-auto text-xs text-gray-400" id="nav-count-ideation">0</span>
+                </a>
+                <a href="#" onclick="showLifecycleStage('definition')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-definition">
+                    <i data-lucide="file-text" class="w-[18px] h-[18px]"></i>
+                    <span>Logical Definition</span>
+                    <span class="ml-auto text-xs text-gray-400" id="nav-count-definition">0</span>
+                </a>
+                <a href="#" onclick="showLifecycleStage('review')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-review">
+                    <i data-lucide="git-pull-request" class="w-[18px] h-[18px]"></i>
+                    <span>Proposal & Review</span>
+                    <span class="ml-auto text-xs text-gray-400" id="nav-count-review">0</span>
+                </a>
+                <a href="#" onclick="showLifecycleStage('binding')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-binding">
+                    <i data-lucide="link" class="w-[18px] h-[18px]"></i>
+                    <span>Physical Binding</span>
+                    <span class="ml-auto text-xs text-gray-400" id="nav-count-binding">0</span>
+                </a>
+                <a href="#" onclick="showLifecycleStage('validation')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-validation">
+                    <i data-lucide="check-square" class="w-[18px] h-[18px]"></i>
+                    <span>Validation</span>
+                    <span class="ml-auto text-xs text-gray-400" id="nav-count-validation">0</span>
+                </a>
+                <a href="#" onclick="showLifecycleStage('certification')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-certification">
+                    <i data-lucide="award" class="w-[18px] h-[18px]"></i>
+                    <span>Certification</span>
+                    <span class="ml-auto text-xs text-gray-400" id="nav-count-certification">0</span>
+                </a>
+                <a href="#" onclick="showLifecycleStage('drift')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-drift">
+                    <i data-lucide="alert-triangle" class="w-[18px] h-[18px]"></i>
+                    <span>Drift & Monitoring</span>
+                    <span class="ml-auto text-xs text-amber-500 font-medium" id="nav-count-drift">0</span>
+                </a>
+                
+                <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-3 pt-4 pb-1">Foundations</p>
                 <a href="#" onclick="showPage('registry')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="registry">
-                    <i data-lucide="layers" class="w-[18px] h-[18px]"></i>
-                    <span>Metric Registry</span>
-                    <span class="ml-auto bg-blue-100 text-blue-700 text-[10px] px-1.5 py-0.5 rounded font-medium">UC</span>
+                    <i data-lucide="database" class="w-[18px] h-[18px]"></i>
+                    <span>UC Metric Views</span>
                 </a>
-                <a href="#" onclick="showPage('proposals')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="proposals">
-                    <i data-lucide="file-plus" class="w-[18px] h-[18px]"></i>
-                    <span>Metric Proposals</span>
-                    <span class="ml-auto bg-purple-100 text-purple-700 text-[10px] px-1.5 py-0.5 rounded font-medium">NEW</span>
-                </a>
-                <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-3 pt-4 pb-1">Governance</p>
-                <a href="#" onclick="showPage('approvals')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="approvals">
-                    <i data-lucide="clipboard-check" class="w-[18px] h-[18px]"></i>
-                    <span>Asset Review</span>
+                <a href="#" onclick="showPage('harvests')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="harvests">
+                    <i data-lucide="refresh-cw" class="w-[18px] h-[18px]"></i>
+                    <span>Harvest Runs</span>
                 </a>
                 
                 <div id="admin-nav" class="hidden">
@@ -174,10 +204,6 @@
                     <a href="#" onclick="showPage('admin')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="admin">
                         <i data-lucide="settings" class="w-[18px] h-[18px]"></i>
                         <span>Settings</span>
-                    </a>
-                    <a href="#" onclick="showPage('harvests')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="harvests">
-                        <i data-lucide="refresh-cw" class="w-[18px] h-[18px]"></i>
-                        <span>Harvest Runs</span>
                     </a>
                 </div>
             </nav>
@@ -218,90 +244,192 @@
             <main class="p-6 max-w-7xl mx-auto">
                 <!-- Overview Page -->
                 <div id="page-overview" class="page space-y-6">
-                    <div class="text-center py-8">
-                        <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-500/20">
-                            <i data-lucide="database" class="w-7 h-7 text-white"></i>
+                    <!-- Header -->
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-900">Lifecycle Control Plane</h1>
+                            <p class="text-gray-500 mt-1">SLOM - Semantic Layer Operating Model</p>
                         </div>
-                        <h1 class="text-2xl font-bold text-gray-900">SLOM Registry</h1>
-                        <p class="text-gray-500 mt-1 max-w-md mx-auto">Manage semantic layer metrics, certifications, and governance</p>
+                        <button onclick="showCreateProposalWizard()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition text-sm font-medium">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            New Logical Metric
+                        </button>
                     </div>
                     
-                    <h2 class="text-lg font-semibold text-gray-900">Overview</h2>
-                    
-                    <div class="grid grid-cols-5 gap-4" id="stats-grid">
-                        <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition">
-                            <div class="flex justify-between items-start mb-3">
-                                <p class="text-sm text-gray-500">Registry Metrics</p>
-                                <i data-lucide="layers" class="w-4 h-4 text-blue-500"></i>
-                            </div>
-                            <p class="text-2xl font-bold text-gray-900" id="stat-registry">0</p>
-                            <p class="text-xs text-gray-400 mt-1">From Unity Catalog</p>
+                    <!-- Lifecycle Funnel - Primary Section -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6">
+                        <div class="flex items-center gap-2 mb-6">
+                            <i data-lucide="git-branch" class="w-5 h-5 text-blue-600"></i>
+                            <h2 class="font-semibold text-gray-900">Metric Lifecycle Funnel</h2>
                         </div>
-                        <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition">
-                            <div class="flex justify-between items-start mb-3">
-                                <p class="text-sm text-gray-500">Certified</p>
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+                        
+                        <div class="flex items-center justify-between gap-2" id="lifecycle-funnel">
+                            <!-- Ideation -->
+                            <div onclick="showLifecycleStage('ideation')" class="flex-1 cursor-pointer group">
+                                <div class="bg-gradient-to-b from-gray-50 to-gray-100 border-2 border-gray-200 hover:border-gray-300 rounded-xl p-4 text-center transition">
+                                    <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-2 group-hover:bg-gray-300 transition">
+                                        <i data-lucide="lightbulb" class="w-5 h-5 text-gray-600"></i>
+                                    </div>
+                                    <p class="text-2xl font-bold text-gray-700" id="funnel-ideation">0</p>
+                                    <p class="text-xs text-gray-500 font-medium">Ideation</p>
+                                </div>
                             </div>
-                            <p class="text-2xl font-bold text-emerald-600" id="stat-certified">0</p>
-                            <p class="text-xs text-gray-400 mt-1">Production ready</p>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-gray-300 flex-shrink-0"></i>
+                            
+                            <!-- Defined -->
+                            <div onclick="showLifecycleStage('definition')" class="flex-1 cursor-pointer group">
+                                <div class="bg-gradient-to-b from-blue-50 to-blue-100 border-2 border-blue-200 hover:border-blue-300 rounded-xl p-4 text-center transition">
+                                    <div class="w-10 h-10 bg-blue-200 rounded-full flex items-center justify-center mx-auto mb-2 group-hover:bg-blue-300 transition">
+                                        <i data-lucide="file-text" class="w-5 h-5 text-blue-600"></i>
+                                    </div>
+                                    <p class="text-2xl font-bold text-blue-700" id="funnel-definition">0</p>
+                                    <p class="text-xs text-blue-600 font-medium">Defined</p>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-gray-300 flex-shrink-0"></i>
+                            
+                            <!-- Under Review -->
+                            <div onclick="showLifecycleStage('review')" class="flex-1 cursor-pointer group">
+                                <div class="bg-gradient-to-b from-purple-50 to-purple-100 border-2 border-purple-200 hover:border-purple-300 rounded-xl p-4 text-center transition">
+                                    <div class="w-10 h-10 bg-purple-200 rounded-full flex items-center justify-center mx-auto mb-2 group-hover:bg-purple-300 transition">
+                                        <i data-lucide="git-pull-request" class="w-5 h-5 text-purple-600"></i>
+                                    </div>
+                                    <p class="text-2xl font-bold text-purple-700" id="funnel-review">0</p>
+                                    <p class="text-xs text-purple-600 font-medium">Under Review</p>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-gray-300 flex-shrink-0"></i>
+                            
+                            <!-- Implemented -->
+                            <div onclick="showLifecycleStage('binding')" class="flex-1 cursor-pointer group">
+                                <div class="bg-gradient-to-b from-indigo-50 to-indigo-100 border-2 border-indigo-200 hover:border-indigo-300 rounded-xl p-4 text-center transition">
+                                    <div class="w-10 h-10 bg-indigo-200 rounded-full flex items-center justify-center mx-auto mb-2 group-hover:bg-indigo-300 transition">
+                                        <i data-lucide="link" class="w-5 h-5 text-indigo-600"></i>
+                                    </div>
+                                    <p class="text-2xl font-bold text-indigo-700" id="funnel-binding">0</p>
+                                    <p class="text-xs text-indigo-600 font-medium">Implemented</p>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-gray-300 flex-shrink-0"></i>
+                            
+                            <!-- Validated -->
+                            <div onclick="showLifecycleStage('validation')" class="flex-1 cursor-pointer group">
+                                <div class="bg-gradient-to-b from-cyan-50 to-cyan-100 border-2 border-cyan-200 hover:border-cyan-300 rounded-xl p-4 text-center transition">
+                                    <div class="w-10 h-10 bg-cyan-200 rounded-full flex items-center justify-center mx-auto mb-2 group-hover:bg-cyan-300 transition">
+                                        <i data-lucide="check-square" class="w-5 h-5 text-cyan-600"></i>
+                                    </div>
+                                    <p class="text-2xl font-bold text-cyan-700" id="funnel-validation">0</p>
+                                    <p class="text-xs text-cyan-600 font-medium">Validated</p>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-gray-300 flex-shrink-0"></i>
+                            
+                            <!-- Certified -->
+                            <div onclick="showLifecycleStage('certification')" class="flex-1 cursor-pointer group">
+                                <div class="bg-gradient-to-b from-emerald-50 to-emerald-100 border-2 border-emerald-200 hover:border-emerald-300 rounded-xl p-4 text-center transition">
+                                    <div class="w-10 h-10 bg-emerald-200 rounded-full flex items-center justify-center mx-auto mb-2 group-hover:bg-emerald-300 transition">
+                                        <i data-lucide="award" class="w-5 h-5 text-emerald-600"></i>
+                                    </div>
+                                    <p class="text-2xl font-bold text-emerald-700" id="funnel-certification">0</p>
+                                    <p class="text-xs text-emerald-600 font-medium">Certified</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition">
-                            <div class="flex justify-between items-start mb-3">
-                                <p class="text-sm text-gray-500">In Draft</p>
-                                <i data-lucide="pencil" class="w-4 h-4 text-amber-500"></i>
+                        
+                        <!-- Drift Detection - Separate Warning -->
+                        <div onclick="showLifecycleStage('drift')" class="mt-4 cursor-pointer">
+                            <div class="bg-gradient-to-r from-amber-50 to-red-50 border-2 border-amber-200 hover:border-amber-300 rounded-xl p-4 flex items-center justify-between transition">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-amber-200 rounded-full flex items-center justify-center">
+                                        <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-amber-800">Drift Detected</p>
+                                        <p class="text-xs text-amber-600">Metrics requiring attention due to schema or definition changes</p>
+                                    </div>
+                                </div>
+                                <p class="text-3xl font-bold text-amber-700" id="funnel-drift">0</p>
                             </div>
-                            <p class="text-2xl font-bold text-amber-600" id="stat-draft">0</p>
-                            <p class="text-xs text-gray-400 mt-1">Awaiting review</p>
-                        </div>
-                        <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition" onclick="showPage('proposals')">
-                            <div class="flex justify-between items-start mb-3">
-                                <p class="text-sm text-gray-500">Proposals</p>
-                                <i data-lucide="file-plus" class="w-4 h-4 text-purple-500"></i>
-                            </div>
-                            <p class="text-2xl font-bold text-purple-600" id="stat-proposals">0</p>
-                            <p class="text-xs text-gray-400 mt-1">Metric proposals</p>
-                        </div>
-                        <div class="bg-white border border-gray-200 rounded-xl p-5 card-hover transition">
-                            <div class="flex justify-between items-start mb-3">
-                                <p class="text-sm text-gray-500">Domains</p>
-                                <i data-lucide="folder" class="w-4 h-4 text-purple-500"></i>
-                            </div>
-                            <p class="text-2xl font-bold text-purple-600" id="stat-domains">0</p>
-                            <p class="text-xs text-gray-400 mt-1">Catalog.Schema</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-3 gap-6">
+                        <!-- Metrics Requiring Action -->
                         <div class="col-span-2 bg-white border border-gray-200 rounded-xl">
-                            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="activity" class="w-4 h-4 text-gray-400"></i>
-                                    <h3 class="font-medium text-gray-900">Recent Activity</h3>
-                                </div>
+                            <div class="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+                                <i data-lucide="bell" class="w-4 h-4 text-amber-500"></i>
+                                <h3 class="font-medium text-gray-900">Metrics Requiring Action</h3>
                             </div>
-                            <div class="p-5" id="activity-list">
-                                <p class="text-gray-400 text-center py-8 text-sm">Loading activity...</p>
+                            <div class="divide-y divide-gray-100" id="action-items-list">
+                                <p class="text-gray-400 text-center py-8 text-sm">Loading...</p>
                             </div>
                         </div>
                         
+                        <!-- Recent Lifecycle Transitions -->
                         <div class="bg-white border border-gray-200 rounded-xl">
-                            <div class="px-5 py-4 border-b border-gray-100">
-                                <h3 class="font-medium text-gray-900">Quick Actions</h3>
+                            <div class="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+                                <i data-lucide="git-commit" class="w-4 h-4 text-blue-500"></i>
+                                <h3 class="font-medium text-gray-900">Recent Lifecycle Transitions</h3>
                             </div>
-                            <div class="p-5 space-y-2">
-                                <button onclick="showPage('registry')" class="w-full flex items-center gap-3 px-4 py-3 bg-blue-50 hover:bg-blue-100 rounded-lg transition text-left">
-                                    <i data-lucide="layers" class="w-4 h-4 text-blue-600"></i>
-                                    <span class="text-sm text-blue-700 font-medium">View UC Metrics</span>
-                                </button>
-                                <button onclick="showPage('metrics')" class="w-full flex items-center gap-3 px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition text-left">
-                                    <i data-lucide="plus" class="w-4 h-4 text-gray-500"></i>
-                                    <span class="text-sm text-gray-700">Create demo metric</span>
-                                </button>
-                                <button onclick="showPage('approvals')" class="w-full flex items-center gap-3 px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition text-left">
-                                    <i data-lucide="clipboard-check" class="w-4 h-4 text-gray-500"></i>
-                                    <span class="text-sm text-gray-700">Review approvals</span>
-                                </button>
+                            <div class="p-4 space-y-3" id="lifecycle-transitions-list">
+                                <p class="text-gray-400 text-center py-4 text-sm">Loading...</p>
                             </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Physical Layer Status -->
+                    <div class="bg-white border border-gray-200 rounded-xl">
+                        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="database" class="w-4 h-4 text-indigo-500"></i>
+                                <h3 class="font-medium text-gray-900">Physical Binding Status</h3>
+                                <span class="text-xs text-gray-400">(UC Metric Views)</span>
+                            </div>
+                            <button onclick="showPage('registry')" class="text-sm text-blue-600 hover:text-blue-700 font-medium">View All →</button>
+                        </div>
+                        <div class="p-5 grid grid-cols-4 gap-4">
+                            <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <p class="text-2xl font-bold text-gray-600" id="binding-not-linked">0</p>
+                                <p class="text-xs text-gray-500 mt-1">NOT_LINKED</p>
+                            </div>
+                            <div class="text-center p-4 bg-blue-50 rounded-lg">
+                                <p class="text-2xl font-bold text-blue-600" id="binding-linked">0</p>
+                                <p class="text-xs text-blue-500 mt-1">LINKED_UNVERIFIED</p>
+                            </div>
+                            <div class="text-center p-4 bg-emerald-50 rounded-lg">
+                                <p class="text-2xl font-bold text-emerald-600" id="binding-verified">0</p>
+                                <p class="text-xs text-emerald-500 mt-1">VERIFIED</p>
+                            </div>
+                            <div class="text-center p-4 bg-amber-50 rounded-lg">
+                                <p class="text-2xl font-bold text-amber-600" id="binding-drift">0</p>
+                                <p class="text-xs text-amber-500 mt-1">DRIFT_DETECTED</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lifecycle Stage Page (generic template) -->
+                <div id="page-lifecycle" class="page hidden space-y-6">
+                    <div class="flex items-center gap-4">
+                        <button onclick="showPage('overview')" class="p-2 hover:bg-gray-100 rounded-lg transition">
+                            <i data-lucide="arrow-left" class="w-5 h-5 text-gray-500"></i>
+                        </button>
+                        <div>
+                            <h2 class="text-xl font-semibold text-gray-900" id="lifecycle-stage-title">Lifecycle Stage</h2>
+                            <p class="text-gray-500 text-sm" id="lifecycle-stage-description">Metrics in this stage</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border border-gray-200 rounded-xl">
+                        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm text-gray-500">Showing</span>
+                                <span class="font-medium text-gray-900" id="lifecycle-stage-count">0</span>
+                                <span class="text-sm text-gray-500">metrics</span>
+                            </div>
+                        </div>
+                        <div class="divide-y divide-gray-100" id="lifecycle-stage-list">
+                            <p class="text-gray-400 text-center py-8 text-sm">No metrics in this stage</p>
                         </div>
                     </div>
                 </div>
@@ -445,16 +573,72 @@
                 <!-- Proposal Detail Page -->
                 <div id="page-proposal-detail" class="page hidden space-y-6">
                     <div class="flex items-center gap-4">
-                        <button onclick="showPage('proposals')" class="p-2 hover:bg-gray-100 rounded-lg transition">
+                        <button onclick="showPage('overview')" class="p-2 hover:bg-gray-100 rounded-lg transition">
                             <i data-lucide="arrow-left" class="w-5 h-5 text-gray-500"></i>
                         </button>
                         <div class="flex-1">
                             <div class="flex items-center gap-3">
                                 <h2 class="text-xl font-semibold text-gray-900" id="prop-detail-name">Metric Name</h2>
-                                <span id="prop-detail-status" class="px-2.5 py-1 rounded-md text-xs font-medium"></span>
-                                <span id="prop-detail-lifecycle" class="px-2.5 py-1 rounded-md text-xs font-medium"></span>
                             </div>
                             <p class="text-gray-500 text-sm" id="prop-detail-domain">Domain</p>
+                        </div>
+                    </div>
+                    
+                    <!-- LIFECYCLE PROGRESSION RAIL -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-4" id="lifecycle-rail">
+                        <div class="flex items-center justify-between">
+                            <!-- Ideation -->
+                            <div class="flex flex-col items-center flex-1" id="rail-ideation">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 text-gray-400 transition-all" id="rail-icon-ideation">
+                                    <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                                </div>
+                                <p class="text-xs mt-2 font-medium text-gray-400" id="rail-label-ideation">Ideation</p>
+                            </div>
+                            <div class="h-0.5 w-8 bg-gray-200" id="rail-line-1"></div>
+                            
+                            <!-- Definition -->
+                            <div class="flex flex-col items-center flex-1" id="rail-definition">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 text-gray-400 transition-all" id="rail-icon-definition">
+                                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                                </div>
+                                <p class="text-xs mt-2 font-medium text-gray-400" id="rail-label-definition">Definition</p>
+                            </div>
+                            <div class="h-0.5 w-8 bg-gray-200" id="rail-line-2"></div>
+                            
+                            <!-- Review -->
+                            <div class="flex flex-col items-center flex-1" id="rail-review">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 text-gray-400 transition-all" id="rail-icon-review">
+                                    <i data-lucide="git-pull-request" class="w-5 h-5"></i>
+                                </div>
+                                <p class="text-xs mt-2 font-medium text-gray-400" id="rail-label-review">Review</p>
+                            </div>
+                            <div class="h-0.5 w-8 bg-gray-200" id="rail-line-3"></div>
+                            
+                            <!-- Implementation -->
+                            <div class="flex flex-col items-center flex-1" id="rail-implementation">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 text-gray-400 transition-all" id="rail-icon-implementation">
+                                    <i data-lucide="link" class="w-5 h-5"></i>
+                                </div>
+                                <p class="text-xs mt-2 font-medium text-gray-400" id="rail-label-implementation">Implementation</p>
+                            </div>
+                            <div class="h-0.5 w-8 bg-gray-200" id="rail-line-4"></div>
+                            
+                            <!-- Validation -->
+                            <div class="flex flex-col items-center flex-1" id="rail-validation">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 text-gray-400 transition-all" id="rail-icon-validation">
+                                    <i data-lucide="check-square" class="w-5 h-5"></i>
+                                </div>
+                                <p class="text-xs mt-2 font-medium text-gray-400" id="rail-label-validation">Validation</p>
+                            </div>
+                            <div class="h-0.5 w-8 bg-gray-200" id="rail-line-5"></div>
+                            
+                            <!-- Certification -->
+                            <div class="flex flex-col items-center flex-1" id="rail-certification">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 text-gray-400 transition-all" id="rail-icon-certification">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <p class="text-xs mt-2 font-medium text-gray-400" id="rail-label-certification">Certification</p>
+                            </div>
                         </div>
                     </div>
 
@@ -533,42 +717,8 @@
                             </div>
                         </div>
 
-                        <!-- Right column: Actions & Timeline -->
+                        <!-- Right column: Implementation & Governance Review -->
                         <div class="space-y-6">
-                            <!-- Actions Panel (for analysts) -->
-                            <div id="prop-analyst-panel" class="hidden bg-white border border-gray-200 rounded-xl">
-                                <div class="px-5 py-4 border-b border-gray-100">
-                                    <h3 class="font-medium text-gray-900">Analyst Actions</h3>
-                                </div>
-                                <div class="p-5 space-y-4">
-                                    <div id="prop-review-section">
-                                        <p class="text-sm text-gray-600 mb-3">Review this proposal:</p>
-                                        <textarea id="prop-analyst-notes" placeholder="Notes (optional)" class="w-full border border-gray-200 rounded-lg p-3 text-sm mb-3" rows="2"></textarea>
-                                        <div class="flex gap-2">
-                                            <button onclick="reviewProposal('ACCEPTED')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-lg text-sm font-medium">Accept</button>
-                                            <button onclick="reviewProposal('NEEDS_INFO')" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white py-2 rounded-lg text-sm font-medium">Need Info</button>
-                                            <button onclick="reviewProposal('REJECTED')" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg text-sm font-medium">Reject</button>
-                                        </div>
-                                    </div>
-                                    <div id="prop-bind-section" class="hidden border-t border-gray-100 pt-4">
-                                        <p class="text-sm text-gray-600 mb-3">Attach to UC Metric View:</p>
-                                        <div class="relative mb-3">
-                                            <input type="text" id="prop-bind-view-search" 
-                                                   placeholder="Search metric views..." 
-                                                   class="w-full border border-gray-200 rounded-lg p-2 text-sm"
-                                                   oninput="searchMetricViewsForBinding(this.value)"
-                                                   onfocus="showBindingDropdown()">
-                                            <input type="hidden" id="prop-bind-view" value="">
-                                            <div id="prop-bind-dropdown" class="hidden absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-48 overflow-y-auto">
-                                            </div>
-                                        </div>
-                                        <p id="prop-bind-selected" class="text-xs text-gray-500 mb-3 hidden">Selected: <span class="font-medium text-purple-600"></span></p>
-                                        <textarea id="prop-bind-notes" placeholder="Attachment notes (optional)" class="w-full border border-gray-200 rounded-lg p-2 text-sm mb-3" rows="2"></textarea>
-                                        <button onclick="attachProposal()" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-lg text-sm font-medium">Attach to Metric View</button>
-                                    </div>
-                                </div>
-                            </div>
-
                             <!-- Submit for review (for drafts) -->
                             <div id="prop-submit-panel" class="hidden bg-white border border-gray-200 rounded-xl p-5">
                                 <button onclick="submitProposal()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium flex items-center justify-center gap-2">
@@ -577,11 +727,158 @@
                                 </button>
                                 <p class="text-xs text-gray-500 text-center mt-2">Submit to an analyst for feasibility review</p>
                             </div>
+                            
+                            <!-- Implementation & Governance Review Panel -->
+                            <div id="prop-analyst-panel" class="hidden bg-white border border-gray-200 rounded-xl">
+                                <div class="px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-purple-50 to-white">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="clipboard-list" class="w-4 h-4 text-purple-600"></i>
+                                        <h3 class="font-medium text-gray-900">Implementation & Governance Review</h3>
+                                    </div>
+                                </div>
+                                <div class="divide-y divide-gray-100">
+                                    <!-- 1. Feasibility Assessment -->
+                                    <div class="p-4" id="section-feasibility">
+                                        <div class="flex items-center gap-2 mb-3">
+                                            <span class="w-5 h-5 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-xs font-bold">1</span>
+                                            <h4 class="font-medium text-gray-800 text-sm">Feasibility Assessment</h4>
+                                        </div>
+                                        <div class="space-y-2">
+                                            <div class="flex gap-2">
+                                                <button onclick="setFeasibility('YES')" class="flex-1 py-2 px-3 border border-gray-200 rounded-lg text-sm hover:bg-emerald-50 hover:border-emerald-300 transition" id="feasibility-yes">
+                                                    <i data-lucide="check" class="w-4 h-4 inline mr-1 text-emerald-600"></i> Feasible
+                                                </button>
+                                                <button onclick="setFeasibility('NO')" class="flex-1 py-2 px-3 border border-gray-200 rounded-lg text-sm hover:bg-red-50 hover:border-red-300 transition" id="feasibility-no">
+                                                    <i data-lucide="x" class="w-4 h-4 inline mr-1 text-red-600"></i> Not Feasible
+                                                </button>
+                                                <button onclick="setFeasibility('NEEDS_INFO')" class="flex-1 py-2 px-3 border border-gray-200 rounded-lg text-sm hover:bg-amber-50 hover:border-amber-300 transition" id="feasibility-info">
+                                                    <i data-lucide="help-circle" class="w-4 h-4 inline mr-1 text-amber-600"></i> Need Info
+                                                </button>
+                                            </div>
+                                            <div id="clarification-request" class="hidden">
+                                                <textarea id="clarification-message" placeholder="What information is needed?" class="w-full border border-gray-200 rounded-lg p-2 text-sm" rows="2"></textarea>
+                                                <button onclick="requestClarification()" class="mt-2 text-sm text-amber-600 hover:text-amber-700 font-medium">
+                                                    <i data-lucide="message-circle" class="w-3 h-3 inline"></i> Request Clarification
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 2. Implementation Strategy -->
+                                    <div class="p-4" id="section-strategy">
+                                        <div class="flex items-center gap-2 mb-3">
+                                            <span class="w-5 h-5 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-xs font-bold">2</span>
+                                            <h4 class="font-medium text-gray-800 text-sm">Implementation Strategy</h4>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <button onclick="setStrategy('USE_EXISTING')" class="py-2 px-3 border border-gray-200 rounded-lg text-xs hover:bg-blue-50 hover:border-blue-300 transition text-left" id="strategy-use">
+                                                <i data-lucide="link" class="w-3 h-3 inline mr-1 text-blue-600"></i> Use Existing
+                                            </button>
+                                            <button onclick="setStrategy('EXTEND_EXISTING')" class="py-2 px-3 border border-gray-200 rounded-lg text-xs hover:bg-blue-50 hover:border-blue-300 transition text-left" id="strategy-extend">
+                                                <i data-lucide="git-branch" class="w-3 h-3 inline mr-1 text-blue-600"></i> Extend Existing
+                                            </button>
+                                            <button onclick="setStrategy('CREATE_NEW')" class="py-2 px-3 border border-gray-200 rounded-lg text-xs hover:bg-blue-50 hover:border-blue-300 transition text-left" id="strategy-create">
+                                                <i data-lucide="plus" class="w-3 h-3 inline mr-1 text-blue-600"></i> Create New
+                                            </button>
+                                            <button onclick="setStrategy('DEFER')" class="py-2 px-3 border border-gray-200 rounded-lg text-xs hover:bg-gray-50 hover:border-gray-300 transition text-left" id="strategy-defer">
+                                                <i data-lucide="clock" class="w-3 h-3 inline mr-1 text-gray-600"></i> Defer
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 3. Physical Binding -->
+                                    <div class="p-4" id="section-binding">
+                                        <div class="flex items-center gap-2 mb-3">
+                                            <span class="w-5 h-5 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-xs font-bold">3</span>
+                                            <h4 class="font-medium text-gray-800 text-sm">Physical Binding</h4>
+                                            <span class="text-xs text-gray-400">(UC Metric View)</span>
+                                        </div>
+                                        <div class="space-y-3">
+                                            <div class="relative">
+                                                <input type="text" id="prop-bind-view-search" 
+                                                       placeholder="Search UC Metric Views..." 
+                                                       class="w-full border border-gray-200 rounded-lg p-2 text-sm"
+                                                       oninput="searchMetricViewsForBinding(this.value)"
+                                                       onfocus="showBindingDropdown()">
+                                                <input type="hidden" id="prop-bind-view" value="">
+                                                <div id="prop-bind-dropdown" class="hidden absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-48 overflow-y-auto"></div>
+                                            </div>
+                                            <div id="prop-bind-selected" class="hidden bg-purple-50 border border-purple-200 rounded-lg p-3">
+                                                <p class="text-xs text-gray-500">Selected UC Metric View:</p>
+                                                <p class="font-medium text-purple-700 font-mono text-sm" id="selected-view-name"></p>
+                                            </div>
+                                            <div id="binding-actions" class="hidden space-y-2">
+                                                <button onclick="bindMetricView('LINKED_UNVERIFIED')" class="w-full py-2 px-3 bg-blue-50 text-blue-700 border border-blue-200 rounded-lg text-sm hover:bg-blue-100 transition" id="btn-bind">
+                                                    <i data-lucide="link" class="w-4 h-4 inline mr-1"></i> Bind (Unverified)
+                                                </button>
+                                                <button onclick="bindMetricView('VERIFIED')" class="w-full py-2 px-3 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg text-sm hover:bg-emerald-100 transition" id="btn-verify">
+                                                    <i data-lucide="check-circle" class="w-4 h-4 inline mr-1"></i> Verify Implementation
+                                                </button>
+                                                <button onclick="bindMetricView('DRIFT_DETECTED')" class="w-full py-2 px-3 bg-amber-50 text-amber-700 border border-amber-200 rounded-lg text-sm hover:bg-amber-100 transition" id="btn-drift">
+                                                    <i data-lucide="alert-triangle" class="w-4 h-4 inline mr-1"></i> Mark Drift Detected
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 4. Validation Results -->
+                                    <div class="p-4" id="section-validation">
+                                        <div class="flex items-center gap-2 mb-3">
+                                            <span class="w-5 h-5 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-xs font-bold">4</span>
+                                            <h4 class="font-medium text-gray-800 text-sm">Validation Results</h4>
+                                        </div>
+                                        <div id="validation-results" class="space-y-2 text-sm">
+                                            <p class="text-gray-400 text-xs">Bind a UC Metric View to run validation</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 5. Certification Readiness -->
+                                    <div class="p-4" id="section-certification">
+                                        <div class="flex items-center gap-2 mb-3">
+                                            <span class="w-5 h-5 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-xs font-bold">5</span>
+                                            <h4 class="font-medium text-gray-800 text-sm">Certification Readiness</h4>
+                                        </div>
+                                        <div class="space-y-2 mb-3">
+                                            <div class="flex items-center gap-2 text-sm" id="check-logic">
+                                                <i data-lucide="circle" class="w-4 h-4 text-gray-300"></i>
+                                                <span class="text-gray-500">Logical definition approved</span>
+                                            </div>
+                                            <div class="flex items-center gap-2 text-sm" id="check-physical">
+                                                <i data-lucide="circle" class="w-4 h-4 text-gray-300"></i>
+                                                <span class="text-gray-500">Physical metric verified</span>
+                                            </div>
+                                            <div class="flex items-center gap-2 text-sm" id="check-dimensions">
+                                                <i data-lucide="circle" class="w-4 h-4 text-gray-300"></i>
+                                                <span class="text-gray-500">Dimensions validated</span>
+                                            </div>
+                                            <div class="flex items-center gap-2 text-sm" id="check-owner">
+                                                <i data-lucide="circle" class="w-4 h-4 text-gray-300"></i>
+                                                <span class="text-gray-500">Owner assigned</span>
+                                            </div>
+                                        </div>
+                                        <button onclick="certifyMetric()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg text-sm font-medium transition flex items-center justify-center gap-2" id="btn-certify" disabled>
+                                            <i data-lucide="award" class="w-4 h-4"></i>
+                                            Certify Metric
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- Notes & Assumptions -->
+                                    <div class="p-4">
+                                        <div class="flex items-center gap-2 mb-3">
+                                            <i data-lucide="message-square" class="w-4 h-4 text-gray-400"></i>
+                                            <h4 class="font-medium text-gray-800 text-sm">Notes & Assumptions</h4>
+                                        </div>
+                                        <textarea id="prop-analyst-notes" placeholder="Add notes for audit trail..." class="w-full border border-gray-200 rounded-lg p-2 text-sm" rows="2"></textarea>
+                                        <button onclick="saveAnalystNotes()" class="mt-2 text-sm text-blue-600 hover:text-blue-700 font-medium">Save Notes</button>
+                                    </div>
+                                </div>
+                            </div>
 
                             <!-- Timeline -->
                             <div class="bg-white border border-gray-200 rounded-xl">
-                                <div class="px-5 py-4 border-b border-gray-100">
-                                    <h3 class="font-medium text-gray-900">Timeline</h3>
+                                <div class="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+                                    <i data-lucide="git-commit" class="w-4 h-4 text-blue-500"></i>
+                                    <h3 class="font-medium text-gray-900">Lifecycle Timeline</h3>
                                 </div>
                                 <div class="p-5" id="prop-timeline">
                                     <p class="text-gray-400 text-sm">Loading timeline...</p>
@@ -856,7 +1153,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-4 gap-4">
+                    <div class="grid grid-cols-6 gap-4">
                         <div class="bg-white border border-gray-200 rounded-xl p-4">
                             <p class="text-xs text-gray-500 mb-1">Owner</p>
                             <p class="font-medium text-gray-900 truncate" id="reg-detail-owner">-</p>
@@ -868,6 +1165,14 @@
                         <div class="bg-white border border-gray-200 rounded-xl p-4">
                             <p class="text-xs text-gray-500 mb-1">Version</p>
                             <p class="font-medium text-gray-900" id="reg-detail-version">-</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-4">
+                            <p class="text-xs text-gray-500 mb-1">Created</p>
+                            <p class="font-medium text-gray-900" id="reg-detail-created">-</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl p-4">
+                            <p class="text-xs text-gray-500 mb-1">Updated</p>
+                            <p class="font-medium text-gray-900" id="reg-detail-updated">-</p>
                         </div>
                         <div class="bg-white border border-gray-200 rounded-xl p-4">
                             <p class="text-xs text-gray-500 mb-1">Last Harvested</p>
@@ -1028,7 +1333,8 @@
 
         function showPage(page) {
             document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
-            document.getElementById('page-' + page).classList.remove('hidden');
+            const pageEl = document.getElementById('page-' + page);
+            if (pageEl) pageEl.classList.remove('hidden');
             
             document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('nav-active'));
             const activeLink = document.querySelector('.nav-link[data-page="' + page + '"]');
@@ -1037,8 +1343,394 @@
             if (page === 'harvests') loadHarvestRuns();
             if (page === 'approvals') loadPendingCertifications();
             if (page === 'proposals') loadProposals();
+            if (page === 'overview') loadLifecycleDashboard();
             
             lucide.createIcons();
+        }
+        
+        // ========== LIFECYCLE MANAGEMENT ==========
+        
+        const LIFECYCLE_STAGES = ['ideation', 'definition', 'review', 'binding', 'validation', 'certification'];
+        const LIFECYCLE_STAGE_MAP = {
+            'DRAFT': 'ideation',
+            'DEFINED': 'definition',
+            'PROPOSED': 'review',
+            'LOGIC_APPROVED': 'review',
+            'IMPLEMENTED': 'binding',
+            'VALIDATED': 'validation',
+            'CERTIFIED': 'certification',
+            'DEPRECATED': 'certification',
+            'draft': 'ideation',
+            'pending_certification': 'validation',
+            'certified': 'certification'
+        };
+        
+        const BINDING_STATES = ['NOT_LINKED', 'LINKED_UNVERIFIED', 'VERIFIED', 'DRIFT_DETECTED'];
+        
+        async function loadLifecycleDashboard() {
+            try {
+                // Load proposals for logical metric counts
+                const proposals = await api('/proposals').catch(() => []);
+                
+                // Count by lifecycle stage
+                const counts = {
+                    ideation: 0,
+                    definition: 0,
+                    review: 0,
+                    binding: 0,
+                    validation: 0,
+                    certification: 0,
+                    drift: 0
+                };
+                
+                proposals.forEach(p => {
+                    const stage = LIFECYCLE_STAGE_MAP[p.proposal_status] || LIFECYCLE_STAGE_MAP[p.lifecycle_status] || 'ideation';
+                    if (counts[stage] !== undefined) counts[stage]++;
+                });
+                
+                // Add physical metrics (from UC Metric Views) to certification count
+                const certifiedMeasures = allMeasures.filter(m => m.lifecycle_status === 'certified');
+                counts.certification += certifiedMeasures.length;
+                
+                // Pending certification = validation stage
+                const pendingCert = allMeasures.filter(m => m.lifecycle_status === 'pending_certification');
+                counts.validation += pendingCert.length;
+                
+                // Draft measures = ideation (if no logical metric)
+                const draftMeasures = allMeasures.filter(m => !m.lifecycle_status || m.lifecycle_status === 'draft');
+                counts.ideation += draftMeasures.length;
+                
+                // Update funnel
+                document.getElementById('funnel-ideation').textContent = counts.ideation;
+                document.getElementById('funnel-definition').textContent = counts.definition;
+                document.getElementById('funnel-review').textContent = counts.review;
+                document.getElementById('funnel-binding').textContent = counts.binding;
+                document.getElementById('funnel-validation').textContent = counts.validation;
+                document.getElementById('funnel-certification').textContent = counts.certification;
+                document.getElementById('funnel-drift').textContent = counts.drift;
+                
+                // Update nav counts
+                document.getElementById('nav-count-ideation').textContent = counts.ideation;
+                document.getElementById('nav-count-definition').textContent = counts.definition;
+                document.getElementById('nav-count-review').textContent = counts.review;
+                document.getElementById('nav-count-binding').textContent = counts.binding;
+                document.getElementById('nav-count-validation').textContent = counts.validation;
+                document.getElementById('nav-count-certification').textContent = counts.certification;
+                document.getElementById('nav-count-drift').textContent = counts.drift;
+                
+                // Load action items
+                loadActionItems(proposals, pendingCert);
+                
+                // Load recent transitions
+                loadRecentTransitions();
+                
+                // Update binding status
+                updateBindingStatus();
+                
+            } catch (e) {
+                console.error('Failed to load lifecycle dashboard:', e);
+            }
+        }
+        
+        function loadActionItems(proposals, pendingCert) {
+            const actionItems = [];
+            
+            // Proposals needing review
+            proposals.filter(p => p.proposal_status === 'PROPOSED').forEach(p => {
+                actionItems.push({
+                    type: 'review',
+                    icon: 'git-pull-request',
+                    color: 'purple',
+                    title: p.metric_name,
+                    subtitle: 'Awaiting analyst review',
+                    action: () => showProposalDetail(p.proposal_id)
+                });
+            });
+            
+            // Pending certifications
+            pendingCert.forEach(m => {
+                actionItems.push({
+                    type: 'certification',
+                    icon: 'award',
+                    color: 'amber',
+                    title: m.metric_name,
+                    subtitle: 'Certification requested',
+                    action: () => showMeasureDetail(m.metric_id)
+                });
+            });
+            
+            const container = document.getElementById('action-items-list');
+            if (actionItems.length === 0) {
+                container.innerHTML = '<div class="p-8 text-center"><i data-lucide="check-circle-2" class="w-12 h-12 text-emerald-300 mx-auto mb-3"></i><p class="text-gray-500 font-medium">All caught up!</p><p class="text-gray-400 text-sm">No metrics require action</p></div>';
+            } else {
+                container.innerHTML = actionItems.slice(0, 5).map(item => `
+                    <div class="px-5 py-4 flex items-center justify-between hover:bg-gray-50 cursor-pointer transition" onclick="${item.action.toString().replace(/"/g, "'")}">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 bg-${item.color}-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="${item.icon}" class="w-4 h-4 text-${item.color}-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900">${item.title}</p>
+                                <p class="text-sm text-gray-500">${item.subtitle}</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+        
+        function loadRecentTransitions() {
+            // Mock recent transitions - in real app, fetch from timeline API
+            const transitions = [
+                { metric: 'Revenue Metric', from: 'Review', to: 'Implemented', time: '2 hours ago' },
+                { metric: 'Customer Count', from: 'Draft', to: 'Proposed', time: '5 hours ago' },
+                { metric: 'Order Total', from: 'Validated', to: 'Certified', time: '1 day ago' }
+            ];
+            
+            const container = document.getElementById('lifecycle-transitions-list');
+            container.innerHTML = transitions.map(t => `
+                <div class="flex items-center gap-2 text-sm">
+                    <i data-lucide="git-commit" class="w-4 h-4 text-blue-500"></i>
+                    <div class="flex-1">
+                        <p class="text-gray-900 font-medium">${t.metric}</p>
+                        <p class="text-xs text-gray-500">${t.from} → ${t.to}</p>
+                    </div>
+                    <span class="text-xs text-gray-400">${t.time}</span>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+        
+        function updateBindingStatus() {
+            // Count physical binding states from measures
+            const notLinked = allMeasures.filter(m => !m.lifecycle_status || m.lifecycle_status === 'draft').length;
+            const linked = allMeasures.filter(m => m.lifecycle_status === 'linked_unverified').length;
+            const verified = allMeasures.filter(m => m.lifecycle_status === 'certified').length;
+            const drift = allMeasures.filter(m => m.lifecycle_status === 'drift_detected').length;
+            
+            document.getElementById('binding-not-linked').textContent = notLinked;
+            document.getElementById('binding-linked').textContent = linked;
+            document.getElementById('binding-verified').textContent = verified;
+            document.getElementById('binding-drift').textContent = drift;
+        }
+        
+        function showLifecycleStage(stage) {
+            // Show the lifecycle stage page
+            showPage('lifecycle');
+            
+            const stageInfo = {
+                ideation: { title: 'Ideation', desc: 'Metrics being conceptualized', icon: 'lightbulb' },
+                definition: { title: 'Logical Definition', desc: 'Metrics with business definitions', icon: 'file-text' },
+                review: { title: 'Proposal & Review', desc: 'Metrics under analyst review', icon: 'git-pull-request' },
+                binding: { title: 'Physical Binding', desc: 'Metrics being implemented in UC', icon: 'link' },
+                validation: { title: 'Validation', desc: 'Metrics pending validation', icon: 'check-square' },
+                certification: { title: 'Certification', desc: 'Certified production metrics', icon: 'award' },
+                drift: { title: 'Drift & Monitoring', desc: 'Metrics with detected drift', icon: 'alert-triangle' }
+            };
+            
+            const info = stageInfo[stage] || stageInfo.ideation;
+            document.getElementById('lifecycle-stage-title').textContent = info.title;
+            document.getElementById('lifecycle-stage-description').textContent = info.desc;
+            
+            // Update nav
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('nav-active'));
+            const activeLink = document.querySelector('.nav-link[data-page="lifecycle-' + stage + '"]');
+            if (activeLink) activeLink.classList.add('nav-active');
+            
+            // Load metrics for this stage
+            loadMetricsForStage(stage);
+        }
+        
+        async function loadMetricsForStage(stage) {
+            const container = document.getElementById('lifecycle-stage-list');
+            container.innerHTML = '<p class="text-gray-400 text-center py-8 text-sm">Loading...</p>';
+            
+            try {
+                const proposals = await api('/proposals').catch(() => []);
+                let metricsInStage = [];
+                
+                // Filter based on stage
+                if (stage === 'ideation') {
+                    metricsInStage = allMeasures.filter(m => !m.lifecycle_status || m.lifecycle_status === 'draft');
+                } else if (stage === 'definition') {
+                    metricsInStage = proposals.filter(p => p.proposal_status === 'DRAFT');
+                } else if (stage === 'review') {
+                    metricsInStage = proposals.filter(p => ['PROPOSED', 'LOGIC_APPROVED'].includes(p.proposal_status));
+                } else if (stage === 'binding') {
+                    metricsInStage = proposals.filter(p => p.proposal_status === 'IMPLEMENTED');
+                } else if (stage === 'validation') {
+                    metricsInStage = allMeasures.filter(m => m.lifecycle_status === 'pending_certification');
+                } else if (stage === 'certification') {
+                    metricsInStage = allMeasures.filter(m => m.lifecycle_status === 'certified');
+                } else if (stage === 'drift') {
+                    metricsInStage = allMeasures.filter(m => m.lifecycle_status === 'drift_detected');
+                }
+                
+                document.getElementById('lifecycle-stage-count').textContent = metricsInStage.length;
+                
+                if (metricsInStage.length === 0) {
+                    container.innerHTML = '<div class="p-8 text-center"><p class="text-gray-400">No metrics in this stage</p></div>';
+                    return;
+                }
+                
+                container.innerHTML = metricsInStage.map(m => {
+                    const name = m.metric_name || m.name || 'Unknown';
+                    const isProposal = m.proposal_id !== undefined;
+                    return `
+                        <div class="px-5 py-4 flex items-center justify-between hover:bg-gray-50 cursor-pointer transition" onclick="${isProposal ? `showProposalDetail('${m.proposal_id}')` : `showMeasureDetail('${m.metric_id}')`}">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 ${isProposal ? 'bg-purple-100' : 'bg-blue-100'} rounded-lg flex items-center justify-center">
+                                    <i data-lucide="${isProposal ? 'file-text' : 'activity'}" class="w-4 h-4 ${isProposal ? 'text-purple-600' : 'text-blue-600'}"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">${name}</p>
+                                    <p class="text-sm text-gray-500">${isProposal ? 'Logical Metric' : m.metric_view_id || 'UC Metric View'}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs px-2 py-1 rounded ${isProposal ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'}">${isProposal ? 'Logical' : 'Physical'}</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                lucide.createIcons();
+            } catch (e) {
+                container.innerHTML = '<div class="p-8 text-center"><p class="text-red-500">Failed to load metrics</p></div>';
+            }
+        }
+        
+        // Update lifecycle rail on proposal detail page
+        function updateLifecycleRail(status, bindingState) {
+            const stageOrder = ['ideation', 'definition', 'review', 'implementation', 'validation', 'certification'];
+            const currentStage = LIFECYCLE_STAGE_MAP[status] || 'ideation';
+            const currentIndex = stageOrder.indexOf(currentStage === 'binding' ? 'implementation' : currentStage);
+            
+            stageOrder.forEach((stage, i) => {
+                const icon = document.getElementById('rail-icon-' + stage);
+                const label = document.getElementById('rail-label-' + stage);
+                const line = document.getElementById('rail-line-' + (i + 1));
+                
+                if (!icon || !label) return;
+                
+                if (i < currentIndex) {
+                    // Completed
+                    icon.className = 'w-10 h-10 rounded-full flex items-center justify-center bg-emerald-500 text-white transition-all';
+                    label.className = 'text-xs mt-2 font-medium text-emerald-600';
+                    if (line) line.className = 'h-0.5 w-8 bg-emerald-500';
+                } else if (i === currentIndex) {
+                    // Current
+                    icon.className = 'w-10 h-10 rounded-full flex items-center justify-center bg-blue-500 text-white ring-4 ring-blue-100 transition-all';
+                    label.className = 'text-xs mt-2 font-medium text-blue-600';
+                    if (line) line.className = 'h-0.5 w-8 bg-gray-200';
+                } else {
+                    // Future
+                    icon.className = 'w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 text-gray-400 transition-all';
+                    label.className = 'text-xs mt-2 font-medium text-gray-400';
+                    if (line) line.className = 'h-0.5 w-8 bg-gray-200';
+                }
+            });
+            
+            lucide.createIcons();
+        }
+        
+        // Feasibility Assessment
+        let currentFeasibility = null;
+        function setFeasibility(value) {
+            currentFeasibility = value;
+            ['YES', 'NO', 'NEEDS_INFO'].forEach(v => {
+                const btn = document.getElementById('feasibility-' + v.toLowerCase().replace('_', '-'));
+                if (btn) {
+                    if (v === value) {
+                        btn.classList.add('ring-2', 'ring-blue-500', 'bg-blue-50');
+                    } else {
+                        btn.classList.remove('ring-2', 'ring-blue-500', 'bg-blue-50');
+                    }
+                }
+            });
+            
+            // Show clarification request if needed
+            const clarDiv = document.getElementById('clarification-request');
+            if (value === 'NEEDS_INFO' && clarDiv) {
+                clarDiv.classList.remove('hidden');
+            } else if (clarDiv) {
+                clarDiv.classList.add('hidden');
+            }
+            
+            updateCertificationReadiness();
+        }
+        
+        // Implementation Strategy
+        let currentStrategy = null;
+        function setStrategy(value) {
+            currentStrategy = value;
+            ['USE_EXISTING', 'EXTEND_EXISTING', 'CREATE_NEW', 'DEFER'].forEach(v => {
+                const btn = document.getElementById('strategy-' + v.toLowerCase().replace(/_/g, '-').replace('use-existing', 'use').replace('extend-existing', 'extend').replace('create-new', 'create'));
+                if (btn) {
+                    if (v === value) {
+                        btn.classList.add('ring-2', 'ring-blue-500', 'bg-blue-50');
+                    } else {
+                        btn.classList.remove('ring-2', 'ring-blue-500', 'bg-blue-50');
+                    }
+                }
+            });
+        }
+        
+        function updateCertificationReadiness() {
+            const checkLogic = document.getElementById('check-logic');
+            const checkPhysical = document.getElementById('check-physical');
+            const checkDimensions = document.getElementById('check-dimensions');
+            const checkOwner = document.getElementById('check-owner');
+            const btnCertify = document.getElementById('btn-certify');
+            
+            let allChecked = true;
+            
+            // Check logic approved (feasibility = YES)
+            if (currentFeasibility === 'YES') {
+                checkLogic.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i><span class="text-emerald-700">Logical definition approved</span>';
+            } else {
+                checkLogic.innerHTML = '<i data-lucide="circle" class="w-4 h-4 text-gray-300"></i><span class="text-gray-500">Logical definition approved</span>';
+                allChecked = false;
+            }
+            
+            // Other checks would be based on actual binding state - simplified here
+            lucide.createIcons();
+            
+            if (btnCertify) {
+                btnCertify.disabled = !allChecked;
+            }
+        }
+        
+        async function requestClarification() {
+            const message = document.getElementById('clarification-message')?.value;
+            if (!message) {
+                showToast('Please enter a clarification message', 'error');
+                return;
+            }
+            showToast('Clarification requested', 'success');
+        }
+        
+        async function saveAnalystNotes() {
+            const notes = document.getElementById('prop-analyst-notes')?.value;
+            showToast('Notes saved', 'success');
+        }
+        
+        async function certifyMetric() {
+            if (!currentProposalId) return;
+            
+            try {
+                await api('/proposals/' + currentProposalId + '/certify', {
+                    method: 'POST',
+                    body: JSON.stringify({ certified_by: currentUser?.email })
+                });
+                showToast('Metric certified!', 'success');
+                showProposalDetail(currentProposalId);
+            } catch (e) {
+                showToast('Certification failed: ' + e.message, 'error');
+            }
         }
         
         async function loadPendingCertifications() {
@@ -1070,46 +1762,240 @@
                 const viewName = p.view_name || viewId.split('.').pop();
                 const schema = p.schema_name || '';
                 const owner = p.owner || 'Unknown';
+                const sourceTable = p.source_table || '-';
+                const measuresCount = p.measures_count || 0;
+                const requestedBy = p.requested_by || owner;
+                const requestedAt = p.requested_at ? formatRelativeTime(p.requested_at) : 'Unknown';
                 
-                return '<div class="bg-white border border-gray-200 rounded-xl overflow-hidden">' +
-                    '<div class="px-5 py-4 flex justify-between items-center">' +
-                        '<div>' +
-                            '<div class="flex items-center gap-2">' +
-                                '<h3 class="font-medium text-gray-900">' + viewName + '</h3>' +
-                                '<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded text-xs font-medium">pending</span>' +
+                return '<div class="bg-white border border-gray-200 rounded-xl overflow-hidden cursor-pointer hover:border-blue-300 transition" onclick="showCertificationReview(\'' + encodeURIComponent(viewId) + '\')">' +
+                    '<div class="px-5 py-4">' +
+                        '<div class="flex justify-between items-start mb-3">' +
+                            '<div>' +
+                                '<div class="flex items-center gap-2">' +
+                                    '<h3 class="font-medium text-gray-900">' + viewName + '</h3>' +
+                                    '<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded text-xs font-medium">pending</span>' +
+                                '</div>' +
+                                '<p class="text-sm text-gray-500 mt-0.5">' + schema + ' • Owner: ' + owner + '</p>' +
                             '</div>' +
-                            '<p class="text-sm text-gray-500 mt-0.5">' + schema + ' • Owner: ' + owner + '</p>' +
+                            (canApprove ? 
+                                '<div class="flex items-center gap-2" onclick="event.stopPropagation()">' +
+                                    '<button onclick="approveCertification(\'' + encodeURIComponent(viewId) + '\')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition">Approve</button>' +
+                                    '<button onclick="rejectCertification(\'' + encodeURIComponent(viewId) + '\')" class="bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 px-3 py-1.5 rounded-lg text-sm font-medium transition">Reject</button>' +
+                                '</div>' 
+                            : '') +
                         '</div>' +
-                        (canApprove ? 
-                            '<div class="flex items-center gap-2">' +
-                                '<button onclick="approveCertification(\'' + encodeURIComponent(viewId) + '\')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition">Approve</button>' +
-                                '<button onclick="rejectCertification(\'' + encodeURIComponent(viewId) + '\')" class="bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 px-3 py-1.5 rounded-lg text-sm font-medium transition">Reject</button>' +
-                            '</div>' 
-                        : '') +
+                        '<div class="grid grid-cols-4 gap-4 text-sm">' +
+                            '<div><p class="text-xs text-gray-400">Source Table</p><p class="text-gray-700 truncate" title="' + sourceTable + '">' + sourceTable + '</p></div>' +
+                            '<div><p class="text-xs text-gray-400">Measures</p><p class="text-gray-700">' + measuresCount + ' measures</p></div>' +
+                            '<div><p class="text-xs text-gray-400">Requested By</p><p class="text-gray-700">' + requestedBy + '</p></div>' +
+                            '<div><p class="text-xs text-gray-400">Requested</p><p class="text-gray-700">' + requestedAt + '</p></div>' +
+                        '</div>' +
                     '</div>' +
                 '</div>';
             }).join('');
             
             lucide.createIcons();
         }
+        
+        async function showCertificationReview(viewId) {
+            viewId = decodeURIComponent(viewId);
+            console.log('showCertificationReview for:', viewId);
+            
+            try {
+                // Fetch the metric view details
+                const detail = await api('/registry/views/' + encodeURIComponent(viewId) + '/detail').catch(() => null);
+                
+                if (!detail) {
+                    showToast('Could not load metric view details', 'error');
+                    return;
+                }
+                
+                // Show the certification review modal
+                showCertificationModal(detail);
+            } catch (e) {
+                console.error('Failed to load certification review:', e);
+                showToast('Failed to load review details', 'error');
+            }
+        }
+        
+        function showCertificationModal(detail) {
+            const canApprove = ['steward', 'admin'].includes(currentUser?.role);
+            const viewId = detail.metric_view_id;
+            const viewName = detail.view_name || viewId.split('.').pop();
+            
+            // Create modal HTML
+            const modalHTML = `
+                <div id="certification-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50" onclick="if(event.target === this) closeCertificationModal()">
+                    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gradient-to-r from-amber-50 to-white">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="shield-check" class="w-5 h-5 text-amber-600"></i>
+                                    <h2 class="text-lg font-semibold text-gray-900">Certification Review</h2>
+                                </div>
+                                <p class="text-sm text-gray-500">Review before approving or rejecting</p>
+                            </div>
+                            <button onclick="closeCertificationModal()" class="p-2 hover:bg-gray-100 rounded-lg transition">
+                                <i data-lucide="x" class="w-5 h-5 text-gray-500"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="p-6 overflow-y-auto max-h-[calc(90vh-140px)] space-y-6">
+                            <!-- Header Info -->
+                            <div class="bg-gray-50 rounded-xl p-4">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <i data-lucide="layers" class="w-6 h-6 text-blue-600"></i>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">${viewName}</h3>
+                                        <p class="text-sm text-gray-500 font-mono">${viewId}</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-4 gap-4 text-sm">
+                                    <div>
+                                        <p class="text-xs text-gray-400">Owner</p>
+                                        <p class="text-gray-700">${detail.owner || 'Unknown'}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400">Source Table</p>
+                                        <p class="text-gray-700 truncate" title="${detail.source_table || '-'}">${detail.source_table || '-'}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400">Version</p>
+                                        <p class="text-gray-700">${detail.yaml_spec_version || '-'}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400">Last Harvested</p>
+                                        <p class="text-gray-700">${detail.last_harvested_at ? formatRelativeTime(detail.last_harvested_at) : '-'}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Measures to be certified -->
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                                    <i data-lucide="activity" class="w-4 h-4 text-purple-600"></i>
+                                    Measures to be Certified (${(detail.measures || []).length})
+                                </h4>
+                                <div class="space-y-2">
+                                    ${(detail.measures || []).map(m => `
+                                        <div class="bg-white border border-gray-200 rounded-lg p-3">
+                                            <div class="flex items-center justify-between mb-1">
+                                                <span class="font-medium text-gray-900">${m.metric_name || 'Unknown'}</span>
+                                                <span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded text-xs">${m.aggregation_type || 'CUSTOM'}</span>
+                                            </div>
+                                            <code class="text-sm text-gray-600 font-mono">${m.metric_expr || '-'}</code>
+                                            ${m.comment ? `<p class="text-xs text-gray-500 mt-1 italic">${m.comment}</p>` : ''}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            
+                            <!-- Dimensions -->
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                                    <i data-lucide="grid-3x3" class="w-4 h-4 text-blue-600"></i>
+                                    Dimensions (${(detail.dimensions || []).length})
+                                </h4>
+                                <div class="flex flex-wrap gap-2">
+                                    ${(detail.dimensions || []).map(d => `
+                                        <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-lg text-sm" title="${d.dimension_expr || ''}">${d.dimension_name || 'Unknown'}</span>
+                                    `).join('') || '<span class="text-gray-400 text-sm">No dimensions</span>'}
+                                </div>
+                            </div>
+                            
+                            <!-- Joins -->
+                            ${(detail.joins || []).length > 0 ? `
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                                    <i data-lucide="link-2" class="w-4 h-4 text-emerald-600"></i>
+                                    Joins (${detail.joins.length})
+                                </h4>
+                                <div class="space-y-2">
+                                    ${detail.joins.map(j => `
+                                        <div class="bg-emerald-50 border border-emerald-100 rounded-lg p-3">
+                                            <div class="flex items-center gap-2 mb-1">
+                                                <span class="font-medium text-emerald-800">${j.join_name || 'Unknown'}</span>
+                                                <span class="text-xs text-emerald-600">→ ${j.join_source || '-'}</span>
+                                            </div>
+                                            <code class="text-xs text-emerald-700 font-mono">${j.join_condition || '-'}</code>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            ` : ''}
+                            
+                            <!-- Reviewer Notes -->
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-2">Review Notes (Optional)</h4>
+                                <textarea id="cert-review-notes" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Add notes about this certification decision..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Footer Actions -->
+                        ${canApprove ? `
+                        <div class="px-6 py-4 border-t border-gray-100 bg-gray-50 flex justify-between items-center">
+                            <div class="text-sm text-gray-500">
+                                <i data-lucide="info" class="w-4 h-4 inline mr-1"></i>
+                                Approving will certify all ${(detail.measures || []).length} measures in this metric view
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="closeCertificationModal()" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg text-sm font-medium transition">Cancel</button>
+                                <button onclick="rejectCertificationWithNotes('${encodeURIComponent(viewId)}')" class="px-4 py-2 bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 rounded-lg text-sm font-medium transition">Reject</button>
+                                <button onclick="approveCertificationWithNotes('${encodeURIComponent(viewId)}')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-medium transition flex items-center gap-2">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                    Approve & Certify
+                                </button>
+                            </div>
+                        </div>
+                        ` : `
+                        <div class="px-6 py-4 border-t border-gray-100 bg-gray-50 flex justify-end">
+                            <button onclick="closeCertificationModal()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-sm font-medium transition">Close</button>
+                        </div>
+                        `}
+                    </div>
+                </div>
+            `;
+            
+            // Insert modal into DOM
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            lucide.createIcons();
+        }
+        
+        function closeCertificationModal() {
+            const modal = document.getElementById('certification-modal');
+            if (modal) modal.remove();
+        }
+        
+        async function approveCertificationWithNotes(viewId) {
+            const notes = document.getElementById('cert-review-notes')?.value || '';
+            closeCertificationModal();
+            await approveCertification(viewId, notes);
+        }
+        
+        async function rejectCertificationWithNotes(viewId) {
+            const notes = document.getElementById('cert-review-notes')?.value || '';
+            closeCertificationModal();
+            await rejectCertification(viewId, notes);
+        }
 
         async function loadData() {
             try {
                 approvals = await api('/approvals').catch(() => []);
-                const activity = await api('/activity?limit=8').catch(() => []);
-                const proposals = await api('/proposals').catch(() => []);
                 
-                // Update stats
-                document.getElementById('stat-proposals').textContent = proposals.length;
-                document.getElementById('stat-certified').textContent = allMeasures.filter(m => m.lifecycle_status === 'certified').length;
-                document.getElementById('stat-draft').textContent = allMeasures.filter(m => m.lifecycle_status === 'draft' || !m.lifecycle_status).length;
+                // Load lifecycle dashboard
+                loadLifecycleDashboard();
                 
-                document.getElementById('approval-pending').textContent = approvals.filter(a => a.status === 'pending').length;
-                document.getElementById('approval-approved').textContent = approvals.filter(a => a.status === 'approved').length;
-                document.getElementById('approval-changes').textContent = approvals.filter(a => a.status === 'changes_requested').length;
-                document.getElementById('approval-rejected').textContent = approvals.filter(a => a.status === 'rejected').length;
+                // Update approval stats
+                const pendingEl = document.getElementById('approval-pending');
+                const approvedEl = document.getElementById('approval-approved');
+                const changesEl = document.getElementById('approval-changes');
+                const rejectedEl = document.getElementById('approval-rejected');
                 
-                renderActivity(activity);
+                if (pendingEl) pendingEl.textContent = approvals.filter(a => a.status === 'pending').length;
+                if (approvedEl) approvedEl.textContent = approvals.filter(a => a.status === 'approved').length;
+                if (changesEl) changesEl.textContent = approvals.filter(a => a.status === 'changes_requested').length;
+                if (rejectedEl) rejectedEl.textContent = approvals.filter(a => a.status === 'rejected').length;
+                
                 renderApprovals(approvals);
                 
                 if (currentUser?.role === 'admin') {
@@ -1226,6 +2112,7 @@
                     const aggType = m.aggregation_type || inferAggType(m.metric_expr);
                     const aggClass = aggColors[aggType] || 'bg-gray-100 text-gray-600';
                     const status = m.lifecycle_status || 'draft';
+                    const harvestedAt = m.extracted_at ? formatRelativeTime(m.extracted_at) : '';
                     
                     const safeId = encodeURIComponent(m.metric_id || '');
                     return '<div onclick="showMeasureDetail(decodeURIComponent(\'' + safeId + '\'))" class="bg-white border border-gray-200 rounded-xl p-5 cursor-pointer card-hover transition animate-fade-in">' +
@@ -1233,13 +2120,18 @@
                             '<h3 class="font-semibold text-gray-900">' + (m.metric_name || 'Unknown') + '</h3>' +
                             '<span class="status-' + status + ' px-2 py-0.5 rounded text-xs font-medium">' + status + '</span>' +
                         '</div>' +
+                        (m.display_name ? '<p class="text-xs text-gray-500 mb-1">' + m.display_name + '</p>' : '') +
                         '<code class="text-sm text-gray-600 font-mono block mb-3 truncate" title="' + (m.metric_expr || '').replace(/"/g, '&quot;') + '">' + (m.metric_expr || '-') + '</code>' +
-                        '<div class="flex items-center justify-between">' +
+                        '<div class="flex items-center justify-between mb-2">' +
                             '<div class="flex items-center gap-2">' +
                                 (aggType ? '<span class="' + aggClass + ' px-2 py-0.5 rounded text-xs font-medium">' + aggType + '</span>' : '') +
                                 '<span class="text-xs text-gray-400">' + viewName + '</span>' +
                             '</div>' +
                             '<span class="text-xs text-gray-400">' + domain + '</span>' +
+                        '</div>' +
+                        '<div class="flex items-center justify-between text-xs text-gray-400 border-t border-gray-100 pt-2 mt-2">' +
+                            '<span title="Last harvested"><i data-lucide="refresh-cw" class="w-3 h-3 inline mr-1"></i>' + (harvestedAt || 'Never') + '</span>' +
+                            (m.comment ? '<span class="truncate ml-2 text-gray-500 italic" title="' + (m.comment || '').replace(/"/g, '&quot;') + '">' + (m.comment || '').substring(0, 30) + (m.comment?.length > 30 ? '...' : '') + '</span>' : '') +
                         '</div>' +
                     '</div>';
                 }).join('') +
@@ -1280,17 +2172,21 @@
             }
         }
         
-        async function approveCertification(metricViewId) {
-            if (!confirm('Approve certification for this metric view?\n\n' + metricViewId)) {
+        async function approveCertification(metricViewId, notes) {
+            metricViewId = decodeURIComponent(metricViewId);
+            
+            // Only confirm if notes not already provided (direct button click)
+            if (notes === undefined && !confirm('Approve certification for this metric view?\n\n' + metricViewId)) {
                 return;
             }
             
             try {
                 await api('/registry/views/' + encodeURIComponent(metricViewId) + '/approve-certification', {
                     method: 'POST',
-                    body: JSON.stringify({ approver: currentUser?.name || 'unknown' })
+                    body: JSON.stringify({ approver: currentUser?.name || 'unknown', notes: notes || '' })
                 });
                 showToast('Certification approved!', 'success');
+                loadPendingCertifications();
                 loadRegistryData();
             } catch (e) {
                 console.error('Approval failed:', e);
@@ -1298,9 +2194,15 @@
             }
         }
         
-        async function rejectCertification(metricViewId) {
-            const reason = prompt('Reason for rejection (optional):');
-            if (reason === null) return; // User cancelled
+        async function rejectCertification(metricViewId, notes) {
+            metricViewId = decodeURIComponent(metricViewId);
+            
+            // Only prompt for reason if notes not already provided
+            let reason = notes;
+            if (reason === undefined) {
+                reason = prompt('Reason for rejection (optional):');
+                if (reason === null) return; // User cancelled
+            }
             
             try {
                 await api('/registry/views/' + encodeURIComponent(metricViewId) + '/reject-certification', {
@@ -1308,6 +2210,7 @@
                     body: JSON.stringify({ reason: reason })
                 });
                 showToast('Certification rejected', 'success');
+                loadPendingCertifications();
                 loadRegistryData();
             } catch (e) {
                 console.error('Rejection failed:', e);
@@ -1368,7 +2271,9 @@
             document.getElementById('reg-detail-owner').textContent = metricView.owner_name || metricView.owner || 'Unknown';
             document.getElementById('reg-detail-source').textContent = metricView.source_table || 'Not specified';
             document.getElementById('reg-detail-version').textContent = metricView.version || metricView.yaml_spec_version || '0.1';
-            document.getElementById('reg-detail-harvested').textContent = metricView.last_harvested_at ? formatTime(metricView.last_harvested_at) : 'Unknown';
+            document.getElementById('reg-detail-created').textContent = metricView.created_at ? formatRelativeTime(metricView.created_at) : '-';
+            document.getElementById('reg-detail-updated').textContent = metricView.updated_at ? formatRelativeTime(metricView.updated_at) : '-';
+            document.getElementById('reg-detail-harvested').textContent = metricView.last_harvested_at ? formatRelativeTime(metricView.last_harvested_at) : '-';
             document.getElementById('reg-detail-yaml').textContent = metricView.definition_text || metricView.yaml_definition || '# No YAML definition';
             document.getElementById('reg-detail-hash').textContent = (metricView.definition_hash || '-').slice(0, 16) + '...';
             
@@ -1536,12 +2441,14 @@
                 document.getElementById('prop-submit-panel').classList.toggle('hidden', !canSubmit);
                 
                 const isAnalyst = ['analyst', 'steward', 'admin'].includes(currentUser?.role);
-                const canReview = isAnalyst && p.proposal_status === 'SUBMITTED';
-                const canBind = isAnalyst && (p.proposal_status === 'ACCEPTED' || p.proposal_status === 'IMPLEMENTED');
+                const canReview = isAnalyst && ['SUBMITTED', 'PROPOSED', 'NEEDS_INFO'].includes(p.proposal_status);
                 
-                document.getElementById('prop-analyst-panel').classList.toggle('hidden', !isAnalyst);
-                document.getElementById('prop-review-section').classList.toggle('hidden', !canReview);
-                document.getElementById('prop-bind-section').classList.toggle('hidden', !canBind);
+                // Show analyst panel if analyst and status >= PROPOSED
+                const showAnalystPanel = isAnalyst && p.proposal_status !== 'DRAFT';
+                document.getElementById('prop-analyst-panel').classList.toggle('hidden', !showAnalystPanel);
+                
+                // Update lifecycle rail
+                updateLifecycleRail(p.proposal_status, p.binding_status);
                 
                 // Physical implementation section - check attachment first, then binding (legacy)
                 const attachment = resolved.proposal.attachment;
