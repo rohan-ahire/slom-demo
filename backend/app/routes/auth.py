@@ -15,6 +15,12 @@ from ..db.lakebase import get_db
 router = APIRouter()
 
 
+@router.get("/auth-test")
+async def auth_test():
+    """Test endpoint to verify auth routes are loaded."""
+    return {"status": "ok", "demo_mode": settings.demo_mode}
+
+
 class LoginRequest(BaseModel):
     """Login request payload."""
     email: str
@@ -78,6 +84,8 @@ async def login(request: LoginRequest, response: Response):
 @router.post("/demo-login", response_model=Token)
 async def demo_login(request: DemoLoginRequest, response: Response):
     """Demo mode login with role selection (only in demo mode)."""
+    print(f"[DEBUG] Demo login attempt: email={request.email}, role={request.role}, demo_mode={settings.demo_mode}")
+    
     if not settings.demo_mode:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -88,6 +96,7 @@ async def demo_login(request: DemoLoginRequest, response: Response):
     
     # Find user by email or create temporary demo user
     users = db.demo_query("users", {"email": request.email})
+    print(f"[DEBUG] Found {len(users)} users with email {request.email}")
     
     if users:
         user = users[0]
@@ -97,6 +106,7 @@ async def demo_login(request: DemoLoginRequest, response: Response):
         # Create ephemeral demo user
         user_id = f"demo-{request.email.split('@')[0]}"
         name = request.email.split("@")[0].replace(".", " ").title()
+        print(f"[DEBUG] Creating ephemeral user: {user_id}, {name}")
     
     # Create token with selected role
     access_token = create_access_token(
