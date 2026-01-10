@@ -130,6 +130,9 @@ def create_slom_tables_v2(config: HarvesterConfig):
         source_table STRING COMMENT 'Base source table from YAML',
         owner STRING COMMENT 'Owner from UC',
         lifecycle_status STRING COMMENT 'draft|certified|deprecated',
+        certification_state STRING DEFAULT 'NOT_ELIGIBLE' COMMENT 'NOT_ELIGIBLE, PARTIALLY_CERTIFIED, FULLY_CERTIFIED',
+        certified_count INT DEFAULT 0 COMMENT 'Number of certified metrics',
+        total_metric_count INT DEFAULT 0 COMMENT 'Total metrics in view',
         last_harvested_at TIMESTAMP,
         created_at TIMESTAMP,
         updated_at TIMESTAMP
@@ -182,15 +185,29 @@ def create_slom_tables_v2(config: HarvesterConfig):
         filter_spec STRING COMMENT 'Filter clause if present',
         window_spec STRING COMMENT 'Window specification as JSON',
         definition_hash STRING COMMENT 'Hash of metric_name + metric_expr',
+        metric_origin STRING DEFAULT 'PHYSICAL_FIRST' COMMENT 'LOGICAL_FIRST or PHYSICAL_FIRST',
+        logical_state STRING DEFAULT 'NOT_DEFINED' COMMENT 'NOT_DEFINED, DRAFT, PROPOSED, LOGIC_APPROVED, VALIDATED, CERTIFIED, DEPRECATED',
+        physical_state STRING DEFAULT 'IMPLEMENTED' COMMENT 'NOT_LINKED, IMPLEMENTED, LINKED_UNVERIFIED, VERIFIED, DRIFT_DETECTED',
         extracted_at TIMESTAMP
     ) USING DELTA
     COMMENT 'Individual metrics/measures from metric views'
     """)
     
     # Add new columns to existing tables if they don't exist
-    for col_name, col_type in [("filter_spec", "STRING"), ("window_spec", "STRING"), ("metric_comment", "STRING"), ("display_name", "STRING"), ("synonyms_json", "STRING")]:
+    for col_name, col_type, default_val in [
+        ("filter_spec", "STRING", None), 
+        ("window_spec", "STRING", None), 
+        ("metric_comment", "STRING", None), 
+        ("display_name", "STRING", None), 
+        ("synonyms_json", "STRING", None),
+        ("metric_origin", "STRING", "'PHYSICAL_FIRST'"),
+        ("logical_state", "STRING", "'NOT_DEFINED'"),
+        ("physical_state", "STRING", "'IMPLEMENTED'")
+    ]:
         try:
             spark.sql(f"ALTER TABLE {config.metrics_table} ADD COLUMNS ({col_name} {col_type})")
+            if default_val:
+                spark.sql(f"UPDATE {config.metrics_table} SET {col_name} = {default_val} WHERE {col_name} IS NULL")
         except:
             pass
     
@@ -1245,6 +1262,9 @@ METRIC_SCHEMA = StructType([
     StructField("filter_spec", StringType(), True),
     StructField("window_spec", StringType(), True),
     StructField("definition_hash", StringType(), True),
+    StructField("metric_origin", StringType(), True),
+    StructField("logical_state", StringType(), True),
+    StructField("physical_state", StringType(), True),
     StructField("extracted_at", TimestampType(), True)
 ])
 
@@ -1530,7 +1550,7 @@ def run_harvest_v2(config: HarvesterConfig) -> HarvestStats:
         spark.createDataFrame(dim_data, schema=DIM_SCHEMA).write.mode("append").saveAsTable(config.metric_view_dimensions)
         print(f"✓ Inserted {len(all_dimensions)} dimensions")
     
-    # Insert metrics
+    # Insert metrics - PHYSICAL_FIRST origin since they come from UC harvesting
     if all_metrics:
         metric_data = [{
             "metric_id": m.metric_id,
@@ -1545,10 +1565,13 @@ def run_harvest_v2(config: HarvesterConfig) -> HarvestStats:
             "filter_spec": m.filter_spec,
             "window_spec": m.window_spec,
             "definition_hash": m.definition_hash,
+            "metric_origin": "PHYSICAL_FIRST",  # Harvested from UC
+            "logical_state": "NOT_DEFINED",     # No logical definition yet
+            "physical_state": "IMPLEMENTED",    # Already exists in UC
             "extracted_at": m.extracted_at
         } for m in all_metrics]
         spark.createDataFrame(metric_data, schema=METRIC_SCHEMA).write.mode("append").saveAsTable(config.metrics_table)
-        print(f"✓ Inserted {len(all_metrics)} metrics")
+        print(f"✓ Inserted {len(all_metrics)} PHYSICAL_FIRST metrics")
     
     # Insert dependencies
     if all_dependencies:

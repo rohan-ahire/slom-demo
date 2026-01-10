@@ -88,61 +88,61 @@
             </div>
             
             <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
-                <a href="#" onclick="showPage('overview')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="overview">
+                <a href="javascript:void(0)" onclick="showPage('overview')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="overview">
                     <i data-lucide="layout-dashboard" class="w-[18px] h-[18px]"></i>
                     <span>Lifecycle Dashboard</span>
                 </a>
                 
                 <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-3 pt-4 pb-1">SLOM Lifecycle</p>
-                <a href="#" onclick="showLifecycleStage('ideation')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-ideation">
+                <a href="javascript:void(0)" onclick="showLifecycleStage('ideation')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-ideation">
                     <i data-lucide="lightbulb" class="w-[18px] h-[18px]"></i>
                     <span>Ideation</span>
                     <span class="ml-auto text-xs text-gray-400" id="nav-count-ideation">0</span>
                 </a>
-                <a href="#" onclick="showLifecycleStage('definition')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-definition">
+                <a href="javascript:void(0)" onclick="showLifecycleStage('definition')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-definition">
                     <i data-lucide="file-text" class="w-[18px] h-[18px]"></i>
                     <span>Logical Definition</span>
                     <span class="ml-auto text-xs text-gray-400" id="nav-count-definition">0</span>
                 </a>
-                <a href="#" onclick="showLifecycleStage('review')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-review">
+                <a href="javascript:void(0)" onclick="showLifecycleStage('review')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-review">
                     <i data-lucide="git-pull-request" class="w-[18px] h-[18px]"></i>
                     <span>Proposal & Review</span>
                     <span class="ml-auto text-xs text-gray-400" id="nav-count-review">0</span>
                 </a>
-                <a href="#" onclick="showLifecycleStage('binding')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-binding">
+                <a href="javascript:void(0)" onclick="showLifecycleStage('binding')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-binding">
                     <i data-lucide="link" class="w-[18px] h-[18px]"></i>
                     <span>Physical Binding</span>
                     <span class="ml-auto text-xs text-gray-400" id="nav-count-binding">0</span>
                 </a>
-                <a href="#" onclick="showLifecycleStage('validation')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-validation">
+                <a href="javascript:void(0)" onclick="showLifecycleStage('validation')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-validation">
                     <i data-lucide="check-square" class="w-[18px] h-[18px]"></i>
                     <span>Validation</span>
                     <span class="ml-auto text-xs text-gray-400" id="nav-count-validation">0</span>
                 </a>
-                <a href="#" onclick="showLifecycleStage('certification')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-certification">
+                <a href="javascript:void(0)" onclick="showLifecycleStage('certification')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-certification">
                     <i data-lucide="award" class="w-[18px] h-[18px]"></i>
                     <span>Certification</span>
                     <span class="ml-auto text-xs text-gray-400" id="nav-count-certification">0</span>
                 </a>
-                <a href="#" onclick="showLifecycleStage('drift')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-drift">
+                <a href="javascript:void(0)" onclick="showLifecycleStage('drift')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="lifecycle-drift">
                     <i data-lucide="alert-triangle" class="w-[18px] h-[18px]"></i>
                     <span>Drift & Monitoring</span>
                     <span class="ml-auto text-xs text-amber-500 font-medium" id="nav-count-drift">0</span>
                 </a>
                 
                 <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-3 pt-4 pb-1">Foundations</p>
-                <a href="#" onclick="showPage('registry')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="registry">
+                <a href="javascript:void(0)" onclick="showPage('registry')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="registry">
                     <i data-lucide="database" class="w-[18px] h-[18px]"></i>
                     <span>UC Metric Views</span>
                 </a>
-                <a href="#" onclick="showPage('harvests')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="harvests">
+                <a href="javascript:void(0)" onclick="showPage('harvests')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="harvests">
                     <i data-lucide="refresh-cw" class="w-[18px] h-[18px]"></i>
                     <span>Harvest Runs</span>
                 </a>
                 
                 <div id="admin-nav" class="hidden">
                     <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-3 pt-4 pb-1">System</p>
-                    <a href="#" onclick="showPage('admin')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="admin">
+                    <a href="javascript:void(0)" onclick="showPage('admin')" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm" data-page="admin">
                         <i data-lucide="settings" class="w-[18px] h-[18px]"></i>
                         <span>Settings</span>
                     </a>
@@ -1278,6 +1278,16 @@
     </div>
 
     <script>
+        // Global error handler to catch any JS errors
+        window.onerror = function(msg, url, line, col, error) {
+            console.error('JS Error:', msg, 'at line', line);
+            alert('JavaScript Error: ' + msg + ' (line ' + line + ')');
+            return false;
+        };
+        
+        // Test that JS is working
+        console.log('Script starting...');
+        
         let currentUser = null;
         let registryMetrics = [];
         let approvals = [];
@@ -1315,6 +1325,27 @@
             return res.json();
         }
 
+        function formatRelativeTime(dateStr) {
+            if (!dateStr) return '-';
+            try {
+                const date = new Date(dateStr);
+                const now = new Date();
+                const diffMs = now - date;
+                const diffSec = Math.floor(diffMs / 1000);
+                const diffMin = Math.floor(diffSec / 60);
+                const diffHr = Math.floor(diffMin / 60);
+                const diffDay = Math.floor(diffHr / 24);
+                
+                if (diffDay > 30) return date.toLocaleDateString();
+                if (diffDay > 0) return diffDay + ' day' + (diffDay > 1 ? 's' : '') + ' ago';
+                if (diffHr > 0) return diffHr + ' hour' + (diffHr > 1 ? 's' : '') + ' ago';
+                if (diffMin > 0) return diffMin + ' min' + (diffMin > 1 ? 's' : '') + ' ago';
+                return 'Just now';
+            } catch (e) {
+                return dateStr;
+            }
+        }
+        
         function showToast(message, type = 'info') {
             const toast = document.createElement('div');
             const colors = {
@@ -1382,20 +1413,35 @@
         }
 
         function showPage(page) {
-            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
-            const pageEl = document.getElementById('page-' + page);
-            if (pageEl) pageEl.classList.remove('hidden');
-            
-            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('nav-active'));
-            const activeLink = document.querySelector('.nav-link[data-page="' + page + '"]');
-            if (activeLink) activeLink.classList.add('nav-active');
-            
-            if (page === 'harvests') loadHarvestRuns();
-            if (page === 'approvals') loadPendingCertifications();
-            if (page === 'proposals') loadProposals();
-            if (page === 'overview') loadLifecycleDashboard();
-            
-            lucide.createIcons();
+            console.log('showPage:', page);
+            try {
+                document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+                const pageEl = document.getElementById('page-' + page);
+                if (pageEl) {
+                    pageEl.classList.remove('hidden');
+                } else {
+                    console.warn('Page not found:', page);
+                }
+                
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('nav-active'));
+                const activeLink = document.querySelector('.nav-link[data-page="' + page + '"]');
+                if (activeLink) activeLink.classList.add('nav-active');
+                
+                // Async loads - don't block
+                if (page === 'harvests') setTimeout(() => loadHarvestRuns(), 0);
+                if (page === 'approvals') setTimeout(() => loadPendingCertifications(), 0);
+                if (page === 'proposals') setTimeout(() => loadProposals(), 0);
+                if (page === 'overview') setTimeout(() => loadLifecycleDashboard(), 0);
+                
+                // Update icons
+                if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                    lucide.createIcons();
+                }
+            } catch (e) {
+                console.error('showPage error:', e);
+                alert('showPage error: ' + e.message);
+            }
+            return false;
         }
         
         // ========== LIFECYCLE MANAGEMENT ==========
@@ -1418,17 +1464,16 @@
         const BINDING_STATES = ['NOT_LINKED', 'LINKED_UNVERIFIED', 'VERIFIED', 'DRIFT_DETECTED'];
         
         async function loadLifecycleDashboard() {
-            // Show loading in the funnel stages
-            ['ideation', 'definition', 'review', 'binding', 'validation', 'certification', 'drift'].forEach(stage => {
-                const el = document.getElementById('funnel-count-' + stage);
-                if (el) el.innerHTML = '<div class="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>';
-            });
-            
             try {
-                // Load proposals for logical metric counts
-                const proposals = await api('/proposals').catch(() => []);
+                // Load proposals (LOGICAL_FIRST metrics created via app)
+                let proposals = [];
+                try {
+                    proposals = await api('/proposals');
+                } catch (e) {
+                    console.log('Proposals not available:', e);
+                }
                 
-                // Count by lifecycle stage
+                // Count by lifecycle stage - RESPECTING METRIC ORIGIN
                 const counts = {
                     ideation: 0,
                     definition: 0,
@@ -1439,43 +1484,53 @@
                     drift: 0
                 };
                 
-                proposals.forEach(p => {
+                // ========== LOGICAL_FIRST METRICS (from proposals) ==========
+                // Count proposals by status - these are app-originated metrics
+                (proposals || []).forEach(p => {
                     const stage = LIFECYCLE_STAGE_MAP[p.proposal_status] || LIFECYCLE_STAGE_MAP[p.lifecycle_status] || 'ideation';
                     if (counts[stage] !== undefined) counts[stage]++;
                 });
                 
-                // Add physical metrics (from UC Metric Views) to certification count
-                const certifiedMeasures = allMeasures.filter(m => m.lifecycle_status === 'certified');
-                counts.certification += certifiedMeasures.length;
+                // ========== PHYSICAL_FIRST METRICS (harvested from UC) ==========
+                // These NEVER appear in Ideation or Logical Definition
+                // They start in Physical Binding (IMPLEMENTED state)
+                const measures = allMeasures || [];
                 
-                // Pending certification = validation stage
-                const pendingCert = allMeasures.filter(m => m.lifecycle_status === 'pending_certification');
-                counts.validation += pendingCert.length;
+                measures.forEach(m => {
+                    const origin = m.metric_origin || 'PHYSICAL_FIRST'; // Default to physical for harvested
+                    const logicalState = m.logical_state || 'NOT_DEFINED';
+                    const physicalState = m.physical_state || 'IMPLEMENTED';
+                    
+                    if (origin === 'PHYSICAL_FIRST') {
+                        // Harvested metrics - placement based on logical_state
+                        if (logicalState === 'NOT_DEFINED') {
+                            // No logical definition yet - show in Physical Binding
+                            counts.binding++;
+                        } else if (logicalState === 'CERTIFIED') {
+                            counts.certification++;
+                        } else if (logicalState === 'VALIDATED') {
+                            counts.validation++;
+                        } else if (physicalState === 'DRIFT_DETECTED') {
+                            counts.drift++;
+                        } else {
+                            // Has some logical state but not certified
+                            counts.binding++;
+                        }
+                    }
+                    // LOGICAL_FIRST metrics are counted via proposals above
+                });
                 
-                // Draft measures = ideation (if no logical metric)
-                const draftMeasures = allMeasures.filter(m => !m.lifecycle_status || m.lifecycle_status === 'draft');
-                counts.ideation += draftMeasures.length;
+                // Update funnel counts
+                ['ideation', 'definition', 'review', 'binding', 'validation', 'certification', 'drift'].forEach(stage => {
+                    const el = document.getElementById('funnel-' + stage);
+                    if (el) el.textContent = counts[stage] || 0;
+                    const navEl = document.getElementById('nav-count-' + stage);
+                    if (navEl) navEl.textContent = counts[stage] || 0;
+                });
                 
-                // Update funnel
-                document.getElementById('funnel-ideation').textContent = counts.ideation;
-                document.getElementById('funnel-definition').textContent = counts.definition;
-                document.getElementById('funnel-review').textContent = counts.review;
-                document.getElementById('funnel-binding').textContent = counts.binding;
-                document.getElementById('funnel-validation').textContent = counts.validation;
-                document.getElementById('funnel-certification').textContent = counts.certification;
-                document.getElementById('funnel-drift').textContent = counts.drift;
-                
-                // Update nav counts
-                document.getElementById('nav-count-ideation').textContent = counts.ideation;
-                document.getElementById('nav-count-definition').textContent = counts.definition;
-                document.getElementById('nav-count-review').textContent = counts.review;
-                document.getElementById('nav-count-binding').textContent = counts.binding;
-                document.getElementById('nav-count-validation').textContent = counts.validation;
-                document.getElementById('nav-count-certification').textContent = counts.certification;
-                document.getElementById('nav-count-drift').textContent = counts.drift;
-                
-                // Load action items
-                loadActionItems(proposals, pendingCert);
+                // Load action items - only include items that need action
+                const pendingCert = measures.filter(m => m.logical_state === 'VALIDATED' && m.physical_state === 'VERIFIED');
+                loadActionItems(proposals || [], pendingCert);
                 
                 // Load recent transitions
                 loadRecentTransitions();
@@ -1485,6 +1540,10 @@
                 
             } catch (e) {
                 console.error('Failed to load lifecycle dashboard:', e);
+                ['ideation', 'definition', 'review', 'binding', 'validation', 'certification', 'drift'].forEach(stage => {
+                    const el = document.getElementById('funnel-' + stage);
+                    if (el) el.textContent = '0';
+                });
             }
         }
         
@@ -1492,35 +1551,37 @@
             const actionItems = [];
             
             // Proposals needing review
-            proposals.filter(p => p.proposal_status === 'PROPOSED').forEach(p => {
+            (proposals || []).filter(p => p.proposal_status === 'PROPOSED').forEach(p => {
                 actionItems.push({
                     type: 'review',
                     icon: 'git-pull-request',
                     color: 'purple',
-                    title: p.metric_name,
+                    title: p.metric_name || 'Unnamed',
                     subtitle: 'Awaiting analyst review',
-                    action: () => showProposalDetail(p.proposal_id)
+                    onclick: `showProposalDetail('${p.proposal_id}')`
                 });
             });
             
             // Pending certifications
-            pendingCert.forEach(m => {
+            (pendingCert || []).forEach(m => {
                 actionItems.push({
                     type: 'certification',
                     icon: 'award',
                     color: 'amber',
-                    title: m.metric_name,
+                    title: m.metric_name || 'Unnamed',
                     subtitle: 'Certification requested',
-                    action: () => showMeasureDetail(m.metric_id)
+                    onclick: `showMeasureDetail('${m.metric_id}')`
                 });
             });
             
             const container = document.getElementById('action-items-list');
+            if (!container) return;
+            
             if (actionItems.length === 0) {
                 container.innerHTML = '<div class="p-8 text-center"><i data-lucide="check-circle-2" class="w-12 h-12 text-emerald-300 mx-auto mb-3"></i><p class="text-gray-500 font-medium">All caught up!</p><p class="text-gray-400 text-sm">No metrics require action</p></div>';
             } else {
                 container.innerHTML = actionItems.slice(0, 5).map(item => `
-                    <div class="px-5 py-4 flex items-center justify-between hover:bg-gray-50 cursor-pointer transition" onclick="${item.action.toString().replace(/"/g, "'")}">
+                    <div class="px-5 py-4 flex items-center justify-between hover:bg-gray-50 cursor-pointer transition" onclick="${item.onclick}">
                         <div class="flex items-center gap-3">
                             <div class="w-9 h-9 bg-${item.color}-100 rounded-lg flex items-center justify-center">
                                 <i data-lucide="${item.icon}" class="w-4 h-4 text-${item.color}-600"></i>
@@ -1538,41 +1599,68 @@
         }
         
         function loadRecentTransitions() {
-            // Mock recent transitions - in real app, fetch from timeline API
-            const transitions = [
-                { metric: 'Revenue Metric', from: 'Review', to: 'Implemented', time: '2 hours ago' },
-                { metric: 'Customer Count', from: 'Draft', to: 'Proposed', time: '5 hours ago' },
-                { metric: 'Order Total', from: 'Validated', to: 'Certified', time: '1 day ago' }
-            ];
-            
             const container = document.getElementById('lifecycle-transitions-list');
-            container.innerHTML = transitions.map(t => `
-                <div class="flex items-center gap-2 text-sm">
-                    <i data-lucide="git-commit" class="w-4 h-4 text-blue-500"></i>
+            if (!container) return;
+            
+            // Show recent measures from registry as "transitions"
+            const recentMeasures = (allMeasures || []).slice(0, 3);
+            
+            if (recentMeasures.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-sm text-center py-4">No recent activity</p>';
+                return;
+            }
+            
+            container.innerHTML = recentMeasures.map(m => `
+                <div class="flex items-center gap-2 text-sm cursor-pointer hover:bg-gray-50 p-2 rounded-lg" onclick="showMeasureDetail('${m.metric_id}')">
+                    <i data-lucide="activity" class="w-4 h-4 text-blue-500"></i>
                     <div class="flex-1">
-                        <p class="text-gray-900 font-medium">${t.metric}</p>
-                        <p class="text-xs text-gray-500">${t.from} → ${t.to}</p>
+                        <p class="text-gray-900 font-medium">${m.metric_name || 'Unnamed'}</p>
+                        <p class="text-xs text-gray-500">Harvested from UC</p>
                     </div>
-                    <span class="text-xs text-gray-400">${t.time}</span>
+                    <i data-lucide="chevron-right" class="w-3 h-3 text-gray-400"></i>
                 </div>
             `).join('');
             lucide.createIcons();
         }
         
         function updateBindingStatus() {
-            // Count physical binding states from measures
-            const notLinked = allMeasures.filter(m => !m.lifecycle_status || m.lifecycle_status === 'draft').length;
-            const linked = allMeasures.filter(m => m.lifecycle_status === 'linked_unverified').length;
-            const verified = allMeasures.filter(m => m.lifecycle_status === 'certified').length;
-            const drift = allMeasures.filter(m => m.lifecycle_status === 'drift_detected').length;
+            // Count physical binding states from measures using proper state fields
+            const measures = allMeasures || [];
             
-            document.getElementById('binding-not-linked').textContent = notLinked;
-            document.getElementById('binding-linked').textContent = linked;
-            document.getElementById('binding-verified').textContent = verified;
-            document.getElementById('binding-drift').textContent = drift;
+            // NOT_LINKED: LOGICAL_FIRST metrics without physical binding
+            const notLinked = measures.filter(m => 
+                m.metric_origin === 'LOGICAL_FIRST' && (!m.physical_state || m.physical_state === 'NOT_LINKED')
+            ).length;
+            
+            // LINKED_UNVERIFIED: Has physical binding but not verified
+            const linked = measures.filter(m => 
+                m.physical_state === 'LINKED_UNVERIFIED' || m.physical_state === 'IMPLEMENTED'
+            ).length;
+            
+            // VERIFIED: Physical implementation verified
+            const verified = measures.filter(m => 
+                m.physical_state === 'VERIFIED' || m.logical_state === 'CERTIFIED'
+            ).length;
+            
+            // DRIFT_DETECTED: Physical changed since certification
+            const drift = measures.filter(m => 
+                m.physical_state === 'DRIFT_DETECTED'
+            ).length;
+            
+            const el1 = document.getElementById('binding-not-linked');
+            const el2 = document.getElementById('binding-linked');
+            const el3 = document.getElementById('binding-verified');
+            const el4 = document.getElementById('binding-drift');
+            
+            if (el1) el1.textContent = notLinked;
+            if (el2) el2.textContent = linked;
+            if (el3) el3.textContent = verified;
+            if (el4) el4.textContent = drift;
         }
         
         function showLifecycleStage(stage) {
+            console.log('showLifecycleStage:', stage);
+            try {
             // Show the lifecycle stage page
             showPage('lifecycle');
             
@@ -1668,6 +1756,10 @@
             // Load metrics for this stage
             loadMetricsForStage(stage);
             lucide.createIcons();
+            } catch (e) {
+                console.error('showLifecycleStage error:', e);
+            }
+            return false;
         }
         
         async function loadMetricsForStage(stage) {
@@ -1683,29 +1775,57 @@
                 const proposals = await api('/proposals').catch(() => []);
                 let metricsInStage = [];
                 
-                // Filter based on SLOM lifecycle stage
-                // Each metric can have BOTH a logical state and a physical binding state
+                // ========== FILTER BY METRIC ORIGIN AND STATE ==========
+                // RULE: PHYSICAL_FIRST metrics NEVER appear in Ideation or Logical Definition
+                
                 if (stage === 'ideation') {
-                    // Physical measures without logical definition
-                    metricsInStage = allMeasures.filter(m => !m.lifecycle_status || m.lifecycle_status === 'draft');
-                } else if (stage === 'definition') {
-                    // Logical metrics in DRAFT status (not yet submitted)
+                    // ONLY LOGICAL_FIRST metrics (app-created proposals in DRAFT)
                     metricsInStage = proposals.filter(p => p.proposal_status === 'DRAFT');
+                    // Add origin marker for display
+                    metricsInStage = metricsInStage.map(p => ({...p, _origin: 'LOGICAL_FIRST', _isProposal: true}));
+                    
+                } else if (stage === 'definition') {
+                    // ONLY LOGICAL_FIRST metrics being defined
+                    metricsInStage = proposals.filter(p => ['DRAFT', 'NEEDS_INFO'].includes(p.proposal_status));
+                    metricsInStage = metricsInStage.map(p => ({...p, _origin: 'LOGICAL_FIRST', _isProposal: true}));
+                    
                 } else if (stage === 'review') {
-                    // Logical metrics submitted for review
-                    metricsInStage = proposals.filter(p => ['PROPOSED', 'SUBMITTED', 'NEEDS_INFO', 'LOGIC_APPROVED'].includes(p.proposal_status));
+                    // ONLY LOGICAL_FIRST metrics submitted for review
+                    metricsInStage = proposals.filter(p => ['PROPOSED', 'SUBMITTED', 'LOGIC_APPROVED'].includes(p.proposal_status));
+                    metricsInStage = metricsInStage.map(p => ({...p, _origin: 'LOGICAL_FIRST', _isProposal: true}));
+                    
                 } else if (stage === 'binding') {
-                    // Logical metrics with binding in progress
-                    metricsInStage = proposals.filter(p => ['ACCEPTED', 'IMPLEMENTED'].includes(p.proposal_status));
+                    // BOTH origins can appear here:
+                    // 1) LOGICAL_FIRST awaiting physical binding
+                    const logicalBinding = proposals.filter(p => ['ACCEPTED', 'IMPLEMENTED'].includes(p.proposal_status))
+                        .map(p => ({...p, _origin: 'LOGICAL_FIRST', _isProposal: true}));
+                    
+                    // 2) PHYSICAL_FIRST harvested metrics awaiting logical adoption
+                    const physicalBinding = (allMeasures || []).filter(m => {
+                        const origin = m.metric_origin || 'PHYSICAL_FIRST';
+                        const logicalState = m.logical_state || 'NOT_DEFINED';
+                        return origin === 'PHYSICAL_FIRST' && logicalState === 'NOT_DEFINED';
+                    }).map(m => ({...m, _origin: 'PHYSICAL_FIRST', _isProposal: false}));
+                    
+                    metricsInStage = [...logicalBinding, ...physicalBinding];
+                    
                 } else if (stage === 'validation') {
-                    // Pending validation/certification
-                    metricsInStage = allMeasures.filter(m => m.lifecycle_status === 'pending_certification');
+                    // Metrics awaiting validation (either origin)
+                    metricsInStage = (allMeasures || []).filter(m => 
+                        m.logical_state === 'VALIDATED' || m.lifecycle_status === 'pending_certification'
+                    ).map(m => ({...m, _origin: m.metric_origin || 'PHYSICAL_FIRST', _isProposal: false}));
+                    
                 } else if (stage === 'certification') {
-                    // Certified metrics
-                    metricsInStage = allMeasures.filter(m => m.lifecycle_status === 'certified');
+                    // Certified metrics (either origin)
+                    metricsInStage = (allMeasures || []).filter(m => 
+                        m.logical_state === 'CERTIFIED' || m.lifecycle_status === 'certified'
+                    ).map(m => ({...m, _origin: m.metric_origin || 'PHYSICAL_FIRST', _isProposal: false}));
+                    
                 } else if (stage === 'drift') {
-                    // Drift detected
-                    metricsInStage = allMeasures.filter(m => m.lifecycle_status === 'drift_detected');
+                    // Drift detected (either origin)
+                    metricsInStage = (allMeasures || []).filter(m => 
+                        m.physical_state === 'DRIFT_DETECTED' || m.lifecycle_status === 'drift_detected'
+                    ).map(m => ({...m, _origin: m.metric_origin || 'PHYSICAL_FIRST', _isProposal: false}));
                 }
                 
                 document.getElementById('lifecycle-stage-count').textContent = metricsInStage.length;
@@ -1722,38 +1842,54 @@
                 
                 container.innerHTML = metricsInStage.map(m => {
                     const name = m.metric_name || m.name || m.metric_name_logical || 'Unknown';
-                    const isProposal = m.proposal_id !== undefined;
-                    const bindingState = m.binding_status || m.attachment_state || 'NOT_LINKED';
-                    const logicalState = m.proposal_status || m.lifecycle_status || 'DRAFT';
+                    const isProposal = m._isProposal || m.proposal_id !== undefined;
+                    const origin = m._origin || m.metric_origin || 'PHYSICAL_FIRST';
+                    const logicalState = m.logical_state || m.proposal_status || (origin === 'PHYSICAL_FIRST' ? 'NOT_DEFINED' : 'DRAFT');
+                    const physicalState = m.physical_state || m.binding_status || (origin === 'PHYSICAL_FIRST' ? 'IMPLEMENTED' : 'NOT_LINKED');
                     
-                    // Binding state badge
-                    const bindingBadge = getBindingStateBadge(bindingState);
+                    // Origin indicator
+                    const originBadge = origin === 'LOGICAL_FIRST' 
+                        ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-100 text-purple-600">App-Created</span>'
+                        : '<span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-600">UC Harvested</span>';
+                    
+                    // For PHYSICAL_FIRST with no logical definition, show CTA
+                    const needsLogicalDef = origin === 'PHYSICAL_FIRST' && logicalState === 'NOT_DEFINED';
+                    const ctaButton = needsLogicalDef 
+                        ? `<button onclick="event.stopPropagation(); createLogicalDefinition('${m.metric_id}')" class="text-xs px-2 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded-md whitespace-nowrap">Create Logical Def</button>`
+                        : '';
+                    
+                    // Logical state badge
+                    const logicalBadge = getLogicalStateBadge(logicalState);
+                    const physicalBadge = getBindingStateBadge(physicalState);
                     
                     return `
-                        <div class="px-5 py-4 flex items-center justify-between hover:bg-gray-50 cursor-pointer transition" onclick="${isProposal ? `showProposalDetail('${m.proposal_id}')` : `showMeasureDetail('${m.metric_id}')`}">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-lg flex items-center justify-center ${isProposal ? 'bg-purple-100' : 'bg-blue-100'}">
-                                    <i data-lucide="${isProposal ? 'file-text' : 'activity'}" class="w-5 h-5 ${isProposal ? 'text-purple-600' : 'text-blue-600'}"></i>
-                                </div>
-                                <div>
-                                    <p class="font-medium text-gray-900">${name}</p>
-                                    <div class="flex items-center gap-2 mt-0.5">
-                                        <span class="text-xs text-gray-500">${isProposal ? m.domain || 'Logical Metric' : m.metric_view_id || 'UC Metric View'}</span>
+                        <div class="px-5 py-4 border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition" onclick="${isProposal ? `showProposalDetail('${m.proposal_id}')` : `showMeasureDetail('${m.metric_id}')`}">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg flex items-center justify-center ${origin === 'LOGICAL_FIRST' ? 'bg-purple-100' : 'bg-blue-100'}">
+                                        <i data-lucide="${origin === 'LOGICAL_FIRST' ? 'file-text' : 'database'}" class="w-5 h-5 ${origin === 'LOGICAL_FIRST' ? 'text-purple-600' : 'text-blue-600'}"></i>
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <p class="font-medium text-gray-900">${name}</p>
+                                            ${originBadge}
+                                        </div>
+                                        <p class="text-xs text-gray-500 mt-0.5">${m.metric_view_id || m.domain || ''}</p>
+                                        ${needsLogicalDef ? '<p class="text-xs text-amber-600 mt-1"><i data-lucide="alert-circle" class="w-3 h-3 inline"></i> No logical definition yet</p>' : ''}
                                     </div>
                                 </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <!-- Logical State -->
-                                <div class="text-right">
-                                    <p class="text-[10px] text-gray-400 uppercase">Logical</p>
-                                    <span class="text-xs px-2 py-0.5 rounded bg-purple-100 text-purple-700">${logicalState}</span>
+                                <div class="flex items-center gap-3">
+                                    ${ctaButton}
+                                    <div class="text-right">
+                                        <p class="text-[10px] text-gray-400 uppercase">Logical</p>
+                                        ${logicalBadge}
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[10px] text-gray-400 uppercase">Physical</p>
+                                        ${physicalBadge}
+                                    </div>
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-gray-300"></i>
                                 </div>
-                                <!-- Physical Binding State -->
-                                <div class="text-right">
-                                    <p class="text-[10px] text-gray-400 uppercase">Physical</p>
-                                    ${bindingBadge}
-                                </div>
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-300 ml-2"></i>
                             </div>
                         </div>
                     `;
@@ -1766,9 +1902,23 @@
             }
         }
         
+        function getLogicalStateBadge(state) {
+            const states = {
+                'NOT_DEFINED': '<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-500">Not Defined</span>',
+                'DRAFT': '<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-600">Draft</span>',
+                'PROPOSED': '<span class="text-xs px-2 py-0.5 rounded bg-purple-100 text-purple-600">Proposed</span>',
+                'LOGIC_APPROVED': '<span class="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-600">Approved</span>',
+                'VALIDATED': '<span class="text-xs px-2 py-0.5 rounded bg-cyan-100 text-cyan-600">Validated</span>',
+                'CERTIFIED': '<span class="text-xs px-2 py-0.5 rounded bg-emerald-100 text-emerald-600">Certified</span>',
+                'DEPRECATED': '<span class="text-xs px-2 py-0.5 rounded bg-gray-200 text-gray-500">Deprecated</span>'
+            };
+            return states[state] || states['NOT_DEFINED'];
+        }
+        
         function getBindingStateBadge(state) {
             const states = {
                 'NOT_LINKED': '<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-500">Not Linked</span>',
+                'IMPLEMENTED': '<span class="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-600">Implemented</span>',
                 'CANDIDATE_DETECTED': '<span class="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-600">Candidate</span>',
                 'LINKED_UNVERIFIED': '<span class="text-xs px-2 py-0.5 rounded bg-amber-100 text-amber-700">Linked</span>',
                 'VERIFIED': '<span class="text-xs px-2 py-0.5 rounded bg-emerald-100 text-emerald-700">Verified</span>',
@@ -2187,26 +2337,40 @@
         let allMeasures = [];
         
         async function loadRegistryData() {
-            showInlineLoading('registry-grid');
+            const gridEl = document.getElementById('registry-grid');
+            if (gridEl) gridEl.innerHTML = '<div class="flex items-center justify-center py-8 gap-3"><div class="w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div><span class="text-gray-500 text-sm">Loading registry...</span></div>';
+            
             try {
-                // Load both measures and metric views
-                [allMeasures, registryMetrics] = await Promise.all([
-                    api('/registry/measures').catch(() => []),
-                    api('/registry/metrics').catch(() => [])
-                ]);
-                const stats = await api('/registry/stats').catch(() => ({}));
+                // Load measures (this is the main data source)
+                try {
+                    allMeasures = await api('/registry/measures');
+                    console.log('Loaded measures:', allMeasures?.length);
+                } catch (e) {
+                    console.log('Failed to load measures:', e);
+                    allMeasures = [];
+                }
                 
-                document.getElementById('stat-registry').textContent = allMeasures.length || registryMetrics.length;
-                document.getElementById('stat-domains').textContent = stats.domains || 0;
+                // Load metric views
+                try {
+                    registryMetrics = await api('/registry/metrics');
+                    console.log('Loaded metrics:', registryMetrics?.length);
+                } catch (e) {
+                    console.log('Failed to load metrics:', e);
+                    registryMetrics = [];
+                }
                 
-                if (stats.certified) document.getElementById('stat-certified').textContent = stats.certified;
-                if (stats.draft) document.getElementById('stat-draft').textContent = stats.draft;
+                // Update stats
+                const statEl = document.getElementById('stat-registry');
+                if (statEl) statEl.textContent = (allMeasures || []).length || (registryMetrics || []).length;
                 
                 // Render based on current view (default: measures)
                 renderRegistryView();
+                
+                // Now load lifecycle dashboard with data
+                loadLifecycleDashboard();
             } catch (e) {
                 console.log('Registry not available:', e);
-                document.getElementById('registry-grid').innerHTML = '<div class="bg-amber-50 border border-amber-200 rounded-xl p-6 text-center"><p class="text-amber-700">Registry not available. Run the harvester first.</p></div>';
+                if (gridEl) gridEl.innerHTML = '<div class="bg-amber-50 border border-amber-200 rounded-xl p-6 text-center"><p class="text-amber-700">Registry not available. Run the harvester first.</p></div>';
             }
         }
         
@@ -2419,19 +2583,25 @@
                 // Try to find in registry first, otherwise load directly
                 let metricView = registryMetrics.find(m => m.id === viewId);
             
-            if (!metricView) {
-                // Load the metric view directly via API
-                try {
-                    metricView = await api('/registry/metrics/' + encodeURIComponent(viewId));
-                } catch (e) {
-                    console.log('Could not load metric view:', e);
+                if (!metricView) {
+                    // Load the metric view directly via API
+                    try {
+                        metricView = await api('/registry/metrics/' + encodeURIComponent(viewId));
+                    } catch (e) {
+                        console.log('Could not load metric view:', e);
+                    }
                 }
-            }
-            
-            if (metricView) {
-                await showRegistryDetailDirect(metricView, measure);
-            } else {
-                showToast('Could not load metric view details', 'error');
+                
+                if (metricView) {
+                    await showRegistryDetailDirect(metricView, measure);
+                } else {
+                    showToast('Could not load metric view details', 'error');
+                }
+            } catch (e) {
+                console.error('showMeasureDetail error:', e);
+                showToast('Error loading metric details', 'error');
+            } finally {
+                hideLoading();
             }
         }
         
@@ -2604,56 +2774,75 @@
                 currentProposal = resolved;
                 
                 const p = resolved.proposal;
+                if (!p) {
+                    showToast('Proposal not found', 'error');
+                    hideLoading();
+                    return;
+                }
+                
+                // Helper to safely set text content
+                const setText = (id, text) => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = text || '-';
+                };
+                const setClass = (id, className) => {
+                    const el = document.getElementById(id);
+                    if (el) el.className = className;
+                };
+                const toggleHidden = (id, hidden) => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.toggle('hidden', hidden);
+                };
                 
                 // Update header
-                document.getElementById('prop-detail-name').textContent = p.metric_name_logical || 'Untitled';
-                document.getElementById('prop-detail-domain').textContent = p.domain || 'No domain';
+                setText('prop-detail-name', p.metric_name_logical || 'Untitled');
+                setText('prop-detail-domain', p.domain || 'No domain');
+                setText('prop-detail-status', p.proposal_status);
+                setClass('prop-detail-status', 'px-2.5 py-1 rounded-md text-xs font-medium ' + getProposalStatusClass(p.proposal_status));
                 
-                const statusEl = document.getElementById('prop-detail-status');
-                statusEl.textContent = p.proposal_status;
-                statusEl.className = 'px-2.5 py-1 rounded-md text-xs font-medium ' + getProposalStatusClass(p.proposal_status);
-                
-                const lifecycleEl = document.getElementById('prop-detail-lifecycle');
-                lifecycleEl.textContent = p.lifecycle_state || 'Draft';
-                lifecycleEl.className = 'px-2.5 py-1 rounded-md text-xs font-medium status-' + (p.lifecycle_state || 'draft').toLowerCase();
+                setText('prop-detail-lifecycle', p.lifecycle_state || 'Draft');
+                setClass('prop-detail-lifecycle', 'px-2.5 py-1 rounded-md text-xs font-medium status-' + (p.lifecycle_state || 'draft').toLowerCase());
                 
                 // Update definition
-                document.getElementById('prop-detail-definition').textContent = p.business_definition || '-';
-                document.getElementById('prop-detail-purpose').textContent = p.purpose || '-';
-                document.getElementById('prop-detail-unit').textContent = p.unit_of_measure || '-';
-                document.getElementById('prop-detail-grain').textContent = p.grain || '-';
-                document.getElementById('prop-detail-owner').textContent = p.owner_email || '-';
-                document.getElementById('prop-detail-validation').textContent = p.validation_notes || '-';
+                setText('prop-detail-definition', p.business_definition);
+                setText('prop-detail-purpose', p.purpose);
+                setText('prop-detail-unit', p.unit_of_measure);
+                setText('prop-detail-grain', p.grain);
+                setText('prop-detail-owner', p.owner_email);
+                setText('prop-detail-validation', p.validation_notes);
                 
                 // Expected dimensions
                 const dims = p.expected_dimensions || [];
-                document.getElementById('prop-detail-dims').innerHTML = dims.length > 0 
-                    ? dims.map(d => '<span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">' + d + '</span>').join('')
-                    : '<span class="text-gray-400 text-sm">None specified</span>';
+                const dimsEl = document.getElementById('prop-detail-dims');
+                if (dimsEl) {
+                    dimsEl.innerHTML = dims.length > 0 
+                        ? dims.map(d => '<span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">' + d + '</span>').join('')
+                        : '<span class="text-gray-400 text-sm">None specified</span>';
+                }
                 
                 // Show/hide panels based on status and role
                 const canEdit = (p.proposal_status === 'DRAFT' || p.proposal_status === 'NEEDS_INFO') && 
                                (p.owner_email === currentUser?.email || p.created_by_email === currentUser?.email);
-                document.getElementById('prop-edit-btn').classList.toggle('hidden', !canEdit);
+                toggleHidden('prop-edit-btn', !canEdit);
                 
                 const canSubmit = p.proposal_status === 'DRAFT' || p.proposal_status === 'NEEDS_INFO';
-                document.getElementById('prop-submit-panel').classList.toggle('hidden', !canSubmit);
+                toggleHidden('prop-submit-panel', !canSubmit);
                 
                 const isAnalyst = ['analyst', 'steward', 'admin'].includes(currentUser?.role);
                 const canReview = isAnalyst && ['SUBMITTED', 'PROPOSED', 'NEEDS_INFO'].includes(p.proposal_status);
                 
                 // Show analyst panel if analyst and status >= PROPOSED
                 const showAnalystPanel = isAnalyst && p.proposal_status !== 'DRAFT';
-                document.getElementById('prop-analyst-panel').classList.toggle('hidden', !showAnalystPanel);
+                toggleHidden('prop-analyst-panel', !showAnalystPanel);
                 
                 // Update lifecycle rail
                 updateLifecycleRail(p.proposal_status, p.binding_status);
                 
                 // Physical implementation section - check attachment first, then binding (legacy)
-                const attachment = resolved.proposal.attachment;
+                const attachment = resolved.proposal?.attachment;
                 const binding = resolved.binding;
                 const hasPhysical = (attachment && attachment.uc_metric_view_id) || (binding && binding.metric_view_id);
-                document.getElementById('prop-physical-section').classList.toggle('hidden', !hasPhysical);
+                toggleHidden('prop-physical-section', !hasPhysical);
                 
                 if (hasPhysical) {
                     const viewId = attachment?.uc_metric_view_id || binding?.metric_view_id;
@@ -2742,6 +2931,41 @@
             document.getElementById('prop-timeline').innerHTML = '<div class="space-y-3">' +
                 events.map(e => '<div class="flex items-start gap-3"><div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0"><i data-lucide="' + e.icon + '" class="w-4 h-4 text-gray-500"></i></div><div><p class="text-sm text-gray-900">' + e.text + '</p><p class="text-xs text-gray-400">' + formatTime(e.date) + '</p></div></div>').join('') +
             '</div>';
+        }
+        
+        // Create logical definition for a PHYSICAL_FIRST metric
+        async function createLogicalDefinition(metricId) {
+            // Find the physical metric
+            const measure = (allMeasures || []).find(m => m.metric_id === metricId);
+            if (!measure) {
+                showToast('Metric not found', 'error');
+                return;
+            }
+            
+            // Pre-populate the wizard with the physical metric's details
+            showCreateProposalWizard();
+            
+            // Pre-fill form fields from the harvested metric
+            setTimeout(() => {
+                const nameField = document.getElementById('wizard-metric-name');
+                const defField = document.getElementById('wizard-business-def');
+                const unitField = document.getElementById('wizard-unit');
+                
+                if (nameField) nameField.value = measure.metric_name || '';
+                if (defField) defField.value = measure.metric_description || measure.metric_comment || 
+                    `Logical definition for harvested metric: ${measure.metric_name}.\n\nExpression: ${measure.metric_expr || 'N/A'}`;
+                if (unitField) unitField.value = measure.aggregation_type || 'count';
+                
+                // Set the implementation path to "attach existing"
+                implementationPath = 'existing';
+                document.getElementById('impl-existing')?.click();
+                
+                // Set the metric view search
+                const searchField = document.getElementById('wizard-metric-view-search');
+                if (searchField) searchField.value = measure.metric_view_id || '';
+                
+                showToast('Pre-filled from UC metric. Complete the logical definition.', 'info');
+            }, 100);
         }
         
         // Wizard functions
@@ -3172,6 +3396,20 @@
                 m.metric_name && m.metric_name.trim() && m.metric_expr && m.metric_expr.trim()
             );
             
+            // Calculate certification progress
+            const certifiedCount = validMeasures.filter(m => m.logical_state === 'CERTIFIED').length;
+            const totalCount = validMeasures.length;
+            const certificationState = totalCount === 0 ? 'NOT_ELIGIBLE' : 
+                certifiedCount === totalCount ? 'FULLY_CERTIFIED' :
+                certifiedCount > 0 ? 'PARTIALLY_CERTIFIED' : 'NOT_ELIGIBLE';
+            
+            // Show certification banner
+            const certBanner = certificationState === 'FULLY_CERTIFIED' 
+                ? '<div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-4 flex items-center gap-2"><i data-lucide="award" class="w-5 h-5 text-emerald-600"></i><span class="text-emerald-700 font-medium">All measures certified</span></div>'
+                : certificationState === 'PARTIALLY_CERTIFIED'
+                ? `<div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4 flex items-center justify-between"><div class="flex items-center gap-2"><i data-lucide="clock" class="w-5 h-5 text-amber-600"></i><span class="text-amber-700">${certifiedCount} of ${totalCount} measures certified</span></div><span class="text-xs text-amber-600">Complete certification for all measures to certify the metric view</span></div>`
+                : '';
+            
             document.getElementById('reg-measures-count').textContent = validMeasures.length;
             if (validMeasures.length === 0) {
                 document.getElementById('reg-measures-list').innerHTML = '<p class="text-gray-400 text-sm">No measures found</p>';
@@ -3180,11 +3418,24 @@
             
             const highlightId = highlightMeasure ? highlightMeasure.metric_id : null;
             
-            document.getElementById('reg-measures-list').innerHTML = '<div class="space-y-3">' + 
+            document.getElementById('reg-measures-list').innerHTML = certBanner + '<div class="space-y-3">' + 
                 validMeasures.map(m => {
                     const isHighlighted = highlightId && m.metric_id === highlightId;
                     const highlightClass = isHighlighted ? 'ring-2 ring-blue-500 bg-blue-50 animate-pulse-once' : 'bg-gray-50';
                     const measureId = 'measure-' + encodeURIComponent(m.metric_id || '').replace(/%/g, '_');
+                    
+                    // Metric origin and states
+                    const origin = m.metric_origin || 'PHYSICAL_FIRST';
+                    const logicalState = m.logical_state || 'NOT_DEFINED';
+                    const physicalState = m.physical_state || 'IMPLEMENTED';
+                    const isCertified = logicalState === 'CERTIFIED';
+                    
+                    // Certification indicator
+                    const certIcon = isCertified 
+                        ? '<span class="text-emerald-600" title="Certified"><i data-lucide="badge-check" class="w-4 h-4"></i></span>'
+                        : logicalState === 'NOT_DEFINED'
+                        ? '<span class="text-gray-400" title="No logical definition"><i data-lucide="circle-dashed" class="w-4 h-4"></i></span>'
+                        : '<span class="text-amber-500" title="Not yet certified"><i data-lucide="clock" class="w-4 h-4"></i></span>';
                     
                     let windowHtml = '';
                     if (m.window_spec) {
@@ -3227,9 +3478,20 @@
                         certifyBtn = '<button onclick="event.stopPropagation(); requestCertification(\'' + encodeURIComponent(m.metric_id || '') + '\')" class="bg-blue-600 hover:bg-blue-700 text-white px-2 py-1 rounded text-xs font-medium transition">Request Certification</button>';
                     }
                     
+                    // Origin badge
+                    const originBadge = origin === 'LOGICAL_FIRST'
+                        ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-50 text-purple-500">Logical</span>'
+                        : logicalState !== 'NOT_DEFINED'
+                        ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-500">UC + Logical</span>'
+                        : '<span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-500">UC Only</span>';
+                    
                     return '<div id="' + measureId + '" class="' + highlightClass + ' border border-gray-100 rounded-lg p-4 transition-all duration-300">' +
                         '<div class="flex justify-between items-start mb-2">' +
-                            '<span class="font-medium text-gray-900">' + m.metric_name + '</span>' + 
+                            '<div class="flex items-center gap-2">' +
+                                certIcon +
+                                '<span class="font-medium text-gray-900">' + m.metric_name + '</span>' + 
+                                originBadge +
+                            '</div>' +
                             '<div class="flex items-center gap-2">' +
                                 (m.aggregation_type ? '<span class="bg-blue-100 text-blue-600 px-2 py-0.5 rounded text-xs">' + m.aggregation_type + '</span>' : '') + 
                                 certifyBtn +
@@ -3357,38 +3619,45 @@
             return formatDate(str);
         }
 
-        // Initialize app immediately - don't wait for DOMContentLoaded
-        (function initApp() {
-            // Hide loading screen and show app as soon as possible
-            const loadingScreen = document.getElementById('loading-screen');
-            const mainApp = document.getElementById('main-app');
-            
-            if (loadingScreen) loadingScreen.style.display = 'none';
-            if (mainApp) mainApp.style.display = 'block';
-            
-            // Set default user
-            setDefaultUser();
-            
-            // Initialize icons
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
-            }
-            
-            // Load initial data
-            showPage('overview');
-            loadData();
-            loadRegistryData();
-        })();
-        
-        // Backup: also run on DOMContentLoaded in case script runs before DOM is ready
+        // Initialize app when DOM is ready
         document.addEventListener('DOMContentLoaded', () => {
-            const loadingScreen = document.getElementById('loading-screen');
-            const mainApp = document.getElementById('main-app');
+            console.log('DOM ready, initializing app...');
             
-            if (loadingScreen) loadingScreen.style.display = 'none';
-            if (mainApp) mainApp.style.display = 'block';
-            
-            lucide.createIcons();
+            try {
+                // Hide loading, show main app
+                const loadingScreen = document.getElementById('loading-screen');
+                const mainApp = document.getElementById('main-app');
+                if (loadingScreen) loadingScreen.style.display = 'none';
+                if (mainApp) mainApp.style.display = 'block';
+                
+                // Set default user
+                setDefaultUser();
+                console.log('User set');
+                
+                // Initialize icons
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                    console.log('Icons created');
+                }
+                
+                // Show overview page
+                showPage('overview');
+                console.log('Page shown');
+                
+                // Load data asynchronously (don't block)
+                loadRegistryData().then(() => {
+                    console.log('Registry loaded');
+                }).catch(e => {
+                    console.error('Registry load failed:', e);
+                });
+                
+                loadData().catch(e => {
+                    console.error('Data load failed:', e);
+                });
+                
+            } catch (e) {
+                console.error('Init error:', e);
+            }
         });
         
         function setDefaultUser() {
