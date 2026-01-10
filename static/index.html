@@ -62,8 +62,8 @@
     </style>
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen">
-    <!-- Loading Screen (shown briefly during auto-login) -->
-    <div id="loading-screen" class="min-h-screen flex items-center justify-center p-4 bg-white">
+    <!-- Loading Screen - hidden by default now -->
+    <div id="loading-screen" class="min-h-screen flex items-center justify-center p-4 bg-white hidden">
         <div class="text-center animate-fade-in">
             <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-500/20 animate-pulse">
                 <i data-lucide="database" class="w-8 h-8 text-white"></i>
@@ -77,7 +77,7 @@
     </div>
 
     <!-- Main App -->
-    <div id="main-app" class="hidden">
+    <div id="main-app">
         <!-- Sidebar -->
         <aside id="sidebar" class="fixed inset-y-0 left-0 w-60 bg-white border-r border-gray-200 z-50 flex flex-col">
             <div class="h-14 flex items-center gap-2.5 px-4 border-b border-gray-100">
@@ -3357,12 +3357,38 @@
             return formatDate(str);
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
+        // Initialize app immediately - don't wait for DOMContentLoaded
+        (function initApp() {
+            // Hide loading screen and show app as soon as possible
+            const loadingScreen = document.getElementById('loading-screen');
+            const mainApp = document.getElementById('main-app');
             
-            // Skip authentication - just show the app directly
+            if (loadingScreen) loadingScreen.style.display = 'none';
+            if (mainApp) mainApp.style.display = 'block';
+            
+            // Set default user
             setDefaultUser();
-            showMainApp();
+            
+            // Initialize icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+            
+            // Load initial data
+            showPage('overview');
+            loadData();
+            loadRegistryData();
+        })();
+        
+        // Backup: also run on DOMContentLoaded in case script runs before DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            const loadingScreen = document.getElementById('loading-screen');
+            const mainApp = document.getElementById('main-app');
+            
+            if (loadingScreen) loadingScreen.style.display = 'none';
+            if (mainApp) mainApp.style.display = 'block';
+            
+            lucide.createIcons();
         });
         
         function setDefaultUser() {
